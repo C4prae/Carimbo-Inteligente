@@ -1,3 +1,8 @@
 ultralytics
 ollama
 scikit-image
+pymupdf
+pdf2image
+pytesseract
+rapidocr
+onnxruntime

@@ -1,0 +1,22 @@
+{
+  "documento": "teste (2)_carimbado.png",
+  "data_analise": "2026-11-13T20:10:19",
+  "tipo": "nascimento",
+  "cartorio": {
+    "nome_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cns": "127260",
+    "matricula": "127260.01.55.2007.1.00051.175.0078777-41",
+    "oficial": "Camila Ferreira Campos",
+    "escrevente": "Patrícia Ribeiro Martins",
+    "cargo": "ESCREVENTE AUTORIZADO",
+    "cidade": "Manaus",
+    "uf": "AM",
+    "endereco": "Avenida Eduardo Ribeiro, nº 86, Centro, CEP 69005-040, Manaus-AM",
+    "data_emissao": "27/03/2023"
+  },
+  "nao_encontrados": [],
+  "desempenho": {
+    "ocr_s": 1.7,
+    "total_s": 1.8
+  }
+}

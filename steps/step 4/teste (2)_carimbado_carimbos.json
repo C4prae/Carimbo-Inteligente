@@ -1,0 +1,103 @@
+{
+  "documento": "teste (2)_carimbado.png",
+  "data_analise": "2026-11-13T20:11:06",
+  "carimbos": [
+    {
+      "arquivo": "carimbo_0_conf_0.87_bin.png",
+      "formato": "redondo",
+      "linhas_lidas": [
+        {
+          "texto": "EMSSÃO",
+          "confianca": 0.764,
+          "parte": "miolo"
+        },
+        {
+          "texto": "27.03.13",
+          "confianca": 1.0,
+          "parte": "miolo"
+        },
+        {
+          "texto": "DOU FÊ",
+          "confianca": 0.959,
+          "parte": "miolo"
+        },
+        {
+          "texto": "MTNcO",
+          "confianca": 0.53,
+          "parte": "miolo"
+        },
+        {
+          "texto": "REGISIRO.CIVIL-DAS PESSOAS NATURAIS",
+          "confianca": 0.979,
+          "parte": "arco_superior"
+        },
+        {
+          "texto": "V3",
+          "confianca": 0.694,
+          "parte": "arco_superior"
+        },
+        {
+          "texto": "REGISI",
+          "confianca": 0.893,
+          "parte": "arco_inferior"
+        },
+        {
+          "texto": "CAMILA FERREIRA CAMPOS",
+          "confianca": 0.998,
+          "parte": "arco_inferior"
+        },
+        {
+          "texto": "NATURAIS",
+          "confianca": 0.999,
+          "parte": "arco_inferior"
+        }
+      ],
+      "dados": {
+        "nome_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+        "cns": "Dado não encontrado",
+        "matricula": "Dado não encontrado",
+        "oficial": "Camila Ferreira Campos",
+        "escrevente": "Dado não encontrado",
+        "cargo": "Dado não encontrado",
+        "cidade": "Dado não encontrado",
+        "uf": "Dado não encontrado",
+        "endereco": "Dado não encontrado",
+        "data_emissao": "27/03/2013"
+      },
+      "ilegiveis": [],
+      "nao_encontrados": [
+        "cns",
+        "matricula",
+        "escrevente",
+        "cargo",
+        "cidade",
+        "uf",
+        "endereco"
+      ],
+      "tempo_s": 10.2
+    }
+  ],
+  "consolidado": {
+    "nome_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cns": "Dado não encontrado",
+    "matricula": "Dado não encontrado",
+    "oficial": "Camila Ferreira Campos",
+    "escrevente": "Dado não encontrado",
+    "cargo": "Dado não encontrado",
+    "cidade": "Dado não encontrado",
+    "uf": "Dado não encontrado",
+    "endereco": "Dado não encontrado",
+    "data_emissao": "27/03/2013"
+  },
+  "ilegiveis": [],
+  "nao_encontrados": [
+    "cns",
+    "matricula",
+    "escrevente",
+    "cargo",
+    "cidade",
+    "uf",
+    "endereco"
+  ],
+  "tempo_total_s": 13.5
+}

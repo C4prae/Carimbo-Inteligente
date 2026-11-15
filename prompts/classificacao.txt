@@ -1,10 +1,11 @@
-Você é um classificador de documentos de cartório brasileiro.
-Analise a imagem e classifique o documento em UMA das categorias abaixo:
+A imagem é (um recorte de) uma certidão de cartório brasileira. Um OCR já leu a maior parte dos dados; extraia APENAS os campos abaixo, que ele não conseguiu ler:
 
-- nascimento: Certidão de Nascimento. Contém o nome do registrado, data e local de nascimento, filiação (pais) e avós.
-- obito: Certidão de Óbito. Contém o nome do falecido, data e hora do falecimento, causa da morte, local do óbito e local de sepultamento.
-- casamento: Certidão de Casamento. Contém o nome dos dois cônjuges, data do casamento, regime de bens e nomes adotados após o casamento.
-- desconhecido: o documento não é nenhuma das três certidões acima ou a imagem está ilegível.
+{campos}
 
-Procure no cabeçalho por expressões como "CERTIDÃO DE NASCIMENTO", "CERTIDÃO DE ÓBITO" ou "CERTIDÃO DE CASAMENTO".
-Se o título não estiver legível, decida pelo conteúdo dos campos.
+IGNORE OS CARIMBOS: não leia nem use o texto que está dentro de carimbos (redondos ou retangulares, em tinta azul, violeta ou preta). Use só o texto IMPRESSO do documento.
+
+Regras:
+- Copie os textos exatamente como aparecem, sem corrigir a grafia.
+- Se um campo não estiver visível ou legível, devolva "" (string vazia).
+- NUNCA invente valores.
+- Responda SOMENTE com o objeto JSON pedido, sem comentários e sem markdown.
