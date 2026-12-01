@@ -1,0 +1,239 @@
+{
+  "pdf": "documentos_sinteticos\\teste (45).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1542978467,
+  "tipos_carimbos": [
+    "redondo",
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": true,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "473831",
+    "matricula": "473831.01.55.1984.1.00024.094.0059734-86",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Sandra Pereira Gomes",
+    "escrevente": "Fábio Nunes Costa",
+    "cargo": "ESCREVENTE AUTORIZADO",
+    "cidade": "Recife",
+    "uf": "PE",
+    "endereco": "Rua do Imperador, nº 228, Santo Antônio, CEP 50030-000, Recife - PE",
+    "data_emissao": "13/11/2022"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"473831\",\n  \"matricula\": \"473831.01.55.1984.1.00024.094.0059734-86\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Sandra Pereira Gomes\",\n  \"escrevente\": \"Fábio Nunes Costa\",\n  \"cargo\": \"ESCREVENTE AUTORIZADO\",\n  \"cidade\": \"Recife\",\n  \"uf\": \"PE\",\n  \"endereco\": \"Rua do Imperador, nº 228, Santo Antônio, CEP 50030-000, Recife - PE\",\n  \"data_emissao\": \"13/11/2022\"\n}",
+  "campos_extraidos": {
+    "cns": "473831",
+    "uf": "PE",
+    "cidade": "Recife",
+    "oficial": "Sandra Pereira Gomes",
+    "escrevente": "Fábio Nunes Costa",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "ESCREVENTE AUTORIZADO",
+    "endereco": "Rua do Imperador, nº 228, Santo Antônio, CEP 50030-000, Recife - PE",
+    "data_emissao": "13/11/2022"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "473831",
+    "cidade": "Recife",
+    "uf": "PE",
+    "oficial": "Sandra Pereira Gomes",
+    "cargo": "ESCREVENTE AUTORIZADO",
+    "escrevente": "Fábio Nunes Costa",
+    "endereco": "Rua do Imperador, nº 228, Santo Antônio, CEP 50030-000, Recife - PE",
+    "data_emissao": "13/11/2022",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1542979467,
+      "tipo": "redondo",
+      "cor": "azul",
+      "ruido": 0.13,
+      "rotacao": -0.34,
+      "dados": {
+        "cns": "473831",
+        "cidade": "Recife",
+        "uf": "PE",
+        "oficial": "Sandra Pereira Gomes",
+        "cargo": "ESCREVENTE AUTORIZADO",
+        "escrevente": "Fábio Nunes Costa",
+        "endereco": "Rua do Imperador, nº 225, Santo Antônio, CEP 80030-000, Recife - PE",
+        "data_emissao": "13/11/2021",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "hifen",
+        "rotulo_cns": "CNS",
+        "forma_local": "hifen",
+        "separador_linha": " | ",
+        "escala_fonte": 1.07,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "filete",
+          "responsavel",
+          "endereco",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "oficial",
+        "centro": "cidade",
+        "aneis": "sem_interno",
+        "separador_arco": "estrelas",
+        "estrela_centro": false,
+        "dou_fe": true
+      },
+      "nome": "redondo",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "data_emissao",
+          "original": "13/11/2022",
+          "alterado": "13/11/2021",
+          "tipo": "data_diferente"
+        },
+        {
+          "campo": "endereco",
+          "original": "Rua do Imperador, nº 228, Santo Antônio, CEP 50030-000, Recife - PE",
+          "alterado": "Rua do Imperador, nº 225, Santo Antônio, CEP 80030-000, Recife - PE",
+          "tipo": "numero_alterado"
+        }
+      ],
+      "indice": 0,
+      "arquivo": "Stamps/teste (45)_carimbo_redondo.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 132,
+        "y": 150,
+        "nivel": 2,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 273,
+        "altura_px": 273,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    },
+    {
+      "semente": 1542980467,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.16,
+      "rotacao": -2.2,
+      "dados": {
+        "cns": "473831",
+        "cidade": "Recife",
+        "uf": "AL",
+        "oficial": "Sandra Pereira Gomes",
+        "cargo": "ESCREVENTE AUTORIZADO",
+        "escrevente": "Fábio Nunes Costa",
+        "endereco": "Rua do Imperador, nº 228, Santo Antônio, CEP 50030-000, Recife - AL",
+        "data_emissao": "25/11/2022",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "upper",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS",
+        "forma_local": "hifen",
+        "separador_linha": " · ",
+        "escala_fonte": 0.986,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "filete",
+          "responsavel",
+          "endereco"
+        ],
+        "alinhamento": "centro",
+        "borda": "simples_reta",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": false,
+        "rotulo_escrevente": "Resp.: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": true,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "uf",
+          "original": "PE",
+          "alterado": "AL",
+          "tipo": "uf_incoerente_com_cidade"
+        },
+        {
+          "campo": "data_emissao",
+          "original": "13/11/2022",
+          "alterado": "25/11/2022",
+          "tipo": "data_diferente"
+        }
+      ],
+      "indice": 1,
+      "arquivo": "Stamps/teste (45)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 390,
+        "y": 1788,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 586,
+        "altura_px": 245,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (45)_carimbado.png"
+}

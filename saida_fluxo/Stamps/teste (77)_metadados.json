@@ -1,0 +1,224 @@
+{
+  "pdf": "documentos_sinteticos\\teste (77).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 800421426,
+  "tipos_carimbos": [
+    "retangular",
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": true,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "130292",
+    "matricula": "130292.01.55.2000.1.00175.223.0002595-88",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Rafael Araújo Correia",
+    "escrevente": "Miguel Souza Campos",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Recife",
+    "uf": "PE",
+    "endereco": "Rua do Imperador, nº 290, Santo Antônio, CEP 50030-000, Recife - PE",
+    "data_emissao": "12/01/2011"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"130292\",\n  \"matricula\": \"130292.01.55.2000.1.00175.223.0002595-88\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Rafael Araújo Correia\",\n  \"escrevente\": \"Miguel Souza Campos\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Recife\",\n  \"uf\": \"PE\",\n  \"endereco\": \"Rua do Imperador, nº 290, Santo Antônio, CEP 50030-000, Recife - PE\",\n  \"data_emissao\": \"12/01/2011\"\n}",
+  "campos_extraidos": {
+    "cns": "130292",
+    "uf": "PE",
+    "cidade": "Recife",
+    "oficial": "Rafael Araújo Correia",
+    "escrevente": "Miguel Souza Campos",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Rua do Imperador, nº 290, Santo Antônio, CEP 50030-000, Recife - PE",
+    "data_emissao": "12/01/2011"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "130292",
+    "cidade": "Recife",
+    "uf": "PE",
+    "oficial": "Rafael Araújo Correia",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Miguel Souza Campos",
+    "endereco": "Rua do Imperador, nº 290, Santo Antônio, CEP 50030-000, Recife - PE",
+    "data_emissao": "12/01/2011",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 800422426,
+      "tipo": "retangular",
+      "cor": "preto",
+      "ruido": 0.47,
+      "rotacao": -0.54,
+      "dados": {
+        "cns": "160298",
+        "cidade": "Caruaru",
+        "uf": "PE",
+        "oficial": "Rafael Araújo Correia",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Miguel Souza Campos",
+        "endereco": "Rua do Imperador, nº 290, Santo Antônio, CEP 50030-000, Caruaru - PE",
+        "data_emissao": "12/01/2011",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "upper",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS nº",
+        "forma_local": "parenteses",
+        "separador_linha": " • ",
+        "escala_fonte": 1.013,
+        "ordem": [
+          "titulo",
+          "endereco",
+          "serventia",
+          "filete",
+          "responsavel"
+        ],
+        "alinhamento": "centro",
+        "borda": "simples_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": false,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "Data: ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": true,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular_1",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "cidade",
+          "original": "Recife",
+          "alterado": "Caruaru",
+          "tipo": "outra_cidade"
+        },
+        {
+          "campo": "cns",
+          "original": "130292",
+          "alterado": "160298",
+          "tipo": "digitos_trocados"
+        }
+      ],
+      "indice": 0,
+      "arquivo": "Stamps/teste (77)_carimbo_retangular_1.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 996,
+        "y": 1770,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 476,
+        "altura_px": 205,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    },
+    {
+      "semente": 800423426,
+      "tipo": "retangular",
+      "cor": "preto",
+      "ruido": 0.22,
+      "rotacao": -4.74,
+      "dados": {
+        "cns": "130292",
+        "cidade": "Recife",
+        "uf": "PE",
+        "oficial": "Rafael Araújo Correia",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Miguel Souza Campos",
+        "endereco": "Rua do Imperador, nº 290, Santo Antônio, CEP 50030-000, Recife - PE",
+        "data_emissao": "12/01/2011",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS",
+        "forma_local": "hifen",
+        "separador_linha": " · ",
+        "escala_fonte": 1.017,
+        "ordem": [
+          "titulo",
+          "data",
+          "serventia",
+          "responsavel"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": false,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Resp.: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular_2",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 1,
+      "arquivo": "Stamps/teste (77)_carimbo_retangular_2.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 288,
+        "y": 1794,
+        "nivel": 1,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 504,
+        "altura_px": 222,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (77)_carimbado.png"
+}

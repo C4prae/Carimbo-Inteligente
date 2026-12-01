@@ -1,0 +1,140 @@
+{
+  "pdf": "documentos_sinteticos\\teste (69).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 2039001164,
+  "tipos_carimbos": [
+    "redondo"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "640439",
+    "matricula": "640439.01.55.2011.1.00028.020.0099987-41",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Paulo Campos Mendes",
+    "escrevente": "Fábio Fernandes Moreira",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Florianópolis",
+    "uf": "SC",
+    "endereco": "Rua Felipe Schmidt, nº 247, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "08/06/2011"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"640439\",\n  \"matricula\": \"640439.01.55.2011.1.00028.020.0099987-41\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Paulo Campos Mendes\",\n  \"escrevente\": \"Fábio Fernandes Moreira\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Florianópolis\",\n  \"uf\": \"SC\",\n  \"endereco\": \"Rua Felipe Schmidt, nº 247, Centro, CEP 88010-001, Florianópolis - SC\",\n  \"data_emissao\": \"08/06/2011\"\n}",
+  "campos_extraidos": {
+    "cns": "640439",
+    "uf": "SC",
+    "cidade": "Florianópolis",
+    "oficial": "Paulo Campos Mendes",
+    "escrevente": "Fábio Fernandes Moreira",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Rua Felipe Schmidt, nº 247, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "08/06/2011"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "640439",
+    "cidade": "Florianópolis",
+    "uf": "SC",
+    "oficial": "Paulo Campos Mendes",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Fábio Fernandes Moreira",
+    "endereco": "Rua Felipe Schmidt, nº 247, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "08/06/2011",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 2039002164,
+      "tipo": "redondo",
+      "cor": "preto",
+      "ruido": 0.54,
+      "rotacao": 3.05,
+      "dados": {
+        "cns": "640439",
+        "cidade": "Florianópolis",
+        "uf": "SC",
+        "oficial": "Paulo Campos Mendes",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Fábio Fernandes Moreira",
+        "endereco": "Rua Felipe Schmidt, nº 247, Centro, CEP 88010-001, Florianópolis - SC",
+        "data_emissao": "08/06/2011",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "Serventia",
+        "forma_local": "ponto",
+        "separador_linha": " · ",
+        "escala_fonte": 1.08,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "filete",
+          "responsavel",
+          "endereco",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "data",
+        "centro": "cidade",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "redondo",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (69)_carimbo_redondo.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 366,
+        "y": 1866,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 259,
+        "altura_px": 259,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (69)_carimbado.png"
+}

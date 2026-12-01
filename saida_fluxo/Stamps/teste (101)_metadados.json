@@ -1,0 +1,156 @@
+{
+  "pdf": "documentos_sinteticos\\teste (101).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1501924950,
+  "tipos_carimbos": [
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": true,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "556118",
+    "matricula": "556118.01.55.2019.1.00198.030.0178467-33",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "José Dias Martins",
+    "escrevente": "Beatriz Campos Silva",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Porto Alegre",
+    "uf": "RS",
+    "endereco": "Rua dos Andradas, nº 1506, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+    "data_emissao": "23/01/2020"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"556118\",\n  \"matricula\": \"556118.01.55.2019.1.00198.030.0178467-33\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"José Dias Martins\",\n  \"escrevente\": \"Beatriz Campos Silva\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Porto Alegre\",\n  \"uf\": \"RS\",\n  \"endereco\": \"Rua dos Andradas, nº 1506, Centro Histórico, CEP 90010-000, Porto Alegre - RS\",\n  \"data_emissao\": \"23/01/2020\"\n}",
+  "campos_extraidos": {
+    "cns": "556118",
+    "uf": "RS",
+    "cidade": "Porto Alegre",
+    "oficial": "José Dias Martins",
+    "escrevente": "Beatriz Campos Silva",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Rua dos Andradas, nº 1506, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+    "data_emissao": "23/01/2020"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "556118",
+    "cidade": "Porto Alegre",
+    "uf": "RS",
+    "oficial": "José Dias Martins",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Beatriz Campos Silva",
+    "endereco": "Rua dos Andradas, nº 1506, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+    "data_emissao": "23/01/2020",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1501925950,
+      "tipo": "retangular",
+      "cor": "preto",
+      "ruido": 0.39,
+      "rotacao": 7.66,
+      "dados": {
+        "cns": "556118",
+        "cidade": "Pelotas",
+        "uf": "RS",
+        "oficial": "José Dias Martins",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Beatriz Campos Silva",
+        "endereco": "Rua dos Andradas, nº 1506, Centro Histórico, CEP 90010-000, Pelotas - RS",
+        "data_emissao": "23/01/2018",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "upper",
+        "formato_data": "numerico",
+        "rotulo_cns": "Cód. CNS",
+        "forma_local": "hifen",
+        "separador_linha": " - ",
+        "escala_fonte": 0.995,
+        "ordem": [
+          "responsavel",
+          "filete",
+          "data",
+          "filete",
+          "serventia",
+          "filete",
+          "endereco",
+          "filete",
+          "titulo"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": false,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Resp.: ",
+        "prefixo_data": "Emitido em ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "data_emissao",
+          "original": "23/01/2020",
+          "alterado": "23/01/2018",
+          "tipo": "data_diferente"
+        },
+        {
+          "campo": "cidade",
+          "original": "Porto Alegre",
+          "alterado": "Pelotas",
+          "tipo": "outra_cidade"
+        }
+      ],
+      "indice": 0,
+      "arquivo": "Stamps/teste (101)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 870,
+        "y": 1800,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 474,
+        "altura_px": 296,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (101)_carimbado.png"
+}

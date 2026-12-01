@@ -1,0 +1,151 @@
+{
+  "pdf": "documentos_sinteticos\\teste (65).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 128572831,
+  "tipos_carimbos": [
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": true,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "848550",
+    "matricula": "848550.01.55.1986.1.00351.209.0178026-56",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Laura Moreira Cardoso",
+    "escrevente": "Larissa Teixeira Mendes",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Porto Alegre",
+    "uf": "RS",
+    "endereco": "Rua dos Andradas, nº 138, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+    "data_emissao": "18/05/2011"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"848550\",\n  \"matricula\": \"848550.01.55.1986.1.00351.209.0178026-56\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Laura Moreira Cardoso\",\n  \"escrevente\": \"Larissa Teixeira Mendes\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Porto Alegre\",\n  \"uf\": \"RS\",\n  \"endereco\": \"Rua dos Andradas, nº 138, Centro Histórico, CEP 90010-000, Porto Alegre - RS\",\n  \"data_emissao\": \"18/05/2011\"\n}",
+  "campos_extraidos": {
+    "cns": "848550",
+    "uf": "RS",
+    "cidade": "Porto Alegre",
+    "oficial": "Laura Moreira Cardoso",
+    "escrevente": "Larissa Teixeira Mendes",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Rua dos Andradas, nº 138, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+    "data_emissao": "18/05/2011"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "848550",
+    "cidade": "Porto Alegre",
+    "uf": "RS",
+    "oficial": "Laura Moreira Cardoso",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Larissa Teixeira Mendes",
+    "endereco": "Rua dos Andradas, nº 138, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+    "data_emissao": "18/05/2011",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 128573831,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.45,
+      "rotacao": 1.75,
+      "dados": {
+        "cns": "848550",
+        "cidade": "Porto Alegre",
+        "uf": "RS",
+        "oficial": "Laura Moreira Cardoso",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Davi das Neves Pacheco",
+        "endereco": "Rua dos Andradas, nº 538, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+        "data_emissao": "18/05/2011",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "Serventia",
+        "forma_local": "ponto",
+        "separador_linha": " - ",
+        "escala_fonte": 0.95,
+        "ordem": [
+          "titulo",
+          "responsavel",
+          "serventia",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "simples_arredondada",
+        "rotulo_oficial": "Oficial Titular: ",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente Autorizado(a): ",
+        "prefixo_data": "Data: ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "escrevente",
+          "original": "Larissa Teixeira Mendes",
+          "alterado": "Davi das Neves Pacheco",
+          "tipo": "nome_diferente"
+        },
+        {
+          "campo": "endereco",
+          "original": "Rua dos Andradas, nº 138, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+          "alterado": "Rua dos Andradas, nº 538, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+          "tipo": "numero_alterado"
+        }
+      ],
+      "indice": 0,
+      "arquivo": "Stamps/teste (65)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 696,
+        "y": 1764,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 568,
+        "altura_px": 238,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (65)_carimbado.png"
+}

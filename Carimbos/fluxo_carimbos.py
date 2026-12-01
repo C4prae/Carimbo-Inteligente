@@ -417,7 +417,14 @@ def executar_fluxo(pdf, saida_dir="saida_fluxo", pagina=0, modelo=MODELO, host=O
                    timeout=TIMEOUT_S, num_ctx=NUM_CTX, semente=None, tipos=CARIMBOS,
                    ruido_min=RUIDO_MIN, ruido_max=RUIDO_MAX, layout="aleatorio", cor=None,
                    dpi=DPI, extraidos_json=None, recorte_rodape=RECORTE_RODAPE, so_extrair=False,
-                   prob_sobreposicao=PROB_SOBREPOSICAO, aparencia=None, debug_mapa=False):
+                   prob_sobreposicao=PROB_SOBREPOSICAO, aparencia=None, debug_mapa=False,
+                   prob_erro=0.0, campos_erro=None, n_campos_erro=(1, 2), erro_em="sorteado"):
+    """
+    prob_erro     : chance (0 a 1) de o documento receber carimbo(s) com dados ERRADOS de propósito.
+    campos_erro   : campos que podem ser alterados (padrão: gc.CAMPOS_ERRO).
+    n_campos_erro : quantos campos alterar por carimbo errado (número ou faixa (min, max)).
+    erro_em       : com 2 carimbos, quais ficam errados: "um", "todos" ou "sorteado" (um ou todos).
+    """
     aparencia = {**APARENCIA, **(aparencia or {})}
     if not 0.0 <= ruido_min <= ruido_max <= 1.0:
         raise ValueError("Use 0 <= ruido_min <= ruido_max <= 1")
@@ -476,23 +483,50 @@ def executar_fluxo(pdf, saida_dir="saida_fluxo", pagina=0, modelo=MODELO, host=O
         dbg[mapa["texto"]] = (255, 0, 0)
         Image.fromarray(dbg).save(pasta_docs / f"{stem}_mapa_texto.png")
 
-    gerados = []
+    # Tipos repetidos (ex.: dois redondos) viram carimbos DIFERENTES entre si: semente própria,
+    # layout diferente dos já gerados do mesmo tipo e arquivo com sufixo _1, _2...
+    # Erro proposital: decide se o documento terá carimbo(s) com dados que não batem com ele
+    rng_erro = random.Random(semente + 13)
+    com_erro = set()
+    if prob_erro > 0 and rng_erro.random() < prob_erro:
+        modo = erro_em if erro_em in ("um", "todos") else rng_erro.choice(["um", "todos"])
+        com_erro = set(range(len(tipos))) if modo == "todos" else {rng_erro.randrange(len(tipos))}
+        _log(f"      ERRO PROPOSITAL em {len(com_erro)} de {len(tipos)} carimbo(s)")
+
+    gerados, layouts_vistos, contagem = [], {}, {}
+    repetidos = {t for t in tipos if list(tipos).count(t) > 1}
     for k, tipo in enumerate(tipos):
-        img, info = gc.gerar_carimbo_aleatorio(semente=semente + 1000 * (k + 1), tipo=tipo, cor=cor,
-                                               ruido=(ruido_min, ruido_max), dados=dados, layout=layout)
+        dados_k, alteracoes = dados, []
+        if k in com_erro:
+            dados_k, alteracoes = gc.adulterar_dados(dados, semente + 500 * (k + 1), campos_erro, n_campos_erro)
+        for tentativa in range(20):
+            img, info = gc.gerar_carimbo_aleatorio(semente=semente + 1000 * (k + 1) + 97 * tentativa, tipo=tipo,
+                                                   cor=cor, ruido=(ruido_min, ruido_max), dados=dados_k, layout=layout)
+            assinatura = json.dumps(info.get("layout"), sort_keys=True, default=str)
+            if assinatura not in layouts_vistos.setdefault(tipo, set()):
+                break
+        layouts_vistos[tipo].add(assinatura)
+        contagem[tipo] = contagem.get(tipo, 0) + 1
+        nome = f"{tipo}_{contagem[tipo]}" if tipo in repetidos else tipo
+        info["nome"] = nome
+        info["dados_corretos"] = not alteracoes
+        info["alteracoes"] = alteracoes
+        for alt in alteracoes:
+            _log(f"      {nome}: {alt['campo']} {alt['original']!r} -> {alt['alterado']!r} ({alt['tipo']})")
         larg_rel = float(rng.uniform(*LARGURA_REL[tipo]))
-        gerados.append((tipo, img, info, larg_rel))
+        gerados.append((tipo, img, info, larg_rel, k, nome))
 
     ocupado = np.zeros(doc_arr.shape[:2], bool)
     registros = []
     # os maiores primeiro (são os mais difíceis de encaixar)
-    for tipo, img, info, larg_rel in sorted(gerados, key=lambda g: -(g[3] * g[1].height / g[1].width * g[3])):
+    for tipo, img, info, larg_rel, k, nome in sorted(gerados, key=lambda g: -(g[3] * g[1].height / g[1].width * g[3])):
         im, pos, escala = posicionar_carimbo(mapa, img, doc_arr.shape[1], ocupado, rng, larg_rel,
                                              prob_sobreposicao)
-        arq = pasta_carimbos / f"{stem}_carimbo_{tipo}.png"
+        info["indice"] = k
+        arq = pasta_carimbos / f"{stem}_carimbo_{nome}.png"
         im.save(arq)                                              # RGBA, fundo transparente, tamanho usado no documento
         if pos is None:
-            _log(f"      AVISO {tipo}: não encontrei espaço no documento; carimbo NÃO aplicado")
+            _log(f"      AVISO {nome}: não encontrei espaço no documento; carimbo NÃO aplicado")
             info.update({"arquivo": rel(arq), "posicao": None, "aplicado": False})
         else:
             doc_arr = idoc.compor_na_digitalizacao(doc_arr, im, pos["x"], pos["y"], semente=info["semente"],
@@ -501,19 +535,22 @@ def executar_fluxo(pdf, saida_dir="saida_fluxo", pagina=0, modelo=MODELO, host=O
             info.update({"arquivo": rel(arq), "aplicado": True,
                          "posicao": {**pos, "largura_px": im.width, "altura_px": im.height,
                                      "escala": round(escala, 3)}})
-            _log(f"      {tipo}: ruído {info['ruido']} | {im.width}x{im.height}px em (x={pos['x']}, y={pos['y']}) "
+            _log(f"      {nome}: ruído {info['ruido']} | {im.width}x{im.height}px em (x={pos['x']}, y={pos['y']}) "
                  f"| sobreposição nível {pos['nivel']}"
                  f"{' (último recurso)' if pos.get('ultimo_recurso') else ''} -> {arq.name}")
         info["aparencia"] = dict(aparencia)
         registros.append(info)
     doc = Image.fromarray(doc_arr)
-    registros.sort(key=lambda r: list(tipos).index(r["tipo"]))
+    registros.sort(key=lambda r: r["indice"])
 
     # 5) Documento carimbado + metadados
     arq_doc = pasta_docs / f"{stem}_carimbado.png"
     doc.save(arq_doc, dpi=(dpi, dpi))
     meta = {
         "pdf": str(pdf), "pagina": pagina, "modelo": modelo_usado, "semente": semente,
+        "tipos_carimbos": list(tipos),
+        "prob_erro": prob_erro,
+        "erro_proposital": any(r["alteracoes"] for r in registros),
         "faixa_ruido": [ruido_min, ruido_max], "prob_sobreposicao": prob_sobreposicao,
         "resposta_bruta_modelo": bruto, "texto_bruto_modelo": texto_bruto,
         "campos_extraidos": extraidos, "campos_descartados": descartados, "notas": notas,
@@ -555,6 +592,12 @@ def _main():
                     help="1 = cor original da tinta; menor = mais acinzentada (padrão %(default)s)")
     ap.add_argument("--opacidade-tinta", type=float, default=APARENCIA["opacidade"],
                     help="opacidade máxima da tinta no papel, 0 a 1 (padrão %(default)s)")
+    ap.add_argument("--prob-erro", type=float, default=0.0,
+                    help="chance (0 a 1) de o carimbo ter dados ERRADOS de propósito (padrão 0)")
+    ap.add_argument("--campos-erro", default=",".join(gc.CAMPOS_ERRO),
+                    help="campos que podem ser alterados, ex.: cns,data_emissao")
+    ap.add_argument("--erro-em", choices=["sorteado", "um", "todos"], default="sorteado",
+                    help="com 2 carimbos: errar em um, em todos, ou sortear")
     ap.add_argument("--debug-mapa", action="store_true",
                     help="salva uma imagem mostrando o texto detectado (vermelho) e a moldura ignorada (azul)")
     a = ap.parse_args()
@@ -568,7 +611,9 @@ def _main():
                        tipos, a.ruido_min, a.ruido_max, a.layout, a.cor, a.dpi, a.extraidos,
                        0.0 if a.sem_recorte else RECORTE_RODAPE, a.so_extrair,
                        a.prob_sobreposicao, {"saturacao": a.saturacao, "opacidade": a.opacidade_tinta},
-                       a.debug_mapa)
+                       a.debug_mapa, prob_erro=a.prob_erro,
+                       campos_erro=[c.strip() for c in a.campos_erro.split(",") if c.strip()],
+                       erro_em=a.erro_em)
     except (ConnectionError, TimeoutError, RuntimeError, ValueError, FileNotFoundError, ImportError) as e:
         print(f"\nERRO: {e}", file=sys.stderr)
         raise SystemExit(1)

@@ -1,0 +1,213 @@
+{
+  "pdf": "documentos_sinteticos\\teste (29).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1530798246,
+  "tipos_carimbos": [
+    "redondo",
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "175558",
+    "matricula": "175558.01.55.1996.1.00269.286.0022511-36",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Aline Gomes Lopes",
+    "escrevente": "Valentina Gomes Pinto",
+    "cargo": "ESCREVENTE SUBSTITUTO",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "endereco": "Praça da Sé, nº 556, Sé, CEP 01001-000, São Paulo - SP",
+    "data_emissao": "14/05/2019"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"175558\",\n  \"matricula\": \"175558.01.55.1996.1.00269.286.0022511-36\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Aline Gomes Lopes\",\n  \"escrevente\": \"Valentina Gomes Pinto\",\n  \"cargo\": \"ESCREVENTE SUBSTITUTO\",\n  \"cidade\": \"São Paulo\",\n  \"uf\": \"SP\",\n  \"endereco\": \"Praça da Sé, nº 556, Sé, CEP 01001-000, São Paulo - SP\",\n  \"data_emissao\": \"14/05/2019\"\n}",
+  "campos_extraidos": {
+    "cns": "175558",
+    "uf": "SP",
+    "cidade": "São Paulo",
+    "oficial": "Aline Gomes Lopes",
+    "escrevente": "Valentina Gomes Pinto",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "ESCREVENTE SUBSTITUTO",
+    "endereco": "Praça da Sé, nº 556, Sé, CEP 01001-000, São Paulo - SP",
+    "data_emissao": "14/05/2019"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "175558",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "oficial": "Aline Gomes Lopes",
+    "cargo": "ESCREVENTE SUBSTITUTO",
+    "escrevente": "Valentina Gomes Pinto",
+    "endereco": "Praça da Sé, nº 556, Sé, CEP 01001-000, São Paulo - SP",
+    "data_emissao": "14/05/2019",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1530799246,
+      "tipo": "redondo",
+      "cor": "preto",
+      "ruido": 0.36,
+      "rotacao": -7.53,
+      "dados": {
+        "cns": "175558",
+        "cidade": "São Paulo",
+        "uf": "SP",
+        "oficial": "Aline Gomes Lopes",
+        "cargo": "ESCREVENTE SUBSTITUTO",
+        "escrevente": "Valentina Gomes Pinto",
+        "endereco": "Praça da Sé, nº 556, Sé, CEP 01001-000, São Paulo - SP",
+        "data_emissao": "14/05/2019",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "extenso",
+        "rotulo_cns": "Serventia",
+        "forma_local": "hifen",
+        "separador_linha": " • ",
+        "escala_fonte": 1.069,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "filete",
+          "responsavel",
+          "endereco",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "simples",
+        "separador_arco": "nenhum",
+        "estrela_centro": false,
+        "dou_fe": false
+      },
+      "nome": "redondo",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (29)_carimbo_redondo.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 210,
+        "y": 1794,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 256,
+        "altura_px": 256,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    },
+    {
+      "semente": 1530800246,
+      "tipo": "retangular",
+      "cor": "preto",
+      "ruido": 0.46,
+      "rotacao": -6.62,
+      "dados": {
+        "cns": "175558",
+        "cidade": "São Paulo",
+        "uf": "SP",
+        "oficial": "Aline Gomes Lopes",
+        "cargo": "ESCREVENTE SUBSTITUTO",
+        "escrevente": "Valentina Gomes Pinto",
+        "endereco": "Praça da Sé, nº 556, Sé, CEP 01001-000, São Paulo - SP",
+        "data_emissao": "14/05/2019",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS",
+        "forma_local": "barra",
+        "separador_linha": " • ",
+        "escala_fonte": 0.956,
+        "ordem": [
+          "titulo",
+          "data",
+          "filete",
+          "serventia",
+          "responsavel"
+        ],
+        "alinhamento": "esquerda",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 1,
+      "arquivo": "Stamps/teste (29)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 492,
+        "y": 1746,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 466,
+        "altura_px": 239,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (29)_carimbado.png"
+}

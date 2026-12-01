@@ -1,0 +1,140 @@
+{
+  "pdf": "documentos_sinteticos\\teste (113).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1722807815,
+  "tipos_carimbos": [
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "990249",
+    "matricula": "990249.01.55.1996.1.00107.171.0126801-50",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Gustavo Almeida Correia",
+    "escrevente": "Júlia Araújo Barbosa",
+    "cargo": "OFICIAL SUBSTITUTO",
+    "cidade": "Brasília",
+    "uf": "DF",
+    "endereco": "SBS Quadra 2, nº 1639, Asa Sul, CEP 70040-902, Brasília - DF",
+    "data_emissao": "13/06/2010"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"990249\",\n  \"matricula\": \"990249.01.55.1996.1.00107.171.0126801-50\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Gustavo Almeida Correia\",\n  \"escrevente\": \"Júlia Araújo Barbosa\",\n  \"cargo\": \"OFICIAL SUBSTITUTO\",\n  \"cidade\": \"Brasília\",\n  \"uf\": \"DF\",\n  \"endereco\": \"SBS Quadra 2, nº 1639, Asa Sul, CEP 70040-902, Brasília - DF\",\n  \"data_emissao\": \"13/06/2010\"\n}",
+  "campos_extraidos": {
+    "cns": "990249",
+    "uf": "DF",
+    "cidade": "Brasília",
+    "oficial": "Gustavo Almeida Correia",
+    "escrevente": "Júlia Araújo Barbosa",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL SUBSTITUTO",
+    "endereco": "SBS Quadra 2, nº 1639, Asa Sul, CEP 70040-902, Brasília - DF",
+    "data_emissao": "13/06/2010"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "990249",
+    "cidade": "Brasília",
+    "uf": "DF",
+    "oficial": "Gustavo Almeida Correia",
+    "cargo": "OFICIAL SUBSTITUTO",
+    "escrevente": "Júlia Araújo Barbosa",
+    "endereco": "SBS Quadra 2, nº 1639, Asa Sul, CEP 70040-902, Brasília - DF",
+    "data_emissao": "13/06/2010",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1722808815,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.5,
+      "rotacao": -5.25,
+      "dados": {
+        "cns": "990249",
+        "cidade": "Brasília",
+        "uf": "DF",
+        "oficial": "Gustavo Almeida Correia",
+        "cargo": "OFICIAL SUBSTITUTO",
+        "escrevente": "Júlia Araújo Barbosa",
+        "endereco": "SBS Quadra 2, nº 1639, Asa Sul, CEP 70040-902, Brasília - DF",
+        "data_emissao": "13/06/2010",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "upper",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS nº",
+        "forma_local": "hifen",
+        "separador_linha": " | ",
+        "escala_fonte": 0.987,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "filete",
+          "responsavel",
+          "filete",
+          "data"
+        ],
+        "alinhamento": "esquerda",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "Oficial: ",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "Data: ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (113)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 558,
+        "y": 1800,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 468,
+        "altura_px": 246,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (113)_carimbado.png"
+}

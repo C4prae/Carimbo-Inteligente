@@ -1,0 +1,143 @@
+{
+  "pdf": "documentos_sinteticos\\teste (94).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 860106313,
+  "tipos_carimbos": [
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "048823",
+    "matricula": "048823.01.55.2021.1.00004.041.0226571-86",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Laura Nascimento Fernandes",
+    "escrevente": "Giovana Lopes Nascimento",
+    "cargo": "ESCREVENTE AUTORIZADO",
+    "cidade": "Goiânia",
+    "uf": "GO",
+    "endereco": "Avenida Goiás, nº 236, Setor Central, CEP 74003-010, Goiânia - GO",
+    "data_emissao": "23/01/2022"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"048823\",\n  \"matricula\": \"048823.01.55.2021.1.00004.041.0226571-86\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Laura Nascimento Fernandes\",\n  \"escrevente\": \"Giovana Lopes Nascimento\",\n  \"cargo\": \"ESCREVENTE AUTORIZADO\",\n  \"cidade\": \"Goiânia\",\n  \"uf\": \"GO\",\n  \"endereco\": \"Avenida Goiás, nº 236, Setor Central, CEP 74003-010, Goiânia - GO\",\n  \"data_emissao\": \"23/01/2022\"\n}",
+  "campos_extraidos": {
+    "cns": "048823",
+    "uf": "GO",
+    "cidade": "Goiânia",
+    "oficial": "Laura Nascimento Fernandes",
+    "escrevente": "Giovana Lopes Nascimento",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "ESCREVENTE AUTORIZADO",
+    "endereco": "Avenida Goiás, nº 236, Setor Central, CEP 74003-010, Goiânia - GO",
+    "data_emissao": "23/01/2022"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "048823",
+    "cidade": "Goiânia",
+    "uf": "GO",
+    "oficial": "Laura Nascimento Fernandes",
+    "cargo": "ESCREVENTE AUTORIZADO",
+    "escrevente": "Giovana Lopes Nascimento",
+    "endereco": "Avenida Goiás, nº 236, Setor Central, CEP 74003-010, Goiânia - GO",
+    "data_emissao": "23/01/2022",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 860107313,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.13,
+      "rotacao": 3.32,
+      "dados": {
+        "cns": "048823",
+        "cidade": "Goiânia",
+        "uf": "GO",
+        "oficial": "Laura Nascimento Fernandes",
+        "cargo": "ESCREVENTE AUTORIZADO",
+        "escrevente": "Giovana Lopes Nascimento",
+        "endereco": "Avenida Goiás, nº 236, Setor Central, CEP 74003-010, Goiânia - GO",
+        "data_emissao": "23/01/2022",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "hifen",
+        "rotulo_cns": "CNS",
+        "forma_local": "hifen",
+        "separador_linha": " • ",
+        "escala_fonte": 0.969,
+        "ordem": [
+          "titulo",
+          "filete",
+          "data",
+          "filete",
+          "serventia",
+          "filete",
+          "endereco",
+          "filete",
+          "responsavel"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": false,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "",
+        "serventia_em_duas_linhas": true,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (94)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 828,
+        "y": 1728,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 577,
+        "altura_px": 334,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (94)_carimbado.png"
+}

@@ -1,0 +1,230 @@
+{
+  "pdf": "documentos_sinteticos\\teste (109).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1151091341,
+  "tipos_carimbos": [
+    "redondo",
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": true,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "714153",
+    "matricula": "714153.01.55.2022.1.00201.005.0077641-23",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Gabriela Ferreira Pinto",
+    "escrevente": "Camila Rocha Ferreira",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Fortaleza",
+    "uf": "CE",
+    "endereco": "Rua Major Facundo, nº 110, Centro, CEP 60025-061, Fortaleza - CE",
+    "data_emissao": "01/11/2022"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"714153\",\n  \"matricula\": \"714153.01.55.2022.1.00201.005.0077641-23\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Gabriela Ferreira Pinto\",\n  \"escrevente\": \"Camila Rocha Ferreira\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Fortaleza\",\n  \"uf\": \"CE\",\n  \"endereco\": \"Rua Major Facundo, nº 110, Centro, CEP 60025-061, Fortaleza - CE\",\n  \"data_emissao\": \"01/11/2022\"\n}",
+  "campos_extraidos": {
+    "cns": "714153",
+    "uf": "CE",
+    "cidade": "Fortaleza",
+    "oficial": "Gabriela Ferreira Pinto",
+    "escrevente": "Camila Rocha Ferreira",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Rua Major Facundo, nº 110, Centro, CEP 60025-061, Fortaleza - CE",
+    "data_emissao": "01/11/2022"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "714153",
+    "cidade": "Fortaleza",
+    "uf": "CE",
+    "oficial": "Gabriela Ferreira Pinto",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Camila Rocha Ferreira",
+    "endereco": "Rua Major Facundo, nº 110, Centro, CEP 60025-061, Fortaleza - CE",
+    "data_emissao": "01/11/2022",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1151092341,
+      "tipo": "redondo",
+      "cor": "azul",
+      "ruido": 0.13,
+      "rotacao": 4.66,
+      "dados": {
+        "cns": "714153",
+        "cidade": "Fortaleza",
+        "uf": "CE",
+        "oficial": "Gabriela Ferreira Pinto",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Camila Rocha Ferreira",
+        "endereco": "Rua Major Facundo, nº 110, Centro, CEP 60025-061, Fortaleza - CE",
+        "data_emissao": "01/11/2022",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "hifen",
+        "rotulo_cns": "CNS",
+        "forma_local": "parenteses",
+        "separador_linha": " | ",
+        "escala_fonte": 0.961,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "filete",
+          "responsavel",
+          "endereco",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "oficial",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "redondo",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (109)_carimbo_redondo.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 294,
+        "y": 1716,
+        "nivel": 1,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 310,
+        "altura_px": 310,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    },
+    {
+      "semente": 1151093341,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.21,
+      "rotacao": -7.56,
+      "dados": {
+        "cns": "714153",
+        "cidade": "Fortaleza",
+        "uf": "CE",
+        "oficial": "Gabriela Ferreira Pinto",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Camila Rocha Ferreira",
+        "endereco": "Rua Major Facundo, nº 610, Centro, CEP 60025-061, Fortaleza - CE",
+        "data_emissao": "11/01/2022",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "pontos",
+        "rotulo_cns": "Cód. CNS",
+        "forma_local": "hifen",
+        "separador_linha": " · ",
+        "escala_fonte": 0.982,
+        "ordem": [
+          "responsavel",
+          "filete",
+          "endereco",
+          "filete",
+          "serventia",
+          "filete",
+          "data",
+          "filete",
+          "titulo"
+        ],
+        "alinhamento": "esquerda",
+        "borda": "simples_reta",
+        "rotulo_oficial": "Oficial: ",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "",
+        "serventia_em_duas_linhas": true,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "data_emissao",
+          "original": "01/11/2022",
+          "alterado": "11/01/2022",
+          "tipo": "data_diferente"
+        },
+        {
+          "campo": "endereco",
+          "original": "Rua Major Facundo, nº 110, Centro, CEP 60025-061, Fortaleza - CE",
+          "alterado": "Rua Major Facundo, nº 610, Centro, CEP 60025-061, Fortaleza - CE",
+          "tipo": "numero_alterado"
+        }
+      ],
+      "indice": 1,
+      "arquivo": "Stamps/teste (109)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 834,
+        "y": 1740,
+        "nivel": 1,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 561,
+        "altura_px": 372,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (109)_carimbado.png"
+}

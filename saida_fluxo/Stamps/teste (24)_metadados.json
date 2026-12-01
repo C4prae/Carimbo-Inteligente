@@ -1,0 +1,140 @@
+{
+  "pdf": "documentos_sinteticos\\teste (24).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 201142055,
+  "tipos_carimbos": [
+    "redondo"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "939613",
+    "matricula": "939613.01.55.1989.1.00117.030.0137758-35",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Samuel Souza Costa",
+    "escrevente": "Fernanda Fernandes Almeida",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Salvador",
+    "uf": "BA",
+    "endereco": "Avenida Sete de Setembro, nº 1026, Centro, CEP 40020-000, Salvador - BA",
+    "data_emissao": "13/01/2013"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"939613\",\n  \"matricula\": \"939613.01.55.1989.1.00117.030.0137758-35\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Samuel Souza Costa\",\n  \"escrevente\": \"Fernanda Fernandes Almeida\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Salvador\",\n  \"uf\": \"BA\",\n  \"endereco\": \"Avenida Sete de Setembro, nº 1026, Centro, CEP 40020-000, Salvador - BA\",\n  \"data_emissao\": \"13/01/2013\"\n}",
+  "campos_extraidos": {
+    "cns": "939613",
+    "uf": "BA",
+    "cidade": "Salvador",
+    "oficial": "Samuel Souza Costa",
+    "escrevente": "Fernanda Fernandes Almeida",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Avenida Sete de Setembro, nº 1026, Centro, CEP 40020-000, Salvador - BA",
+    "data_emissao": "13/01/2013"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "939613",
+    "cidade": "Salvador",
+    "uf": "BA",
+    "oficial": "Samuel Souza Costa",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Fernanda Fernandes Almeida",
+    "endereco": "Avenida Sete de Setembro, nº 1026, Centro, CEP 40020-000, Salvador - BA",
+    "data_emissao": "13/01/2013",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 201143055,
+      "tipo": "redondo",
+      "cor": "azul",
+      "ruido": 0.14,
+      "rotacao": -5.87,
+      "dados": {
+        "cns": "939613",
+        "cidade": "Salvador",
+        "uf": "BA",
+        "oficial": "Samuel Souza Costa",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Fernanda Fernandes Almeida",
+        "endereco": "Avenida Sete de Setembro, nº 1026, Centro, CEP 40020-000, Salvador - BA",
+        "data_emissao": "13/01/2013",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "pontos",
+        "rotulo_cns": "Cód. CNS",
+        "forma_local": "hifen",
+        "separador_linha": " · ",
+        "escala_fonte": 1.054,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "filete",
+          "responsavel",
+          "endereco",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "data",
+        "centro": "cns",
+        "aneis": "sem_interno",
+        "separador_arco": "estrelas",
+        "estrela_centro": false,
+        "dou_fe": true
+      },
+      "nome": "redondo",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (24)_carimbo_redondo.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 192,
+        "y": 192,
+        "nivel": 2,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 261,
+        "altura_px": 261,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (24)_carimbado.png"
+}

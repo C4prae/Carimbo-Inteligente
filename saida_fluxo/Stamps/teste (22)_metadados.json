@@ -1,0 +1,156 @@
+{
+  "pdf": "documentos_sinteticos\\teste (22).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1876576232,
+  "tipos_carimbos": [
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": true,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "561217",
+    "matricula": "561217.01.55.1990.1.00164.202.0243139-90",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "José Batista Vieira",
+    "escrevente": "Lucas Lima Ferreira",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Curitiba",
+    "uf": "PR",
+    "endereco": "Rua XV de Novembro, nº 89, Centro, CEP 80010-010, Curitiba - PR",
+    "data_emissao": "24/03/2020"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"561217\",\n  \"matricula\": \"561217.01.55.1990.1.00164.202.0243139-90\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"José Batista Vieira\",\n  \"escrevente\": \"Lucas Lima Ferreira\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Curitiba\",\n  \"uf\": \"PR\",\n  \"endereco\": \"Rua XV de Novembro, nº 89, Centro, CEP 80010-010, Curitiba - PR\",\n  \"data_emissao\": \"24/03/2020\"\n}",
+  "campos_extraidos": {
+    "cns": "561217",
+    "uf": "PR",
+    "cidade": "Curitiba",
+    "oficial": "José Batista Vieira",
+    "escrevente": "Lucas Lima Ferreira",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Rua XV de Novembro, nº 89, Centro, CEP 80010-010, Curitiba - PR",
+    "data_emissao": "24/03/2020"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "561217",
+    "cidade": "Curitiba",
+    "uf": "PR",
+    "oficial": "José Batista Vieira",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Lucas Lima Ferreira",
+    "endereco": "Rua XV de Novembro, nº 89, Centro, CEP 80010-010, Curitiba - PR",
+    "data_emissao": "24/03/2020",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1876577232,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.49,
+      "rotacao": -6.78,
+      "dados": {
+        "cns": "561217",
+        "cidade": "Curitiba",
+        "uf": "AP",
+        "oficial": "José Batista Vieira",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Lucas Lima Ferreira",
+        "endereco": "Rua XV de Novembro, nº 89, Centro, CEP 80010-010, Curitiba - AP",
+        "data_emissao": "24/03/2022",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS",
+        "forma_local": "hifen",
+        "separador_linha": " · ",
+        "escala_fonte": 1.017,
+        "ordem": [
+          "titulo",
+          "filete",
+          "responsavel",
+          "filete",
+          "endereco",
+          "filete",
+          "data",
+          "filete",
+          "serventia"
+        ],
+        "alinhamento": "esquerda",
+        "borda": "simples_arredondada",
+        "rotulo_oficial": "Oficial: ",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente Autorizado(a): ",
+        "prefixo_data": "Data: ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "uf",
+          "original": "PR",
+          "alterado": "AP",
+          "tipo": "uf_incoerente_com_cidade"
+        },
+        {
+          "campo": "data_emissao",
+          "original": "24/03/2020",
+          "alterado": "24/03/2022",
+          "tipo": "data_diferente"
+        }
+      ],
+      "indice": 0,
+      "arquivo": "Stamps/teste (22)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 528,
+        "y": 1770,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 485,
+        "altura_px": 306,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (22)_carimbado.png"
+}

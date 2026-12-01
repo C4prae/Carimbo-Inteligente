@@ -3,10 +3,10 @@ from pathlib import Path
 
 from smartstamp import SmartStamp
 
-TEST_DOCS_DIR = Path(__file__).parent / "test_docs"
+TEST_DOCS_DIR = Path(__file__).parent / "saida_fluxo" / "docs"
 
 # Nome do documento (imagem ou PDF) dentro da pasta test_docs
-DOCUMENTO = "teste (2)_carimbado.png"
+DOCUMENTO = "teste (104)_carimbado.png"
 
 
 def main():
@@ -26,6 +26,7 @@ def main():
     doc.limpa_carimbos()        # step 2: limpeza de cada recorte de step 1/carimbos
     doc.pln()                   # step 3: tipo + dados do cartório impressos no documento (Tesseract)
     doc.ocr_carimbo()           # step 4: dados do cartório lidos nos carimbos limpos (RapidOCR)
+    doc.validacao_cruzada()     # step 5: cruza os dados do documento (step 3) com os dos carimbos (step 4)
 
 
 if __name__ == "__main__":

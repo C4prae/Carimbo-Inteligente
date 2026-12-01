@@ -1,0 +1,233 @@
+{
+  "pdf": "documentos_sinteticos\\teste (67).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1193515443,
+  "tipos_carimbos": [
+    "retangular",
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": true,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "141636",
+    "matricula": "141636.01.55.2025.1.00163.084.0139624-28",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Gustavo Machado Pereira",
+    "escrevente": "Bruno Ramos Cardoso",
+    "cargo": "OFICIAL SUBSTITUTO",
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ",
+    "endereco": "Rua da Assembleia, nº 275, Centro, CEP 20040-002, Rio de Janeiro - RJ",
+    "data_emissao": "27/09/2025"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"141636\",\n  \"matricula\": \"141636.01.55.2025.1.00163.084.0139624-28\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Gustavo Machado Pereira\",\n  \"escrevente\": \"Bruno Ramos Cardoso\",\n  \"cargo\": \"OFICIAL SUBSTITUTO\",\n  \"cidade\": \"Rio de Janeiro\",\n  \"uf\": \"RJ\",\n  \"endereco\": \"Rua da Assembleia, nº 275, Centro, CEP 20040-002, Rio de Janeiro - RJ\",\n  \"data_emissao\": \"27/09/2025\"\n}",
+  "campos_extraidos": {
+    "cns": "141636",
+    "uf": "RJ",
+    "cidade": "Rio de Janeiro",
+    "oficial": "Gustavo Machado Pereira",
+    "escrevente": "Bruno Ramos Cardoso",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL SUBSTITUTO",
+    "endereco": "Rua da Assembleia, nº 275, Centro, CEP 20040-002, Rio de Janeiro - RJ",
+    "data_emissao": "27/09/2025"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "141636",
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ",
+    "oficial": "Gustavo Machado Pereira",
+    "cargo": "OFICIAL SUBSTITUTO",
+    "escrevente": "Bruno Ramos Cardoso",
+    "endereco": "Rua da Assembleia, nº 275, Centro, CEP 20040-002, Rio de Janeiro - RJ",
+    "data_emissao": "27/09/2025",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1193516443,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.13,
+      "rotacao": -6.21,
+      "dados": {
+        "cns": "141636",
+        "cidade": "Rio de Janeiro",
+        "uf": "RJ",
+        "oficial": "Gustavo Machado Gabriel",
+        "cargo": "OFICIAL SUBSTITUTO",
+        "escrevente": "Bruno Ramos Cardoso",
+        "endereco": "Rua da Assembleia, nº 275, Centro, CEP 20040-002, Rio de Janeiro - RJ",
+        "data_emissao": "27/09/2025",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "Serventia",
+        "forma_local": "parenteses",
+        "separador_linha": " - ",
+        "escala_fonte": 1.019,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "endereco",
+          "responsavel",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_reta",
+        "rotulo_oficial": "Oficial: ",
+        "mostrar_cargo": false,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Resp.: ",
+        "prefixo_data": "Emitido em ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular_1",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "oficial",
+          "original": "Gustavo Machado Pereira",
+          "alterado": "Gustavo Machado Gabriel",
+          "tipo": "nome_diferente"
+        }
+      ],
+      "indice": 0,
+      "arquivo": "Stamps/teste (67)_carimbo_retangular_1.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 456,
+        "y": 1746,
+        "nivel": 1,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 584,
+        "altura_px": 305,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    },
+    {
+      "semente": 1193517443,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.17,
+      "rotacao": -4.7,
+      "dados": {
+        "cns": "141663",
+        "cidade": "Rio de Janeiro",
+        "uf": "RJ",
+        "oficial": "Gustavo Machado Pereira",
+        "cargo": "OFICIAL SUBSTITUTO",
+        "escrevente": "Bruno Ramos Cardoso",
+        "endereco": "Rua da Assembleia, nº 275, Centro, CEP 20040-002, Rio de Janeiro - RJ",
+        "data_emissao": "27/09/2027",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "extenso",
+        "rotulo_cns": "CNS",
+        "forma_local": "barra",
+        "separador_linha": " | ",
+        "escala_fonte": 0.974,
+        "ordem": [
+          "data",
+          "serventia",
+          "filete",
+          "responsavel",
+          "filete",
+          "titulo"
+        ],
+        "alinhamento": "centro",
+        "borda": "simples_arredondada",
+        "rotulo_oficial": "Oficial Titular: ",
+        "mostrar_cargo": false,
+        "mostrar_escrevente": false,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular_2",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "cns",
+          "original": "141636",
+          "alterado": "141663",
+          "tipo": "digitos_trocados"
+        },
+        {
+          "campo": "data_emissao",
+          "original": "27/09/2025",
+          "alterado": "27/09/2027",
+          "tipo": "data_diferente"
+        }
+      ],
+      "indice": 1,
+      "arquivo": "Stamps/teste (67)_carimbo_retangular_2.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 1044,
+        "y": 1932,
+        "nivel": 1,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 444,
+        "altura_px": 195,
+        "escala": 0.774
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (67)_carimbado.png"
+}

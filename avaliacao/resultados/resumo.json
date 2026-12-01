@@ -1,0 +1,793 @@
+{
+  "A": {
+    "documentos": 90,
+    "com_erro": 0,
+    "exp2_extracao": {
+      "redondo": {
+        "carimbos": 66,
+        "recall_075": 1.0,
+        "recall_030": 1.0,
+        "iou_medio_detectados": 0.9496,
+        "iou_medio_melhor_caixa": 0.9496,
+        "conf_media_melhor_caixa": 0.9744
+      },
+      "retangular": {
+        "carimbos": 77,
+        "recall_075": 1.0,
+        "recall_030": 1.0,
+        "iou_medio_detectados": 0.9708,
+        "iou_medio_melhor_caixa": 0.9708,
+        "conf_media_melhor_caixa": 0.9573
+      },
+      "todos": {
+        "carimbos": 143,
+        "recall_075": 1.0,
+        "recall_030": 1.0,
+        "iou_medio_detectados": 0.961,
+        "iou_medio_melhor_caixa": 0.961,
+        "conf_media_melhor_caixa": 0.9652,
+        "precisao_075": 1.0
+      },
+      "sobre_texto": {
+        "carimbos": 8,
+        "recall_075": 1.0
+      },
+      "espaco_livre": {
+        "carimbos": 135,
+        "recall_075": 1.0
+      },
+      "limpeza": {
+        "carimbos": 143,
+        "falhas": 0,
+        "redondo": {
+          "pipeline": {
+            "precisao": 0.9539,
+            "recall": 0.7671,
+            "f1": 0.8483
+          },
+          "otsu": {
+            "precisao": 0.8373,
+            "recall": 0.972,
+            "f1": 0.8992
+          }
+        },
+        "retangular": {
+          "pipeline": {
+            "precisao": 0.972,
+            "recall": 0.7692,
+            "f1": 0.8579
+          },
+          "otsu": {
+            "precisao": 0.8814,
+            "recall": 0.9678,
+            "f1": 0.9224
+          }
+        },
+        "todos": {
+          "pipeline": {
+            "precisao": 0.9637,
+            "recall": 0.7683,
+            "f1": 0.8535
+          },
+          "otsu": {
+            "precisao": 0.8611,
+            "recall": 0.9697,
+            "f1": 0.9117
+          }
+        },
+        "sobre_texto": {
+          "pipeline": {
+            "f1": 0.8481
+          },
+          "otsu": {
+            "f1": 0.9121
+          }
+        }
+      }
+    },
+    "exp3_ocr": {
+      "tesseract": {
+        "campos_avaliados": 602,
+        "acerto": 0.907,
+        "encontrados": 0.9668,
+        "cer_medio": 0.0388,
+        "conf_media_palavras": 0.6959,
+        "tipo_nascimento": 1.0,
+        "por_campo": {
+          "cns": {
+            "n": 73,
+            "acerto": 1.0,
+            "cer": 0.0
+          },
+          "matricula": {
+            "n": 73,
+            "acerto": 0.9041,
+            "cer": 0.0959
+          },
+          "oficial": {
+            "n": 66,
+            "acerto": 0.9697,
+            "cer": 0.0027
+          },
+          "escrevente": {
+            "n": 66,
+            "acerto": 0.9848,
+            "cer": 0.0007
+          },
+          "cargo": {
+            "n": 66,
+            "acerto": 0.9697,
+            "cer": 0.0195
+          },
+          "cidade": {
+            "n": 66,
+            "acerto": 1.0,
+            "cer": 0.0
+          },
+          "uf": {
+            "n": 68,
+            "acerto": 0.9559,
+            "cer": 0.0294
+          },
+          "endereco": {
+            "n": 66,
+            "acerto": 0.5455,
+            "cer": 0.0283
+          },
+          "data_emissao": {
+            "n": 58,
+            "acerto": 0.8103,
+            "cer": 0.1897
+          }
+        },
+        "por_faixa_conf": {
+          ">= 0,90": {
+            "n": 147,
+            "corretos": 147,
+            "acerto": 1.0
+          },
+          "< 0,70": {
+            "n": 223,
+            "corretos": 184,
+            "acerto": 0.8251
+          },
+          "0,70 a 0,90": {
+            "n": 208,
+            "corretos": 203,
+            "acerto": 0.976
+          },
+          "sem confiança": {
+            "n": 24,
+            "corretos": 12,
+            "acerto": 0.5
+          }
+        },
+        "aceitos_pelo_comparador": 1.0
+      },
+      "rapidocr": {
+        "carimbos_lidos": 143,
+        "redondo": {
+          "carimbos": 66,
+          "cer_linhas": 0.1784,
+          "cer_linhas_sem_geometria": 0.5464,
+          "linhas_cer_ate_20": 0.6607,
+          "conf_media_linhas": 0.9,
+          "formato_correto": 1.0,
+          "cer_arco_superior": 0.0831,
+          "cer_arco_superior_sem_geometria": 0.7668,
+          "cer_arco_inferior": 0.194,
+          "cer_arco_inferior_sem_geometria": 0.5666,
+          "cer_miolo": 0.2827,
+          "cer_miolo_sem_geometria": 0.2776
+        },
+        "retangular": {
+          "carimbos": 77,
+          "cer_linhas": 0.6263,
+          "cer_linhas_sem_geometria": 0.3236,
+          "linhas_cer_ate_20": 0.1975,
+          "conf_media_linhas": 0.8506,
+          "formato_correto": 1.0
+        },
+        "todos": {
+          "carimbos": 143,
+          "cer_linhas": 0.5134,
+          "cer_linhas_sem_geometria": 0.3797,
+          "linhas_cer_ate_20": 0.3879,
+          "conf_media_linhas": 0.8814,
+          "formato_correto": 1.0
+        },
+        "campos": {
+          "n": 895,
+          "lido": 0.343,
+          "ilegivel": 0.0503,
+          "nao_encontrado": 0.6067,
+          "acerto_entre_lidos": 0.7231,
+          "acerto_total": 0.248,
+          "cer_medio_lidos": 0.135,
+          "lidos_aceitos_pelo_comparador": 0.8436,
+          "lidos_divergentes": 0.1564
+        },
+        "por_campo": {
+          "nome_cartorio": {
+            "n": 130,
+            "lido": 0.5923,
+            "acerto": 0.5692,
+            "aceitos_entre_lidos": 1.0,
+            "cer_lidos": 0.0126
+          },
+          "cns": {
+            "n": 139,
+            "lido": 0.446,
+            "acerto": 0.4029,
+            "aceitos_entre_lidos": 0.9355,
+            "cer_lidos": 0.0215
+          },
+          "oficial": {
+            "n": 105,
+            "lido": 0.5905,
+            "acerto": 0.0571,
+            "aceitos_entre_lidos": 0.4194,
+            "cer_lidos": 0.4994
+          },
+          "escrevente": {
+            "n": 46,
+            "lido": 0.0,
+            "acerto": 0.0,
+            "aceitos_entre_lidos": null,
+            "cer_lidos": null
+          },
+          "cargo": {
+            "n": 69,
+            "lido": 0.1594,
+            "acerto": 0.0725,
+            "aceitos_entre_lidos": 0.8182,
+            "cer_lidos": 0.2952
+          },
+          "cidade": {
+            "n": 129,
+            "lido": 0.2558,
+            "acerto": 0.1938,
+            "aceitos_entre_lidos": 0.9394,
+            "cer_lidos": 0.0722
+          },
+          "uf": {
+            "n": 116,
+            "lido": 0.2845,
+            "acerto": 0.2845,
+            "aceitos_entre_lidos": 1.0,
+            "cer_lidos": 0.0
+          },
+          "endereco": {
+            "n": 54,
+            "lido": 0.0741,
+            "acerto": 0.0,
+            "aceitos_entre_lidos": 0.25,
+            "cer_lidos": 0.5867
+          },
+          "data_emissao": {
+            "n": 107,
+            "lido": 0.2336,
+            "acerto": 0.215,
+            "aceitos_entre_lidos": 0.96,
+            "cer_lidos": 0.008
+          }
+        },
+        "por_faixa_conf": {
+          ">= 0,90": {
+            "n": 250,
+            "valor_correto": 187,
+            "acerto": 0.748
+          },
+          "< 0,70": {
+            "n": 24,
+            "valor_correto": 11,
+            "acerto": 0.4583
+          },
+          "0,70 a 0,90": {
+            "n": 59,
+            "valor_correto": 35,
+            "acerto": 0.5932
+          }
+        }
+      }
+    },
+    "exp4_pln": {
+      "documentos": 90,
+      "adulterados": 22,
+      "corretos": 68,
+      "matriz_inconsistente": {
+        "vp": 13,
+        "fp": 35,
+        "fn": 9,
+        "vn": 33
+      },
+      "inconsistente": {
+        "precisao": 0.2708,
+        "recall": 0.5909,
+        "f1": 0.3714
+      },
+      "qualquer_ressalva": {
+        "vp": 18,
+        "fp": 48,
+        "fn": 4,
+        "precisao": 0.2727,
+        "recall": 0.8182,
+        "f1": 0.4091
+      },
+      "vereditos": {
+        "adulterados": {
+          "CONSISTENTE": 4,
+          "INCONCLUSIVO": 5,
+          "INCONSISTENTE": 13
+        },
+        "corretos": {
+          "INCONSISTENTE": 35,
+          "CONSISTENTE": 20,
+          "INCONCLUSIVO": 9,
+          "CONSISTENTE COM RESSALVAS": 4
+        }
+      },
+      "alteracoes": 44,
+      "alteracoes_por_motivo": {
+        "campo_nao_lido": {
+          "n": 24,
+          "alerta": 0,
+          "aviso": 0,
+          "nada": 24
+        },
+        "lido": {
+          "n": 11,
+          "alerta": 10,
+          "aviso": 1,
+          "nada": 0
+        },
+        "campo_ilegivel": {
+          "n": 1,
+          "alerta": 0,
+          "aviso": 0,
+          "nada": 1
+        },
+        "nao_impresso": {
+          "n": 8,
+          "alerta": 0,
+          "aviso": 1,
+          "nada": 7
+        }
+      },
+      "recall_campo_alerta_total": 0.2273,
+      "recall_campo_alerta_lidas": 0.9091,
+      "docs_corretos_com_falso_alerta": 35,
+      "falsos_alertas_por_campo": {
+        "oficial": 38,
+        "data_emissao": 5,
+        "cidade": 3,
+        "cns": 2,
+        "uf": 1
+      },
+      "por_variante": {
+        "adulterado": {
+          "n": 22,
+          "inconsistente": 13,
+          "falso_alerta": 9
+        },
+        "correto": {
+          "n": 68,
+          "inconsistente": 35,
+          "falso_alerta": 35
+        }
+      }
+    },
+    "tempos_medios_s": {
+      "step0": 0.0105,
+      "step1_deteccao": 0.1069,
+      "step1_recorte": 0.0612,
+      "step2_limpeza": 3.4681,
+      "step3_ocr_documento": 1.0418,
+      "step4_ocr_carimbo": 1.5512,
+      "step5_validacao": 0.0132,
+      "total": 6.2529,
+      "total_max": 11.752
+    }
+  },
+  "B": {
+    "documentos": 39,
+    "com_erro": 0,
+    "exp2_extracao": {
+      "redondo": {
+        "carimbos": 39,
+        "recall_075": 0.8974,
+        "recall_030": 0.9487,
+        "iou_medio_detectados": 0.9252,
+        "iou_medio_melhor_caixa": 0.8658,
+        "conf_media_melhor_caixa": 0.9041
+      },
+      "retangular": {
+        "carimbos": 39,
+        "recall_075": 0.7436,
+        "recall_030": 0.7949,
+        "iou_medio_detectados": 0.9488,
+        "iou_medio_melhor_caixa": 0.7594,
+        "conf_media_melhor_caixa": 0.8859
+      },
+      "todos": {
+        "carimbos": 78,
+        "recall_075": 0.8205,
+        "recall_030": 0.8718,
+        "iou_medio_detectados": 0.9358,
+        "iou_medio_melhor_caixa": 0.8126,
+        "conf_media_melhor_caixa": 0.895,
+        "precisao_075": 0.9846
+      },
+      "sobre_texto": {
+        "carimbos": 42,
+        "recall_075": 0.6667
+      },
+      "espaco_livre": {
+        "carimbos": 36,
+        "recall_075": 1.0
+      },
+      "limpeza": {
+        "carimbos": 64,
+        "falhas": 0,
+        "redondo": {
+          "pipeline": {
+            "precisao": 0.8859,
+            "recall": 0.6352,
+            "f1": 0.7333
+          },
+          "otsu": {
+            "precisao": 0.7491,
+            "recall": 0.8967,
+            "f1": 0.8154
+          }
+        },
+        "retangular": {
+          "pipeline": {
+            "precisao": 0.934,
+            "recall": 0.679,
+            "f1": 0.7765
+          },
+          "otsu": {
+            "precisao": 0.8213,
+            "recall": 0.9257,
+            "f1": 0.8693
+          }
+        },
+        "todos": {
+          "pipeline": {
+            "precisao": 0.9077,
+            "recall": 0.655,
+            "f1": 0.7528
+          },
+          "otsu": {
+            "precisao": 0.7818,
+            "recall": 0.9098,
+            "f1": 0.8398
+          }
+        },
+        "sobre_texto": {
+          "pipeline": {
+            "f1": 0.6415
+          },
+          "otsu": {
+            "f1": 0.7561
+          }
+        }
+      }
+    },
+    "exp3_ocr": {
+      "tesseract": {
+        "campos_avaliados": 347,
+        "acerto": 0.7435,
+        "encontrados": 0.8674,
+        "cer_medio": 0.1547,
+        "conf_media_palavras": 0.6927,
+        "tipo_nascimento": 1.0,
+        "por_campo": {
+          "cns": {
+            "n": 39,
+            "acerto": 0.9744,
+            "cer": 0.0256
+          },
+          "matricula": {
+            "n": 39,
+            "acerto": 0.641,
+            "cer": 0.359
+          },
+          "oficial": {
+            "n": 39,
+            "acerto": 0.8205,
+            "cer": 0.1673
+          },
+          "escrevente": {
+            "n": 39,
+            "acerto": 0.8462,
+            "cer": 0.1323
+          },
+          "cargo": {
+            "n": 39,
+            "acerto": 0.8718,
+            "cer": 0.1108
+          },
+          "cidade": {
+            "n": 39,
+            "acerto": 0.8462,
+            "cer": 0.1044
+          },
+          "uf": {
+            "n": 39,
+            "acerto": 0.8205,
+            "cer": 0.1282
+          },
+          "endereco": {
+            "n": 39,
+            "acerto": 0.1538,
+            "cer": 0.0927
+          },
+          "data_emissao": {
+            "n": 35,
+            "acerto": 0.7143,
+            "cer": 0.2857
+          }
+        },
+        "por_faixa_conf": {
+          "< 0,70": {
+            "n": 131,
+            "corretos": 92,
+            "acerto": 0.7023
+          },
+          ">= 0,90": {
+            "n": 77,
+            "corretos": 73,
+            "acerto": 0.9481
+          },
+          "0,70 a 0,90": {
+            "n": 87,
+            "corretos": 78,
+            "acerto": 0.8966
+          },
+          "sem confiança": {
+            "n": 52,
+            "corretos": 15,
+            "acerto": 0.2885
+          }
+        },
+        "aceitos_pelo_comparador": 0.9834
+      },
+      "rapidocr": {
+        "carimbos_lidos": 64,
+        "redondo": {
+          "carimbos": 35,
+          "cer_linhas": 0.358,
+          "cer_linhas_sem_geometria": 0.5952,
+          "linhas_cer_ate_20": 0.4579,
+          "conf_media_linhas": 0.8661,
+          "formato_correto": 0.9429,
+          "cer_arco_superior": 0.3382,
+          "cer_arco_superior_sem_geometria": 0.7938,
+          "cer_arco_inferior": 0.3125,
+          "cer_arco_inferior_sem_geometria": 0.6034,
+          "cer_miolo": 0.3998,
+          "cer_miolo_sem_geometria": 0.3666
+        },
+        "retangular": {
+          "carimbos": 29,
+          "cer_linhas": 0.6889,
+          "cer_linhas_sem_geometria": 0.4037,
+          "linhas_cer_ate_20": 0.1704,
+          "conf_media_linhas": 0.8737,
+          "formato_correto": 1.0
+        },
+        "todos": {
+          "carimbos": 64,
+          "cer_linhas": 0.5836,
+          "cer_linhas_sem_geometria": 0.4646,
+          "linhas_cer_ate_20": 0.3112,
+          "conf_media_linhas": 0.8682,
+          "formato_correto": 0.9688
+        },
+        "campos": {
+          "n": 370,
+          "lido": 0.2892,
+          "ilegivel": 0.0216,
+          "nao_encontrado": 0.6892,
+          "acerto_entre_lidos": 0.6449,
+          "acerto_total": 0.1865,
+          "cer_medio_lidos": 0.1727,
+          "lidos_aceitos_pelo_comparador": 0.7944,
+          "lidos_divergentes": 0.2056
+        },
+        "por_campo": {
+          "nome_cartorio": {
+            "n": 60,
+            "lido": 0.4333,
+            "acerto": 0.3833,
+            "aceitos_entre_lidos": 1.0,
+            "cer_lidos": 0.0604
+          },
+          "cns": {
+            "n": 61,
+            "lido": 0.4426,
+            "acerto": 0.3934,
+            "aceitos_entre_lidos": 0.963,
+            "cer_lidos": 0.0247
+          },
+          "oficial": {
+            "n": 40,
+            "lido": 0.525,
+            "acerto": 0.05,
+            "aceitos_entre_lidos": 0.3333,
+            "cer_lidos": 0.5247
+          },
+          "escrevente": {
+            "n": 18,
+            "lido": 0.0,
+            "acerto": 0.0,
+            "aceitos_entre_lidos": null,
+            "cer_lidos": null
+          },
+          "cargo": {
+            "n": 29,
+            "lido": 0.1379,
+            "acerto": 0.0,
+            "aceitos_entre_lidos": 0.75,
+            "cer_lidos": 0.491
+          },
+          "cidade": {
+            "n": 51,
+            "lido": 0.1765,
+            "acerto": 0.0784,
+            "aceitos_entre_lidos": 0.6667,
+            "cer_lidos": 0.1429
+          },
+          "uf": {
+            "n": 51,
+            "lido": 0.1765,
+            "acerto": 0.1569,
+            "aceitos_entre_lidos": 0.8889,
+            "cer_lidos": 0.1111
+          },
+          "endereco": {
+            "n": 24,
+            "lido": 0.0833,
+            "acerto": 0.0,
+            "aceitos_entre_lidos": 0.0,
+            "cer_lidos": 0.4388
+          },
+          "data_emissao": {
+            "n": 36,
+            "lido": 0.25,
+            "acerto": 0.2222,
+            "aceitos_entre_lidos": 1.0,
+            "cer_lidos": 0.0111
+          }
+        },
+        "por_faixa_conf": {
+          ">= 0,90": {
+            "n": 84,
+            "valor_correto": 60,
+            "acerto": 0.7143
+          },
+          "0,70 a 0,90": {
+            "n": 23,
+            "valor_correto": 9,
+            "acerto": 0.3913
+          },
+          "< 0,70": {
+            "n": 3,
+            "valor_correto": 0,
+            "acerto": 0.0
+          }
+        }
+      }
+    },
+    "exp4_pln": {
+      "documentos": 39,
+      "adulterados": 19,
+      "corretos": 20,
+      "matriz_inconsistente": {
+        "vp": 15,
+        "fp": 10,
+        "fn": 4,
+        "vn": 10
+      },
+      "inconsistente": {
+        "precisao": 0.6,
+        "recall": 0.7895,
+        "f1": 0.6818
+      },
+      "qualquer_ressalva": {
+        "vp": 17,
+        "fp": 17,
+        "fn": 2,
+        "precisao": 0.5,
+        "recall": 0.8947,
+        "f1": 0.6415
+      },
+      "vereditos": {
+        "adulterados": {
+          "INCONSISTENTE": 15,
+          "CONSISTENTE": 2,
+          "INCONCLUSIVO": 1,
+          "SEM VEREDITO": 1
+        },
+        "corretos": {
+          "INCONSISTENTE": 10,
+          "CONSISTENTE COM RESSALVAS": 2,
+          "INCONCLUSIVO": 4,
+          "CONSISTENTE": 3,
+          "SEM VEREDITO": 1
+        }
+      },
+      "alteracoes": 59,
+      "alteracoes_por_motivo": {
+        "lido": {
+          "n": 18,
+          "alerta": 18,
+          "aviso": 0,
+          "nada": 0
+        },
+        "campo_nao_lido": {
+          "n": 33,
+          "alerta": 3,
+          "aviso": 0,
+          "nada": 30
+        },
+        "carimbo_nao_detectado": {
+          "n": 7,
+          "alerta": 2,
+          "aviso": 0,
+          "nada": 5
+        },
+        "campo_ilegivel": {
+          "n": 1,
+          "alerta": 0,
+          "aviso": 0,
+          "nada": 1
+        }
+      },
+      "recall_campo_alerta_total": 0.3898,
+      "recall_campo_alerta_lidas": 1.0,
+      "docs_corretos_com_falso_alerta": 10,
+      "falsos_alertas_por_campo": {
+        "oficial": 11,
+        "cidade": 3,
+        "cns": 1,
+        "uf": 1
+      },
+      "por_variante": {
+        "dados_e_posicao_errados": {
+          "n": 10,
+          "inconsistente": 8,
+          "falso_alerta": 2
+        },
+        "dados_errados": {
+          "n": 9,
+          "inconsistente": 7,
+          "falso_alerta": 1
+        },
+        "correto": {
+          "n": 10,
+          "inconsistente": 5,
+          "falso_alerta": 5
+        },
+        "posicao_errada": {
+          "n": 10,
+          "inconsistente": 5,
+          "falso_alerta": 5
+        }
+      }
+    },
+    "tempos_medios_s": {
+      "step0": 0.0068,
+      "step1_deteccao": 0.1261,
+      "step1_recorte": 0.0628,
+      "step2_limpeza": 4.1211,
+      "step3_ocr_documento": 1.0874,
+      "step4_ocr_carimbo": 1.9969,
+      "step5_validacao": 0.0154,
+      "total": 7.4165,
+      "total_max": 15.264
+    }
+  }
+}

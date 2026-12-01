@@ -1,0 +1,147 @@
+{
+  "pdf": "documentos_sinteticos\\teste (95).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1392943936,
+  "tipos_carimbos": [
+    "redondo"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": true,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "685085",
+    "matricula": "685085.01.55.2025.1.00290.164.0050367-41",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Patrícia Castro Almeida",
+    "escrevente": "Miguel Nunes Carvalho",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "endereco": "Praça da Sé, nº 174, Sé, CEP 01001-000, São Paulo - SP",
+    "data_emissao": "08/08/2025"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"685085\",\n  \"matricula\": \"685085.01.55.2025.1.00290.164.0050367-41\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Patrícia Castro Almeida\",\n  \"escrevente\": \"Miguel Nunes Carvalho\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"São Paulo\",\n  \"uf\": \"SP\",\n  \"endereco\": \"Praça da Sé, nº 174, Sé, CEP 01001-000, São Paulo - SP\",\n  \"data_emissao\": \"08/08/2025\"\n}",
+  "campos_extraidos": {
+    "cns": "685085",
+    "uf": "SP",
+    "cidade": "São Paulo",
+    "oficial": "Patrícia Castro Almeida",
+    "escrevente": "Miguel Nunes Carvalho",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Praça da Sé, nº 174, Sé, CEP 01001-000, São Paulo - SP",
+    "data_emissao": "08/08/2025"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "685085",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "oficial": "Patrícia Castro Almeida",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Miguel Nunes Carvalho",
+    "endereco": "Praça da Sé, nº 174, Sé, CEP 01001-000, São Paulo - SP",
+    "data_emissao": "08/08/2025",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1392944936,
+      "tipo": "redondo",
+      "cor": "azul",
+      "ruido": 0.5,
+      "rotacao": 1.65,
+      "dados": {
+        "cns": "685085",
+        "cidade": "Campinas",
+        "uf": "SP",
+        "oficial": "Patrícia Castro Almeida",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Miguel Nunes Carvalho",
+        "endereco": "Praça da Sé, nº 174, Sé, CEP 01001-000, Campinas - SP",
+        "data_emissao": "08/08/2025",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "upper",
+        "formato_data": "hifen",
+        "rotulo_cns": "CNS nº",
+        "forma_local": "hifen",
+        "separador_linha": " · ",
+        "escala_fonte": 0.933,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "filete",
+          "responsavel",
+          "endereco",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "sem_interno",
+        "separador_arco": "pontos",
+        "estrela_centro": false,
+        "dou_fe": false
+      },
+      "nome": "redondo",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "cidade",
+          "original": "São Paulo",
+          "alterado": "Campinas",
+          "tipo": "outra_cidade"
+        }
+      ],
+      "indice": 0,
+      "arquivo": "Stamps/teste (95)_carimbo_redondo.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 816,
+        "y": 1752,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 254,
+        "altura_px": 254,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (95)_carimbado.png"
+}

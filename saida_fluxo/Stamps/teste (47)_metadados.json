@@ -1,0 +1,140 @@
+{
+  "pdf": "documentos_sinteticos\\teste (47).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1591730487,
+  "tipos_carimbos": [
+    "redondo"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "498850",
+    "matricula": "498850.01.55.1980.1.00061.285.0225660-21",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Daniela Souza Araújo",
+    "escrevente": "Amanda Costa Pereira",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Porto Alegre",
+    "uf": "RS",
+    "endereco": "Rua dos Andradas, nº 101, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+    "data_emissao": "08/03/2020"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"498850\",\n  \"matricula\": \"498850.01.55.1980.1.00061.285.0225660-21\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Daniela Souza Araújo\",\n  \"escrevente\": \"Amanda Costa Pereira\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Porto Alegre\",\n  \"uf\": \"RS\",\n  \"endereco\": \"Rua dos Andradas, nº 101, Centro Histórico, CEP 90010-000, Porto Alegre - RS\",\n  \"data_emissao\": \"08/03/2020\"\n}",
+  "campos_extraidos": {
+    "cns": "498850",
+    "uf": "RS",
+    "cidade": "Porto Alegre",
+    "oficial": "Daniela Souza Araújo",
+    "escrevente": "Amanda Costa Pereira",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Rua dos Andradas, nº 101, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+    "data_emissao": "08/03/2020"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "498850",
+    "cidade": "Porto Alegre",
+    "uf": "RS",
+    "oficial": "Daniela Souza Araújo",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Amanda Costa Pereira",
+    "endereco": "Rua dos Andradas, nº 101, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+    "data_emissao": "08/03/2020",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1591731487,
+      "tipo": "redondo",
+      "cor": "azul",
+      "ruido": 0.23,
+      "rotacao": 6.13,
+      "dados": {
+        "cns": "498850",
+        "cidade": "Porto Alegre",
+        "uf": "RS",
+        "oficial": "Daniela Souza Araújo",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Amanda Costa Pereira",
+        "endereco": "Rua dos Andradas, nº 101, Centro Histórico, CEP 90010-000, Porto Alegre - RS",
+        "data_emissao": "08/03/2020",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS",
+        "forma_local": "ponto",
+        "separador_linha": " · ",
+        "escala_fonte": 0.993,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "filete",
+          "responsavel",
+          "endereco",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "oficial",
+        "centro": "cns_cidade",
+        "aneis": "sem_interno",
+        "separador_arco": "traco",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "redondo",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (47)_carimbo_redondo.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 834,
+        "y": 1770,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 344,
+        "altura_px": 344,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (47)_carimbado.png"
+}

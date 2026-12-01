@@ -1,0 +1,143 @@
+{
+  "pdf": "documentos_sinteticos\\teste (64).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 249337591,
+  "tipos_carimbos": [
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "130292",
+    "matricula": "130292.01.55.2018.1.00384.109.0082937-79",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Luana Ribeiro Moreira",
+    "escrevente": "Heloísa Rodrigues Fernandes",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Recife",
+    "uf": "PE",
+    "endereco": "Rua do Imperador, nº 2167, Santo Antônio, CEP 50030-000, Recife - PE",
+    "data_emissao": "07/12/2018"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"130292\",\n  \"matricula\": \"130292.01.55.2018.1.00384.109.0082937-79\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Luana Ribeiro Moreira\",\n  \"escrevente\": \"Heloísa Rodrigues Fernandes\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Recife\",\n  \"uf\": \"PE\",\n  \"endereco\": \"Rua do Imperador, nº 2167, Santo Antônio, CEP 50030-000, Recife - PE\",\n  \"data_emissao\": \"07/12/2018\"\n}",
+  "campos_extraidos": {
+    "cns": "130292",
+    "uf": "PE",
+    "cidade": "Recife",
+    "oficial": "Luana Ribeiro Moreira",
+    "escrevente": "Heloísa Rodrigues Fernandes",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Rua do Imperador, nº 2167, Santo Antônio, CEP 50030-000, Recife - PE",
+    "data_emissao": "07/12/2018"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "130292",
+    "cidade": "Recife",
+    "uf": "PE",
+    "oficial": "Luana Ribeiro Moreira",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Heloísa Rodrigues Fernandes",
+    "endereco": "Rua do Imperador, nº 2167, Santo Antônio, CEP 50030-000, Recife - PE",
+    "data_emissao": "07/12/2018",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 249338591,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.24,
+      "rotacao": -6.81,
+      "dados": {
+        "cns": "130292",
+        "cidade": "Recife",
+        "uf": "PE",
+        "oficial": "Luana Ribeiro Moreira",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Heloísa Rodrigues Fernandes",
+        "endereco": "Rua do Imperador, nº 2167, Santo Antônio, CEP 50030-000, Recife - PE",
+        "data_emissao": "07/12/2018",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "upper",
+        "formato_data": "hifen",
+        "rotulo_cns": "CNS",
+        "forma_local": "barra",
+        "separador_linha": " · ",
+        "escala_fonte": 1.042,
+        "ordem": [
+          "titulo",
+          "filete",
+          "data",
+          "filete",
+          "responsavel",
+          "filete",
+          "endereco",
+          "filete",
+          "serventia"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "Oficial Titular: ",
+        "mostrar_cargo": false,
+        "mostrar_escrevente": false,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "Emitido em ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (64)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 762,
+        "y": 1758,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 600,
+        "altura_px": 356,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (64)_carimbado.png"
+}

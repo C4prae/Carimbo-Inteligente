@@ -1,0 +1,141 @@
+{
+  "pdf": "documentos_sinteticos\\teste (15).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1188157431,
+  "tipos_carimbos": [
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "918153",
+    "matricula": "918153.01.55.2012.1.00351.034.0056889-10",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Carissa Ramos Barbosa",
+    "escrevente": "Vinicius Ramos Martins",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Brasília",
+    "uf": "DF",
+    "endereco": "SBS Quadra 2, nº 1, Asa Sul, CEP 70040-902, Brasília - DF",
+    "data_emissao": "19/10/2012"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"918153\",\n  \"matricula\": \"918153.01.55.2012.1.00351.034.0056889-10\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Carissa Ramos Barbosa\",\n  \"escrevente\": \"Vinicius Ramos Martins\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Brasília\",\n  \"uf\": \"DF\",\n  \"endereco\": \"SBS Quadra 2, nº 1, Asa Sul, CEP 70040-902, Brasília - DF\",\n  \"data_emissao\": \"19/10/2012\"\n}",
+  "campos_extraidos": {
+    "cns": "918153",
+    "uf": "DF",
+    "cidade": "Brasília",
+    "oficial": "Carissa Ramos Barbosa",
+    "escrevente": "Vinicius Ramos Martins",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "SBS Quadra 2, nº 1, Asa Sul, CEP 70040-902, Brasília - DF",
+    "data_emissao": "19/10/2012"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "918153",
+    "cidade": "Brasília",
+    "uf": "DF",
+    "oficial": "Carissa Ramos Barbosa",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Vinicius Ramos Martins",
+    "endereco": "SBS Quadra 2, nº 1, Asa Sul, CEP 70040-902, Brasília - DF",
+    "data_emissao": "19/10/2012",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1188158431,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.55,
+      "rotacao": -0.95,
+      "dados": {
+        "cns": "918153",
+        "cidade": "Brasília",
+        "uf": "DF",
+        "oficial": "Carissa Ramos Barbosa",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Vinicius Ramos Martins",
+        "endereco": "SBS Quadra 2, nº 1, Asa Sul, CEP 70040-902, Brasília - DF",
+        "data_emissao": "19/10/2012",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "upper",
+        "formato_data": "hifen",
+        "rotulo_cns": "CNS",
+        "forma_local": "hifen",
+        "separador_linha": " · ",
+        "escala_fonte": 1.026,
+        "ordem": [
+          "titulo",
+          "filete",
+          "responsavel",
+          "filete",
+          "serventia",
+          "filete",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "Oficial Titular: ",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente Autorizado(a): ",
+        "prefixo_data": "Data: ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (15)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 138,
+        "y": 1734,
+        "nivel": 1,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 515,
+        "altura_px": 259,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (15)_carimbado.png"
+}

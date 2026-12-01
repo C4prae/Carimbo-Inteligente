@@ -1,0 +1,1191 @@
+% ===============================
+% Template de Relatório de PoC (INE5448)
+% IA & Segurança — LabREC/UFSC
+% Versão 2.1
+% ===============================
+% INSTRUÇÕES GERAIS:
+%   1. Substitua todos os campos marcados com [PREENCHER] pelas suas informações.
+%   2. Mantenha a estrutura de seções — adicione subseções conforme necessário.
+%   3. As seções marcadas com (*) são obrigatórias.
+%   4. Remova os comentários de instrução antes de submeter.
+% ===============================
+
+\documentclass[12pt,a4paper]{article}
+
+% ---- Codificação, idioma e fontes ----
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{times}
+
+% ---- Matemática, figuras e links ----
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.5em}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{csquotes}
+\usepackage{listings}
+\usepackage{subcaption}
+\usepackage{multirow}
+
+% ---- Configuração de hyperlinks ----
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+    citecolor=blue,
+    pdftitle={Relatório de PoC - INE5448},
+    pdfpagemode=FullScreen,
+}
+
+% ---- Configuração de listagens de código ----
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    tabsize=2,
+    commentstyle=\color{gray},
+    keywordstyle=\color{blue},
+    stringstyle=\color{red},
+    literate=
+        {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+        {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+        {à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+        {À}{{\`A}}1 {È}{{\'E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+        {ä}{{\"a}}1 {ë}{{\"e}}1 {ï}{{\"i}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+        {Ä}{{\"A}}1 {Ë}{{\"E}}1 {Ï}{{\"I}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+        {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+        {Â}{{\^A}}1 {Ê}{{\^E}}1 {Î}{{\^I}}1 {Ô}{{\^O}}1 {Û}{{\^U}}1
+        {ã}{{\~a}}1 {õ}{{\~o}}1 {Ã}{{\~A}}1 {Õ}{{\~O}}1
+        {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+        {ñ}{{\~n}}1 {Ñ}{{\~N}}1
+}
+
+\lstdefinelanguage{yaml}{
+  keywords={true,false,null,y,n},
+  keywordstyle=\color{blue}\bfseries,
+  basicstyle=\ttfamily\small,
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{gray}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  moredelim=[l][\color{orange}]{\&},
+  moredelim=[l][\color{magenta}]{*},
+  moredelim=**[il][\color{green}]{:},
+  morestring=[b]',
+  morestring=[b]",
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+    {ã}{{\~a}}1 {õ}{{\~o}}1 {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+}
+
+% ---- Bibliografia numérica (biber) ----
+% INSTRUÇÃO: Renomeie o arquivo .bib para o nome do seu grupo/aluno.
+\usepackage[backend=biber,style=numeric,sorting=nyt,maxbibnames=99]{biblatex}
+\addbibresource{ref.bib} % [PREENCHER] substitua pelo nome do seu arquivo .bib
+
+% ---- Informações do documento ----
+\title{\textbf{Carimbo Inteligente}}
+\author{Luiz Felipe Cabral Lima \and  Gabriel Holstein Meireles}
+
+\date{\small \today}
+
+% ==== Início do Documento ====
+\begin{document}
+
+\maketitle
+
+% ---------------------------------------------------------------
+% RESUMO (*)
+% Escreva entre 150 e 250 palavras descrevendo: contexto, objetivo,
+% metodologia, principais resultados e conclusão do trabalho.
+% ---------------------------------------------------------------
+\begin{abstract}
+A autenticação de documentos digitalizados depende de elementos tradicionais, como carimbos, cuja verificação manual é custosa, sujeita a falhas e vulnerável a falsificações. Este trabalho apresenta uma Prova de Conceito (PoC) de um sistema baseado em Inteligência Artificial para a auditoria de certidões do registro civil, que detecta, lê e analisa os seus carimbos. A solução utiliza o detector YOLO11n para localizar os carimbos, uma separação de tintas baseada na lei de Beer-Lambert para isolar o seu traço e Reconhecimento Óptico de Caracteres (OCR): Tesseract para o texto impresso e RapidOCR para os carimbos, cujos arcos são desenrolados por transformação polar. Os dados do cartório (como CNS, oficial, cidade/UF e data de emissão), extraídos por regras de texto, são cruzados entre o documento e cada carimbo por um mecanismo de consenso tolerante a erros de OCR, que emite um veredito com alertas e avisos. Avaliada sobre 129 certidões sintéticas com gabarito, a solução detectou todos os carimbos aplicados em espaço livre, leu corretamente 91\% e 74\% dos campos do documento nas duas bases e, quando o campo adulterado foi lido no carimbo, apontou a divergência em 28 de 29 casos, em cerca de 7 segundos por documento em CPU. A leitura dos carimbos, porém, é o gargalo: só um terço dos seus campos é lido, o que limita a revocação por documento a 59\% e 79\% e gera falsos alertas em metade dos documentos corretos. A PoC demonstra a viabilidade técnica da abordagem, mas não uma solução pronta para produção.
+\end{abstract}
+
+\textbf{Palavras-chave:} [palavra1], [palavra2], [palavra3], [palavra4], [palavra5].
+% INSTRUÇÃO: Liste de 4 a 6 palavras-chave separadas por vírgula.
+
+\tableofcontents
+
+% ==============================================================
+% SEÇÃO 1 — INTRODUÇÃO (*)
+% ==============================================================
+\section{Introdução}
+\label{sec:introducao}
+
+% INSTRUÇÃO: Apresente o contexto geral do problema, sua relevância
+% e uma visão de alto nível do que o trabalho se propõe a fazer.
+% Cite referências bibliográficas pertinentes \cite{}.
+A transição para o meio digital e a automação de processos burocráticos transformaram a gestão documental em instituições públicas e privadas. No entanto, mesmo em fluxos de trabalho amplamente digitalizados, o uso de elementos tradicionais de autenticação, como assinaturas e carimbos, permanece uma prática comum e, muitas vezes, obrigatória para atestar a validade legal de contratos, laudos e certidões. Nesse cenário híbrido, o processamento e a auditoria dessas validações visuais em arquivos digitais continuam sendo realizados, majoritariamente, de forma manual ou por meio de inspeções puramente amostrais.
+
+A relevância da automação desse processo reside na ineficiência e na vulnerabilidade inerentes à verificação humana. A conferência manual de grandes volumes de documentos é morosa, custosa e suscetível a falhas operacionais e fadiga. Mais criticamente, a democratização de softwares de edição de imagem facilitou a adulteração de documentos, permitindo que fraudadores sobreponham carimbos legítimos em arquivos falsificados ou criem selos sintéticos. Tais fraudes documentais expõem organizações a riscos severos, incluindo perdas financeiras, problemas legais e quebras de conformidade (compliance).
+
+Para mitigar essas vulnerabilidades, este trabalho desenvolve uma Prova de Conceito (PoC) de um sistema automatizado para a análise e auditoria de integridade documental, aplicado a certidões do registro civil. Em uma visão de alto nível, a ferramenta utiliza técnicas de Inteligência Artificial — especificamente Visão Computacional e Reconhecimento Óptico de Caracteres (OCR) — para localizar espacialmente os carimbos nas páginas, isolar a sua tinta e extrair as informações contidas neles. Em seguida, o sistema realiza a validação cruzada estrutural, comparando os dados do cartório extraídos dos carimbos com os mesmos dados impressos no próprio documento. O objetivo é criar um mecanismo capaz de identificar automaticamente divergências, inconsistências lógicas ou indícios de falsificação, adicionando uma camada de segurança escalável e reduzindo a dependência da intervenção humana na triagem documental.
+
+% --------------------------------------------------------------
+\subsection{Motivação}
+% INSTRUÇÃO: Explique por que o problema é relevante e o que
+% motivou a escolha do tema. Contextualize o cenário prático ou
+% científico que justifica a PoC.
+
+A transformação digital acelerou exponencialmente a tramitação de arquivos em setores públicos e privados, como cartórios, instituições financeiras, órgãos governamentais e universidades. Contudo, apesar da digitalização dos meios de armazenamento e transmissão, a garantia de autenticidade de inúmeros processos administrativos e legais ainda repousa sobre mecanismos de validação física, notadamente os carimbos institucionais e de cartórios. Nesse cenário híbrido — onde o documento físico é digitalizado para tramitação —, as organizações enfrentam um gargalo operacional crítico: a auditoria de integridade documental continua sendo um processo predominantemente manual, lento e custoso.
+
+A principal motivação para este trabalho surge da crescente disparidade tecnológica entre as ferramentas disponíveis para fraudadores e os mecanismos de triagem adotados pelas instituições. Com a democratização de softwares avançados de edição de imagem, tornou-se trivial adulterar, clonar ou transpor carimbos legítimos para documentos falsos. Em contrapartida, a conferência humana de grandes volumes de páginas é suscetível à fadiga e frequentemente realizada apenas por amostragem. Isso cria vulnerabilidades que expõem as organizações a fraudes financeiras, problemas jurídicos e quebras de conformidade.
+
+Do ponto de vista tecnológico, a escolha do tema é motivada pelo recente amadurecimento das áreas de Visão Computacional, Reconhecimento Óptico de Caracteres (OCR) e Processamento de Linguagem Natural (PLN). Historicamente, sistemas de automação falhavam na análise de carimbos devido a ruídos, geometria irregular (como textos em arco) e sobreposição de tintas. Hoje, os avanços em redes neurais permitem explorar soluções mais robustas, capazes de lidar com a natureza não estruturada desses dados.
+
+Portanto, a construção desta Prova de Conceito (PoC) justifica-se pela necessidade prática de modernizar a segurança da informação em fluxos documentais. Ao investigar se é possível unir a extração visual de dados e a análise cruzada para identificar automaticamente anomalias, este trabalho busca não apenas otimizar o tempo de auditoria, mas demonstrar o potencial prático da Inteligência Artificial como uma camada ativa na prevenção de fraudes e na garantia de confiabilidade de dados.
+
+% --------------------------------------------------------------
+\subsection{Objetivos}
+% INSTRUÇÃO: Liste os objetivos específicos do trabalho.
+% Prefira frases objetivas iniciadas com verbos no infinitivo.
+
+O objetivo principal deste trabalho é avaliar a viabilidade técnica do desenvolvimento de um sistema computacional capaz de realizar a análise e detecção automática de anomalias em documentos digitalizados.
+
+Para alcançar este propósito, definem-se os seguintes objetivos específicos:
+
+\begin{itemize}
+    \item \textbf{Detectar e isolar} espacialmente carimbos em documentos digitalizados, separando-os dos demais elementos visuais e textuais da página;
+    \item \textbf{Extrair e processar} as informações textuais contidas nos carimbos isolados, aplicando técnicas de tratamento de imagem para mitigar ruídos, artefatos de digitalização e a interferência de outras tintas (texto impresso, marca d'água e fundo de segurança);
+    \item \textbf{Realizar a validação cruzada} dos dados do cartório extraídos do carimbo com as informações textuais do documento de origem, a fim de identificar inconsistências lógicas e potenciais adulterações.
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Descrição do Problema}
+% INSTRUÇÃO: Detalhe o problema técnico abordado. Quais são as
+% dificuldades intrínsecas? Que fatores tornam o problema desafiador?
+
+A automação da auditoria documental esbarra em desafios técnicos substanciais, principalmente devido à natureza não estruturada e à alta variabilidade dos arquivos digitalizados. Embora a identificação visual de um carimbo e a leitura de seus dados sejam tarefas triviais para um ser humano, replicar essa capacidade computacionalmente exige a superação de múltiplas barreiras.
+
+Os principais fatores intrínsecos que tornam a resolução deste problema tecnicamente desafiadora incluem:
+
+\begin{itemize}
+    \item \textbf{Variação Espacial e Sobreposição:} Ao contrário de formulários estruturados, a aplicação de carimbos é um processo manual e imprevisível. Os carimbos não possuem localização fixa na página e frequentemente sobrepõem-se a textos impressos, linhas de tabelas, logomarcas, marcas d'água, fundos de segurança ou assinaturas manuscritas, o que dificulta severamente as etapas de segmentação e isolamento do selo por algoritmos de Visão Computacional.
+
+    \item \textbf{Degradação Visual e Ruídos:} Documentos digitalizados estão sujeitos a diversas anomalias, como baixa resolução, artefatos de compressão, distorções de inclinação (skew) e variações de iluminação do scanner. Somado a isso, o próprio ato de carimbar gera falhas físicas intrínsecas, como borrões, excesso ou falta de tinta, resultando em caracteres fragmentados ou ilegíveis.
+
+    \item \textbf{Complexidade para o OCR:} A extração de dados em carimbos desafia os sistemas tradicionais de Reconhecimento Óptico de Caracteres (OCR). A presença de textos em formatos não lineares (como disposições circulares, curvas ou em arco), fontes não padronizadas e a interferência visual das bordas geométricas do carimbo reduzem drasticamente a precisão da leitura automatizada.
+
+    \item \textbf{Desafio na Validação Cruzada:} Após a extração dos dados (como datas, código CNS da serventia, nomes do oficial e do escrevente, cidade e UF), o desafio transita do processamento de imagens para o Processamento de Linguagem Natural (PLN) do texto extraído. O sistema deve ser capaz de correlacionar logicamente os dados fragmentados extraídos do carimbo com o texto do documento de origem, precisando tolerar pequenas variações de formatação (como datas escritas por extenso ou nomes abreviados) e possíveis erros residuais da etapa de OCR.
+\end{itemize}
+
+Portanto, o problema técnico central abordado por este trabalho reside na dificuldade de construir um fluxo de processamento (pipeline) robusto o suficiente para tolerar a imprevisibilidade visual dos documentos e, simultaneamente, manter um alto grau de confiabilidade na extração e cruzamento de dados para a identificação de inconsistências.
+
+% ==============================================================
+% SEÇÃO 2 — FUNDAMENTAÇÃO TEÓRICA (*)
+% ==============================================================
+\section{Fundamentação Teórica e Estado da Arte}
+\label{sec:fundamentacao}
+
+% INSTRUÇÃO: Revise a literatura relevante para o seu projeto.
+% Cubra: técnicas utilizadas, abordagens clássicas vs. modernas (ML/DL),
+% aspectos de explicabilidade (XAI), e segurança/privacidade.
+
+A fundamentação teórica e o estado da arte reúnem os conceitos fundamentais e as tecnologias consolidadas que sustentam o desenvolvimento de sistemas automatizados de auditoria documental. Esta seção aborda desde as técnicas clássicas de processamento de imagem até os modelos modernos baseados em aprendizado profundo (Deep Learning), além de discutir aspectos críticos como explicabilidade, segurança adversarial e privacidade sob a égide da LGPD.
+
+% --------------------------------------------------------------
+\subsection{Técnicas Relevantes para o Problema}
+% INSTRUÇÃO: Descreva as principais técnicas e abordagens existentes
+% para resolver o problema proposto. Cite os trabalhos mais relevantes.
+Historicamente, a localização e o isolamento de carimbos e de outros elementos visuais em documentos dependiam de descritores manuais de características e de algoritmos tradicionais de visão computacional:
+
+\subsubsection{Abordagens Clássicas}
+% INSTRUÇÃO: Descreva métodos tradicionais/clássicos aplicáveis ao problema.
+\begin{itemize}
+
+
+\item \textbf{Viola-Jones:} Framework baseado em características retangulares do tipo Haar e cascata de classificadores AdaBoost, utilizado para detecção rápida de padrões rígidos, embora apresente limitações severas frente à rotação, sobreposição e deformações orgânicas de carimbos.
+
+\item \textbf{HOG + SVM (Histogram of Oriented Gradients + Support Vector Machine):} Combinação que extrai gradientes locais de orientação de borda para treinar um classificador linear. É eficiente em formas geométricas delimitadas, mas altamente sensível a ruídos de fundo e interferências de texto impressos ao redor.
+
+\item \textbf{SIFT/SURF + BoVW (Scale-Invariant Feature Transform / Speeded-Up Robust Features + Bag of Visual Words):} Técnicas baseadas na extração de pontos de interesse invariantes a escala e rotação, agrupados em um vocabulário visual. Embora robustas a oclusões parciais, possuem alto custo computacional em imagens de alta resolução digitalizadas.
+
+\item \textbf{Separação de tintas por densidade óptica:} Técnica baseada na lei de Beer-Lambert, segundo a qual a luz que atravessa camadas de tinta sobrepostas é atenuada de forma multiplicativa. Ao converter a intensidade de cada pixel em densidade óptica ($OD = -\log(I/I_{\text{papel}})$), as contribuições de tintas diferentes passam a se somar, e a quantidade de cada tinta em cada pixel pode ser estimada por mínimos quadrados a partir dos seus vetores de cor. É a mesma ideia da deconvolução de cor usada para separar corantes em lâminas de microscopia. Não exige treinamento e permite separar o traço de um carimbo de textos impressos e marcas d'água sobrepostos, mesmo onde se cruzam.
+
+\item \textbf{Transformada de Hough e transformação polar:} A transformada de Hough detecta formas paramétricas, como círculos, por votação no espaço de parâmetros, sendo robusta a contornos falhados ou parcialmente ocultos. Combinada a uma transformação para coordenadas polares, permite converter o texto disposto em arco de um carimbo circular em faixas retas, adequadas à leitura por OCR.
+
+
+\end{itemize}
+
+
+\subsubsection{Abordagens Baseadas em ML/DL}
+% INSTRUÇÃO: Descreva abordagens modernas de aprendizado de máquina
+% e deep learning aplicáveis. Destaque arquiteturas, frameworks e datasets
+% relevantes para o contexto do projeto.
+Com o avanço das redes neurais convolucionais (CNNs), a detecção de objetos em uma única passada (Single-Stage Detectors), com destaque para a arquitetura YOLO (You Only Look Once), tornou-se o padrão dominante. O YOLO formula a detecção como um problema de regressão espacial direta, mapeando coordenadas de caixas delimitadoras (bounding boxes) e probabilidades de classes em tempo real. No contexto de documentos, essa abordagem permite localizar carimbos com alta precisão, tolerando variações de inclinação (skew), iluminação irregular e diferentes padrões gráficos de selos institucionais.
+
+De forma análoga, o Reconhecimento Óptico de Caracteres migrou de métodos baseados na segmentação de caracteres e no casamento de padrões para redes neurais. O Tesseract, a partir da sua versão 4, emprega redes recorrentes do tipo LSTM para reconhecer linhas de texto inteiras, com bom desempenho em texto impresso de layout regular. Já a família PP-OCR, do projeto PaddleOCR, combina um detector de regiões de texto a um reconhecedor neural leve e é disponibilizada em formato ONNX pelo projeto RapidOCR, o que permite executá-la em CPU. Ainda assim, esses motores assumem texto disposto em linhas retas, o que exige tratamento específico para os textos em arco dos carimbos circulares.
+
+% --------------------------------------------------------------
+\subsection{Explicabilidade em Modelos de IA}
+% INSTRUÇÃO: Discuta técnicas de explicabilidade (XAI) aplicáveis
+% ao seu projeto (ex.: Grad-CAM, LIME, SHAP, mapas de atenção).
+% Explique como a explicabilidade pode beneficiar o caso de uso proposto.
+Sistemas de inteligência artificial voltados para auditoria e conformidade legal exigem transparência em suas tomadas de decisão (Explainable AI - XAI). O emprego de técnicas de interpretabilidade visual (como mapas de calor e ativação de características) é uma das formas de evidenciar quais regiões do documento ou do carimbo motivaram um modelo a classificar o selo como legítimo ou anômalo, mitigando a opacidade inerente aos modelos de Deep Learning. Nesta PoC, a transparência foi buscada sobretudo pela arquitetura da solução: o modelo neural de detecção é usado apenas para localizar os carimbos, enquanto a extração e o cruzamento dos dados são feitos por regras explícitas. O relatório de validação expõe, para cada campo, as leituras de cada fonte, a semelhança calculada entre elas e a confiança do OCR, e as imagens intermediárias de cada etapa do pipeline são preservadas para inspeção, fornecendo suporte auditável para operadores humanos.
+
+% --------------------------------------------------------------
+\subsection{Segurança e Privacidade em Sistemas de IA}
+% INSTRUÇÃO: Aborde as principais ameaças à segurança do sistema
+% (ataques adversariais, vazamento de dados, etc.) e os requisitos
+% de privacidade relevantes (ex.: LGPD, GDPR).
+
+A automação de processos envolvendo documentos corporativos ou públicos impõe desafios rigorosos de segurança da informação e salvaguarda de dados sensíveis.
+
+\subsubsection{Ataques Adversariais}
+% INSTRUÇÃO: Descreva os tipos de ataques adversariais pertinentes
+% ao seu projeto e as possíveis defesas.
+Modelos de visão computacional e motores de OCR são vulneráveis a perturbações sutis e intencionais nas imagens de entrada (ataques adversariais). Injeções de ruído quase imperceptíveis ao olho humano podem enganar o classificador espacial ou corromper a transcrição textual, fazendo com que documentos fraudulentos burlem o sistema de validação cruzada.
+
+\subsubsection{Conformidade com a LGPD}
+% INSTRUÇÃO: Identifique os artigos da LGPD mais relevantes para o
+% contexto do projeto e descreva as implicações práticas.
+O tratamento de documentos digitalizados frequentemente envolve Dados Pessoais Identificáveis (PII) e informações confidenciais. O projeto deve respeitar os princípios da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), assegurando a minimização de dados, a finalidade específica do tratamento e o descarte seguro ou anonimização das informações processadas.
+
+% --------------------------------------------------------------
+\subsection{Gaps e Oportunidades}
+% INSTRUÇÃO: Identifique lacunas na literatura ou nas soluções existentes
+% que justificam a realização desta PoC. O que ainda não foi feito ou
+% precisa ser melhorado?
+
+\begin{enumerate}
+    \item \textbf{Gap 1 (Robustez frente à sobreposição gráfica complexa):} A deficiência de modelos tradicionais e comerciais em segmentar carimbos que se sobrepõem diretamente a assinaturas manuscritas, logomarcas, marcas d'água ou linhas de texto densas sem corromper a integridade visual do selo.
+    \item \textbf{Gap 2 (Integração unificada entre visão e texto):} A escassez de arquiteturas abertas e leves que unam em um único fluxo automatizado a extração visual orientada por objetos (YOLO), a leitura por OCR e a validação lógica dos dados extraídos, para a conferência dos dados de carimbos com o documento de origem.
+    \item \textbf{Gap 3 (Resiliência a fontes não lineares e degradação física):} A dificuldade dos motores tradicionais de OCR em lidar com textos dispostos em curvas, arcos ou formatos circulares — comuns em selos institucionais — associados a falhas mecânicas de tinta e borrões.
+\end{enumerate}
+
+% ==============================================================
+% SEÇÃO 3 — OBJETIVOS E MÉTRICAS DE SUCESSO (*)
+% ==============================================================
+\section{Objetivos e Métricas de Sucesso}
+\label{sec:objetivos}
+
+% INSTRUÇÃO: Defina claramente o que será medido e como o sucesso
+% será avaliado. Esta seção deve ser objetiva e quantificável.
+
+Para que a avaliação desta Prova de Conceito (PoC) seja rigorosa e passível de validação científica, o sucesso do projeto não será atestado apenas pela execução funcional do sistema, mas sim pela precisão e eficácia de seus resultados perante uma base de dados de testes (\textit{dataset}). Dessa forma, é fundamental estabelecer critérios quantitativos que mensurem o desempenho da ferramenta em cada uma de suas etapas críticas: a localização espacial do carimbo, a acurácia da transcrição textual e a assertividade do motor de validação cruzada. A adoção de métricas consagradas na literatura de Visão Computacional e Processamento de Linguagem Natural garante que a viabilidade técnica da solução seja avaliada de maneira objetiva. A seguir, são detalhadas as métricas escolhidas para o projeto e as metas de desempenho esperadas.
+
+% --------------------------------------------------------------
+\subsection{Objetivos do Estudo}
+
+% INSTRUÇÃO: Liste os objetivos específicos e mensuráveis.
+\begin{itemize}
+    \item \textbf{Avaliar a acurácia da segmentação visual:} Quantificar a precisão com que o algoritmo de Visão Computacional isola a região do carimbo no documento, utilizando a métrica \textit{Intersection over Union} (IoU) com a meta de alcançar um índice médio superior a 75\% de sobreposição correta no conjunto de testes.
+
+    \item \textbf{Mensurar a qualidade da extração textual:} Avaliar o desempenho do motor de OCR na leitura dos dados contidos no carimbo isolado, aplicando a métrica \textit{Character Error Rate} (CER) para buscar uma taxa de erro de caracteres inferior a 20\% nas informações-chave (como CNS, datas e nomes), considerando a degradação visual típica dos carimbos.
+
+    \item \textbf{Validar a eficácia da detecção de anomalias:} Medir a assertividade do motor de validação cruzada ao confrontar os dados extraídos, utilizando as métricas de Precisão (\textit{Precision}) e Revocação (\textit{Recall}). O objetivo é priorizar uma alta taxa de \textit{Recall} (superior a 85\%), garantindo que o sistema minimize a aprovação indevida de documentos adulterados (falsos negativos).
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Métricas de Sucesso}
+% INSTRUÇÃO: Defina as métricas quantitativas e/ou qualitativas
+% que serão usadas para avaliar o desempenho da solução.
+% Justifique a escolha de cada métrica.
+
+\begin{enumerate}
+    \item \textbf{Intersection over Union (IoU) para Segmentação Visual}
+    \newline A métrica IoU calcula a razão entre a área de interseção e a área de união da caixa delimitadora (\textit{bounding box}) prevista pelo modelo de Visão Computacional e a área real (\textit{ground truth}) onde o carimbo efetivamente se encontra na imagem.
+    \newline \textbf{Justificativa:} Trata-se do padrão-ouro para avaliar algoritmos de detecção de objetos. Como os carimbos não possuem localização fixa e frequentemente sobrepõem-se a outros elementos (como assinaturas ou linhas), o IoU é essencial para garantir que o modelo isolou apenas a área de interesse. Uma baixa precisão na segmentação enviaria ``lixo visual'' (como texto do fundo) para a etapa seguinte, comprometendo o OCR.
+
+    \item \textbf{Character Error Rate (CER) para Extração de Texto (OCR)}
+    \newline O CER mede a taxa de erro de caracteres, baseando-se na distância de Levenshtein. Ele contabiliza o número mínimo de inserções, substituições e deleções necessárias para transformar a string gerada pelo OCR na string original de referência.
+    \newline \textbf{Justificativa:} Diferente do \textit{Word Error Rate} (WER), que penaliza uma palavra inteira por conta de uma única letra errada, o CER é fundamental no contexto de carimbos. Devido a falhas físicas (falta de tinta, borrões), caracteres em dados críticos como CNS, matrícula ou datas podem ser lidos parcialmente. O CER permite quantificar o nível de degradação e a viabilidade da leitura de forma granular, sendo mais tolerante à natureza ruidosa do problema.
+
+    \item \textbf{Revocação (Recall) e Precisão (Precision) para Detecção de Anomalias}
+    \newline Estas métricas avaliam o desempenho do motor de validação cruzada. A Precisão mede a taxa de acerto dos alertas gerados (quantos documentos apontados como inconsistentes realmente eram), enquanto a Revocação (\textit{Recall}) mede a capacidade do sistema de encontrar todas as inconsistências existentes (quantas fraudes reais não passaram despercebidas). Como a base de testes é sintética, as adulterações são conhecidas de antemão: o gerador de documentos registra quais campos de cada carimbo foram alterados de propósito, o que fornece o gabarito (\textit{ground truth}) para essas métricas.
+    \newline \textbf{Justificativa:} Em cenários de auditoria e segurança, analisar apenas a Acurácia geral é um erro metodológico, pois fraudes são exceções (classes desbalanceadas). A escolha dessas métricas, com ênfase na Revocação, justifica-se pela regra de negócio: o custo e o risco de um falso negativo (aceitar um documento adulterado) são drasticamente maiores do que os de um falso positivo (levantar uma suspeita e encaminhar o documento para a revisão de um auditor humano).
+\end{enumerate}
+
+% ==============================================================
+% SEÇÃO 4 — ESCOPO DA SOLUÇÃO E REQUISITOS (*)
+% ==============================================================
+\section{Escopo da Solução e Requisitos}
+\label{sec:escopo}
+
+% INSTRUÇÃO: Delimite o que faz e o que não faz parte do escopo da PoC.
+% Separe requisitos funcionais dos não-funcionais.
+
+Esta seção estabelece as fronteiras do projeto e detalha os requisitos necessários para o desenvolvimento do sistema.
+Tratando-se de uma Prova de Conceito (PoC), o escopo da solução prioriza estritamente a validação técnica do fluxo de processamento inteligente — que compreende a detecção visual do carimbo, o isolamento da sua tinta, a extração de seus dados via OCR e a validação cruzada com o texto do documento. Consequentemente, o projeto restringe-se a atestar a viabilidade e a eficácia desse núcleo algorítmico, abstraindo características de um software em estágio de produção, como interfaces gráficas complexas para o usuário final, integração com bancos de dados corporativos legados ou processamento em massa em tempo real. Para delimitar com precisão as capacidades da ferramenta e as restrições técnicas adotadas nesta pesquisa, os tópicos a seguir definem os limites de atuação da PoC e subdividem as necessidades do sistema em requisitos funcionais e não-funcionais.
+
+% --------------------------------------------------------------
+\subsection{Escopo da Solução}
+
+O escopo da solução abrange:
+\begin{itemize}
+    \item \textbf{Tipos documentais suportados:} A solução é delimitada a um conjunto selecionado de documentos do registro civil, a saber: \textbf{certidão de nascimento}, \textbf{certidão de óbito} e \textbf{certidão de casamento}. Esses documentos foram escolhidos por apresentarem estrutura relativamente padronizada e por conterem carimbos e campos textuais — os dados do cartório emissor — cuja consistência é relevante para a validação documental. O tipo de cada certidão é identificado automaticamente a partir do seu título ou, na falta dele, de palavras-chave do texto. Nos testes desta PoC, porém, foram utilizadas apenas certidões de nascimento sintéticas. A arquitetura da solução é concebida de forma modular, de modo que a extensão para outros tipos de documentos é viável mediante adaptação do sistema, como a inclusão dos rótulos dos novos campos nas regras de extração, o eventual retreinamento do detector de carimbos e a definição de regras de validação específicas.
+    \item \textbf{Detecção e segmentação espacial:} O processamento de imagens de documentos digitalizados (em formatos padrão, como PDF ou JPEG/PNG), pertencentes aos tipos documentais suportados, para localizar, delimitar e isolar automaticamente a região gráfica correspondente ao carimbo.
+    \item \textbf{Extração de dados e tratamento de ruídos:} A separação da tinta do carimbo das demais tintas presentes no recorte isolado (texto impresso, marca d'água e fundo de segurança), seguida de binarização, e a utilização de Reconhecimento Óptico de Caracteres (OCR) para extrair o texto contido no carimbo, incluindo o desenrolamento dos arcos de texto dos carimbos circulares.
+    \item \textbf{Validação cruzada e alerta de inconsistências:} A leitura, por OCR, dos dados do cartório impressos no documento de origem e a execução de regras de comparação tolerantes a erros de leitura para cruzar esses dados com os lidos em cada carimbo, emitindo um relatório com o veredito do documento e os alertas sobre possíveis anomalias.
+\end{itemize}
+
+Não fazem parte do escopo atual:
+\begin{itemize}
+    \item \textbf{Outros tipos documentais:} Documentos distintos das certidões de nascimento, óbito e casamento (como documentos de identificação, escrituras, contratos, procurações, entre outros) não são tratados nesta PoC. Embora o sistema possa ser adaptado para operar com esses documentos, tal adaptação não será implementada nem validada na presente fase.
+    \item \textbf{Análise de assinaturas manuscritas (Grafoscopia):} O sistema focará exclusivamente na identificação e leitura dos carimbos e textos impressos. A verificação da autenticidade de rubricas ou assinaturas à caneta sobrepostas ou adjacentes ao carimbo não será abordada nesta PoC.
+    \item \textbf{Desenvolvimento de interface gráfica final (Front-end) e integração sistêmica:} Por se tratar de uma ferramenta de validação de conceito tecnológico, a solução não prioriza a construção de um painel web comercial ou a integração com sistemas corporativos legados (como softwares de Gestão Eletrônica de Documentos - GED), devendo a interação ser realizada via linha de comando, scripts ou uma interface mínima de testes.
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Requisitos Funcionais}
+
+\begin{enumerate}
+    \item O sistema deve permitir o carregamento e a leitura de documentos digitalizados em formatos padrão (como PDF, JPEG e PNG).
+    \item O sistema deve localizar as coordenadas espaciais do carimbo na página, realizar o seu isolamento e gerar um recorte (\textit{crop}) contendo apenas a imagem do selo.
+    \item O sistema deve processar a imagem recortada do carimbo utilizando ferramentas de Reconhecimento Óptico de Caracteres (OCR) para extrair o texto contido nele e estruturá-lo nos campos do cartório (nome do cartório, CNS, matrícula, oficial, escrevente, cargo, cidade, UF, endereço e data de emissão).
+    \item O sistema deve realizar o cruzamento entre as informações extraídas do carimbo e o texto base do documento de origem, gerando como saída um relatório com o veredito do documento (consistente, consistente com ressalvas, inconclusivo ou inconsistente) e os alertas e avisos de divergência de dados ou anomalias.
+\end{enumerate}
+
+% --------------------------------------------------------------
+\subsection{Requisitos Não-Funcionais}
+
+\begin{itemize}
+    \item \textbf{Desempenho:} O tempo de processamento do pipeline ponta a ponta (desde a leitura do arquivo até a emissão do alerta de validação) para um documento de página única deve ser aceitável para um cenário de testes laboratoriais (por exemplo, execução em menos de 30 segundos em hardware de consumo).
+    \item \textbf{Robustez e Tolerância a Ruídos:} Os algoritmos de Visão Computacional e de extração de texto devem ser capazes de operar sob condições adversas típicas de digitalização, tolerando variações de iluminação, inclinação da página (\textit{skew}) e níveis moderados de falha de tinta no carimbo.
+    \item \textbf{Extensibilidade:} A arquitetura do código da PoC deve ser modular, separando as etapas de Visão Computacional, OCR e validação cruzada em métodos independentes, que se comunicam por arquivos intermediários gravados em uma pasta por etapa, facilitando a substituição ou atualização de um algoritmo (ex.: trocar o motor de OCR) sem quebrar o restante do sistema.
+    \item \textbf{Reprodutibilidade:} O projeto deve utilizar majoritariamente bibliotecas e frameworks de código aberto (ex.: Python, OpenCV, Ultralytics, Tesseract e RapidOCR) e seu ambiente de desenvolvimento deve ser devidamente documentado (ex.: via arquivo de dependências \textit{requirements}) para permitir que outros pesquisadores repliquem os resultados.
+\end{itemize}
+
+% ==============================================================
+% SEÇÃO 5 — AMEAÇAS, RISCOS E CONTROLES (*)
+% ==============================================================
+\section{Ameaças, Riscos e Controles}
+\label{sec:threat-model}
+
+% INSTRUÇÃO: Realize uma análise de riscos e ameaças específica ao
+% seu projeto. Considere dimensões técnicas, de privacidade e éticas.
+
+A implementação de um sistema automatizado para a auditoria de documentos digitalizados introduz uma nova superfície de ataque e potenciais vulnerabilidades operacionais. Considerando a criticidade e a confidencialidade das informações tipicamente contidas em contratos, certidões e laudos, é imperativo estruturar um modelo de ameaças sólido, mesmo em nível de Prova de Conceito (PoC). Esta seção tem como objetivo mapear e classificar os principais riscos inerentes ao projeto, estruturando-os sob três dimensões fundamentais: técnica, de privacidade e ética. Para cada vetor de ameaça identificado, são estabelecidos controles e estratégias de mitigação, visando garantir não apenas a resiliência e a confiabilidade do núcleo algorítmico, mas também a proteção dos dados sensíveis e o uso responsável das tecnologias de Inteligência Artificial.
+
+% --------------------------------------------------------------
+\subsection{Principais Ameaças Identificadas}
+
+\begin{itemize}
+    \item \textbf{Ataques Adversariais e Manipulação de Imagem:} A injeção intencional de ruídos, marcações ou perturbações visuais quase imperceptíveis no documento digitalizado, com o objetivo de ``cegar'' o modelo de Visão Computacional ou induzir o OCR a transcrever caracteres errados, permitindo que um documento fraudado burle a validação cruzada.
+
+    \item \textbf{Exposição de Dados Sensíveis e Pessoais (PII):} O risco de vazamento de informações confidenciais (como CPFs, valores de contratos, dados médicos e assinaturas) contidas no documento base, seja por interceptação de rede, armazenamento inseguro em diretórios temporários ou pelo envio inadvertido dos dados a APIs de terceiros hospedadas em nuvens públicas.
+
+    \item \textbf{Falsos Negativos em Adulterações Sofisticadas:} A incapacidade do sistema algorítmico em identificar fraudes de altíssima qualidade (como a clonagem digital perfeita de um carimbo legítimo transposto para um documento forjado), fazendo com que a IA ateste a validade de um documento falso e gere uma falsa sensação de segurança para a instituição.
+
+    \item \textbf{Viés de Automação e Rejeições Injustas (Falsos Positivos):} A tendência de os operadores humanos confiarem cegamente na decisão do sistema (\textit{Automation Bias}), resultando na rejeição indevida de documentos perfeitamente legais e autênticos apenas porque o carimbo apresentou falhas físicas (como falta de tinta, borrões de carimbeira ou papel amassado) que dificultaram a leitura do OCR.
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Riscos Associados ao Projeto}
+
+\begin{enumerate}
+    \item \textbf{Inviabilidade Técnica por Baixa Acurácia do OCR:}
+    O risco de os algoritmos de Reconhecimento Óptico de Caracteres não conseguirem extrair os textos com a precisão mínima necessária (ex: CER estipulado), devido à severa degradação física inerente aos carimbos reais (falta de tinta, sobreposição em textos escuros ou formatos circulares).
+    \newline \textit{Impacto Potencial:} Falha em comprovar a viabilidade técnica da PoC, exigindo o abandono de bibliotecas \textit{open-source} em favor de modelos de linguagem visual (VLMs) comerciais e altamente custosos, o que pode inviabilizar o orçamento do projeto.
+
+    \item \textbf{Sobrecarga Operacional por Excesso de Falsos Positivos:}
+    O risco de o sistema de Inteligência Artificial ser configurado com uma sensibilidade demasiadamente alta e não conseguir diferenciar uma falha mecânica de carimbagem (borrão, papel amassado) de uma adulteração intencional.
+    \newline \textit{Impacto Potencial:} Em vez de agilizar o fluxo de trabalho, a ferramenta enviará um volume massivo de documentos perfeitamente legais para a fila de auditoria manual. Isso anula a principal motivação do projeto, gerando um gargalo operacional ainda maior e frustração para os usuários finais.
+
+    \item \textbf{Sanções e Interrupção por Não Conformidade com a LGPD:}
+    O risco de manipulação, armazenamento inseguro ou vazamento inadvertido de documentos reais contendo Dados Pessoais Identificáveis (PII) durante as fases de desenvolvimento, treinamento do modelo ou testes.
+    \newline \textit{Impacto Potencial:} Violação direta das diretrizes da Lei Geral de Proteção de Dados (LGPD), o que pode resultar na suspensão imediata da pesquisa/projeto, perda de credibilidade institucional e potenciais responsabilizações legais ou multas para a organização responsável.
+\end{enumerate}
+
+% --------------------------------------------------------------
+\subsection{Controles e Medidas de Mitigação}
+
+\begin{itemize}
+    \item \textbf{Processamento Local e Dados Sintéticos (Privacy by Design):} Para mitigar os riscos de vazamento de dados e garantir a conformidade com a LGPD, todo o processamento é executado localmente, sem o envio de documentos a serviços externos ou APIs em nuvem. Na PoC, as saídas de cada etapa são gravadas em disco para fins de depuração e auditoria; em produção, essa gravação deve ser desativada, de modo que as imagens e os textos extraídos permaneçam apenas em memória e sejam descartados imediatamente após a emissão do relatório. Na fase de desenvolvimento, a base de testes do pipeline foi composta exclusivamente por documentos sintéticos, cujos dados do cartório são fictícios (gerados com a biblioteca Faker), sem dados de pessoas ou cartórios reais.
+
+    \item \textbf{Arquitetura \textit{Human-in-the-Loop} (HITL):} Para neutralizar o risco de viés de automação e evitar o bloqueio indevido de documentos autênticos (falsos positivos), o sistema não tem autoridade final de rejeição. A ferramenta atua como suporte à decisão: o relatório separa \textit{alertas} (divergências em campos críticos) de \textit{avisos} (diferenças em campos descritivos ou possivelmente causadas por erro de leitura), informa a confiança do OCR e a semelhança calculada para cada campo e marca como ``ilegível'' — em vez de adivinhar — todo dado lido com confiança inferior a 0,70, orientando a revisão de um auditor humano.
+
+    \item \textbf{Pré-processamento Robusto e Degradação Sintética:} Para aumentar a resiliência do OCR e da Visão Computacional contra carimbos borrados e interferências, o pipeline inclui uma etapa robusta de tratamento de imagem (ampliação do recorte, estimativa e remoção do fundo, separação de tintas por densidade óptica e binarização por limiar local, além da remoção da impressão do documento na versão final do carimbo, mantida para consulta). Os carimbos da base de testes são gerados com desgaste sintético de intensidade variável (falhas de tinta, bordas gastas, pressão desigual e sangramento, modelados com ruído de Perlin) e integrados à textura e ao grão da digitalização, de modo a avaliar o sistema em cenários adversos.
+
+\end{itemize}
+
+% ==============================================================
+% SEÇÃO 6 — METODOLOGIA DE DESENVOLVIMENTO DA PoC (*)
+% ==============================================================
+\section{Metodologia de Desenvolvimento da PoC}
+\label{sec:metodologia}
+% INSTRUÇÃO: Descreva como a PoC foi desenvolvida. Quais fases foram
+% seguidas? Quais ferramentas e tecnologias foram utilizadas?
+% Quais critérios definem que a PoC foi bem-sucedida?
+
+Para avaliar a viabilidade técnica da auditoria automatizada de documentos, a metodologia de desenvolvimento desta Prova de Conceito (PoC) foi estruturada em um fluxo de processamento (pipeline) modular e sequencial. A abordagem integra técnicas de Visão Computacional, Reconhecimento Óptico de Caracteres (OCR) e Processamento de Linguagem Natural (PLN) baseado em regras, visando transformar arquivos não estruturados em dados auditáveis. Essas técnicas se organizam em três áreas — Visão Computacional, Extração de Dados e Análise Cruzada —, que no código se desdobram em seis passos (\textit{step} 0 a \textit{step} 5), cada um gravando a sua saída em uma pasta própria. O ciclo de desenvolvimento compreende desde a captura e segmentação visual do elemento gráfico (carimbo) até a análise cruzada com o corpo do documento. A seguir, são detalhadas as fases de implementação do sistema, os módulos que compõem a arquitetura, o conjunto de ferramentas e tecnologias adotadas e os critérios quantitativos e qualitativos estabelecidos para a aceitação e validação da PoC.
+
+% --------------------------------------------------------------
+\subsection{Fases de Implementação}
+
+
+\begin{enumerate}
+    \item \textbf{Fase 1: Visão Computacional — Detecção e Limpeza (steps 0, 1 e 2)} — \textit{Entrada e detecção (steps 0 e 1).} O arquivo de entrada tem o seu formato identificado: imagens (JPEG, PNG) são apenas copiadas, e documentos PDF são convertidos em imagens JPEG a 200 DPI, uma por página, das quais apenas a primeira segue no pipeline. Em seguida, o detector YOLO11n localiza os carimbos na página, delimitando cada um por uma caixa delimitadora (\textit{bounding box}) com uma nota de confiança. As caixas com confiança superior a 0,75 são recortadas (\textit{crop}) da imagem original e seguem para a limpeza; além disso, todas as caixas com confiança igual ou superior a 0,30 são apagadas da página antes da leitura do documento, para que o texto dos carimbos não se misture ao texto impresso. Os artefatos desta etapa são a imagem anotada pelo detector e os recortes de cada carimbo.
+    \par \textit{Limpeza por separação de tintas (step 2).} Os recortes contêm, além do carimbo, texto impresso, linhas dos campos, marca d'água e fundo de segurança. O recorte é ampliado em até quatro vezes (interpolação de Lanczos, com o maior lado limitado a 2.400 pixels) e suavizado por um filtro bilateral; o papel é estimado por fechamento morfológico e filtro de mediana, e cada pixel é convertido em densidade óptica, o que cancela a cor do papel, a iluminação e os fundos claros. Pela lei de Beer-Lambert, a densidade óptica de cada pixel é a soma das contribuições de cada tinta: o algoritmo \textit{k-means} ($k = 3$) estima o vetor de cor de cada tinta — sendo a do carimbo a de maior massa próxima ao centro do recorte, já que o detector o centraliza — e mínimos quadrados não negativos calculam, pixel a pixel, a quantidade de tinta do carimbo. Esse mapa é binarizado por um limiar local (a meia-altura do pico de tinta da vizinhança, com metade do limiar de Otsu como piso). O principal artefato desta etapa é a máscara binarizada do carimbo, que é a entrada do OCR. Passos adicionais — remoção da impressão do documento (identificada pela densidade óptica saturada, acima de 2,0, da tinta chapada), eliminação de componentes conexos pequenos e restrição ao fecho convexo do maior aglomerado de tinta — geram ainda uma versão final do carimbo, colorida e em preto e branco, mantida apenas para consulta.
+    \item \textbf{Fase 2: Extração de Dados por OCR (steps 3 e 4)} — São usados dois leitores, um para cada tipo de texto, e ambos atribuem uma nota de confiança a cada leitura: o Tesseract, a cada palavra (de 0 a 100), e o RapidOCR, a cada linha (de 0 a 1). Na versão atual, a nota do RapidOCR é a que orienta as decisões (legibilidade e leitura firme); a do Tesseract é usada apenas para descartar elementos que não são palavras, e o documento entra na validação cruzada como referência, sem nota própria. \textit{Leitura do documento e classificação (step 3).} A página, com os carimbos apagados, é preparada para o OCR: usa-se o canal vermelho da imagem (que clareia a marca d'água rosa e o fundo de segurança, mantendo escuro o texto preto), a imagem é ampliada em 1,5 vez e binarizada pelo método de Otsu, e as linhas longas das caixas dos campos são removidas por abertura morfológica. O Tesseract, configurado para o português, lê o texto, e regras simples extraem os dados do cartório: o tipo da certidão (nascimento, óbito ou casamento) é identificado pelo título ou por palavras-chave; cada campo é localizado pelo seu rótulo impresso (como ``CNS'', ``Nome do Oficial'' e ``Cidade~$\cdot$~UF''), tolerando erros de leitura no próprio rótulo (semelhança mínima de 0,85); e a matrícula é reconhecida pelo formato de 32 dígitos. Cada valor é validado (CNS com 6 dígitos, UF existente, data reconhecível, inclusive quando escrita por extenso) e, se não passar na validação, é marcado como não encontrado. O artefato desta etapa é um registro estruturado (JSON) com o tipo do documento e os dez campos do cartório, que serve de referência para a validação cruzada.
+    \par \textit{Leitura do carimbo (step 4).} A máscara binarizada de cada carimbo é lida pelo RapidOCR, com preferência pelo modelo de reconhecimento latino, capaz de ler os acentos do português. Antes da leitura, o formato do carimbo é identificado. Se é encontrado um anel contínuo de tinta — por meio da transformada de Hough, que propõe centros candidatos, e de um perfil radial que mede, em cada raio, a fração da volta coberta por tinta —, o carimbo é tratado como circular: o anel de texto é desenrolado por transformação polar em duas faixas retas, uma para o arco superior e outra, girada em 180$^\circ$, para o arco inferior, e o miolo é lido à parte. Carimbos retangulares são endireitados pela inclinação da moldura, estimada pelo maior contorno de tinta, e lidos inteiros. Os campos do cartório são extraídos das linhas lidas por regras que reconhecem os padrões típicos de carimbos (por exemplo, ``CNS 127260'', ``Oficial: \textit{nome}'' ou ``MANAUS - AM''); leituras parecidas com títulos de cartório e cargos conhecidos são corrigidas para o valor conhecido mais próximo (por exemplo, ``REGISIRO.CIVIL-DAS PESSOAS NATURAIS'' para ``REGISTRO CIVIL DAS PESSOAS NATURAIS''). A confiança de cada campo é a menor confiança do OCR entre as linhas de onde o valor foi extraído: abaixo de 0,70, o campo é marcado como ilegível, em vez de ser adivinhado. O artefato desta etapa é um registro estruturado (JSON) por documento, com o formato de cada carimbo, as linhas lidas e suas confianças e os dados extraídos.
+    \item \textbf{Fase 3: Análise Cruzada e Veredito (PLN, step 5)} — Os dados das duas fontes são comparados campo a campo, por regras específicas de cada campo e medidas de semelhança de texto. Para cada campo, as leituras de todas as fontes (o documento e cada carimbo) são reunidas e agrupadas por compatibilidade: cada leitura entra no grupo cuja referência (a primeira leitura do grupo) é compatível com ela ou, se nenhum for, abre um novo grupo. Códigos (CNS, matrícula, UF e data) são comparados caractere a caractere, na mesma posição, e textos (nomes, cidade e endereço) palavra a palavra, tolerando letras trocadas, abreviações e palavras a menos. Cada comparação resulta em uma de quatro situações: \textit{confere}; \textit{semelhante} (diferença típica de OCR, aceita); \textit{duvidoso} (código com diferença pequena lido com confiança inferior a 0,90, que gera um aviso); e \textit{divergente}. Um campo cujas leituras formam dois ou mais grupos diverge, e o grupo com mais fontes é tomado como consenso; a divergência gera \textit{alerta} nos campos críticos (CNS, matrícula, oficial, escrevente, cidade, UF e data de emissão) e \textit{aviso} nos descritivos (nome do cartório, cargo e endereço). Leituras ilegíveis ficam de fora, campos com menos de duas leituras não são comparados e, quando há dois ou mais carimbos, eles também são cruzados entre si. O principal artefato gerado por esta fase é o relatório de validação (em texto e em JSON), com o veredito do documento — \textit{inconsistente} (há alertas), \textit{inconclusivo} (nenhum campo confirmado por duas fontes), \textit{consistente com ressalvas} (há apenas avisos) ou \textit{consistente} — e o detalhamento de cada campo.
+\end{enumerate}
+
+% --------------------------------------------------------------
+\subsection{Pipelines / Módulos Desenvolvidos}
+% INSTRUÇÃO: Descreva os principais componentes ou pipelines
+% desenvolvidos. O que cada um faz? Como se conectam?
+
+\begin{itemize}
+    \item \textbf{Orquestração (\texttt{main.py} e classe \texttt{SmartStamp}):} O pipeline é implementado em uma única classe, \texttt{SmartStamp} (arquivo \texttt{smartstamp.py}), com um método por etapa, chamados em sequência pelo script principal. Cada etapa lê a saída da anterior e grava os seus resultados em uma pasta própria (\texttt{steps/step 0} a \texttt{steps/step 5}), o que permite depurar, inspecionar e substituir cada etapa isoladamente.
+    \item \textbf{Módulo de Ingestão e Segmentação Visual (Área 1):} Responsável pelo processamento primário do documento submetido (métodos \texttt{format}, \texttt{findStamp}, \texttt{cropStamp} e \texttt{limpa\_carimbos}). Este componente recebe o arquivo bruto, padroniza o seu formato, executa o modelo de detecção de objetos para localizar os carimbos, realiza o recorte (\textit{crop}) de cada um e separa a tinta do carimbo das demais, conectando-se ao fluxo subsequente ao entregar a máscara binarizada de cada selo para o motor de extração de texto (OCR).
+    \item \textbf{Módulo de Reconhecimento Óptico de Caracteres -- OCR (Área 2):} Responsável pela leitura das duas fontes de dados (métodos \texttt{pln} e \texttt{ocr\_carimbo}): o texto impresso do documento, lido pelo Tesseract após o apagamento dos carimbos, e cada carimbo, lido pelo RapidOCR após o desenrolamento dos carimbos circulares. Em ambos os casos, regras de extração e validação convertem o texto bruto nos mesmos dez campos estruturados do cartório, definidos por um esquema comum, superando desafios como fontes não padronizadas, textos curvos e variações de tinta.
+    \item \textbf{Módulo de Validação Cruzada -- PLN (Área 3):} Responsável pela auditoria lógica do documento (método \texttt{validacao\_cruzada}). Este componente recebe os dados do cartório extraídos do documento e de cada carimbo, aplica regras de comparação específicas de cada campo e medidas de semelhança de texto, agrupa as leituras compatíveis de cada campo e identifica divergências, gerando um relatório estruturado de conformidade com o veredito, os alertas e os avisos, acompanhados da semelhança e da confiança do OCR de cada leitura, para suporte à decisão humana.
+    \item \textbf{Módulo Gerador da Base Sintética (pasta \texttt{Carimbos/}):} Conjunto de scripts, independente do pipeline, que produz os documentos de teste. A partir de certidões sintéticas em PDF, um modelo de visão e linguagem executado localmente lê os dados do cartório impressos, e a biblioteca Faker completa os campos que não puderam ser extraídos. Com esses dados são gerados carimbos coerentes com o documento, circulares ou retangulares, com layout sorteado e desgaste realista, aplicados em geral em uma região livre da página (ou, em variantes de teste, sobre o texto impresso) e integrados à textura da digitalização. Opcionalmente, uma fração dos documentos recebe carimbos com dados alterados de propósito (CNS, cidade, UF, oficial, escrevente, endereço ou data de emissão e, na versão usada para a base B da Seção~\ref{sec:avaliacao}, também o nome do cartório e o cargo), e cada alteração é registrada em metadados que servem de gabarito para a avaliação.
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Ferramentas e Tecnologias Utilizadas}
+
+\begin{itemize}
+    \item \textbf{Linguagem de Programação (Python):} Escolhida por ser o padrão consolidado no ecossistema de Inteligência Artificial, oferecendo vasta compatibilidade com bibliotecas de processamento de imagens e algoritmos de aprendizado de máquina, o que facilita o desenvolvimento de uma arquitetura modular e extensível para a PoC.
+
+    \item \textbf{Bibliotecas de Visão Computacional (OpenCV, scikit-image e YOLO):} O OpenCV é empregado nas rotinas de processamento de imagem do pipeline — filtragem bilateral, operações morfológicas, \textit{k-means}, transformada de Hough, transformação polar, correção de inclinação e recorte das regiões detectadas —, com o apoio do NumPy nos cálculos de densidade óptica e de separação de tintas e do scikit-image no cálculo do limiar de Otsu. A detecção dos carimbos usa a arquitetura YOLO11n (\textit{You Only Look Once}), por meio da biblioteca \textit{Ultralytics}, responsável por inferir as coordenadas e traçar as \textit{bounding boxes} que isolam o carimbo na página. Apenas as detecções com confiança superior a um limiar mínimo configurável (0,75) são consideradas válidas e recortadas.
+
+    \item \textbf{Motores de OCR (Tesseract e RapidOCR):} O Tesseract, acessado pela biblioteca \textit{pytesseract} com o idioma português, lê o texto impresso do documento, tarefa em que o layout regular favorece um motor leve e rápido. Para os carimbos, cujo texto é curto, ruidoso e muitas vezes curvo, emprega-se o RapidOCR, que executa os modelos PP-OCR (do projeto PaddleOCR) em formato ONNX por meio do \textit{onnxruntime}, com o modelo de reconhecimento latino. Ambos executam localmente em CPU, sem necessidade de GPU ou de serviços externos.
+
+    \item \textbf{Modelos de Visão e Linguagem (Qwen) e plataforma Ollama:} Em uma versão anterior do pipeline, o modelo multimodal Qwen3-VL, executado localmente pela plataforma Ollama e direcionado por \textit{prompts}, era empregado na identificação do tipo de documento, e previa-se o seu uso também na extração dos dados do documento e do carimbo. Na versão final, essa tarefa passou a ser feita por regras aplicadas ao texto lido pelo Tesseract, alternativa mais leve (executada em cerca de um segundo em CPU), determinística e auditável. O uso de modelos de visão e linguagem ficou restrito ao gerador da base sintética, no qual o Qwen2.5-VL, também executado localmente via Ollama, lê as certidões sintéticas para que os carimbos gerados sejam coerentes com os dados impressos. A execução local é vantajosa por evitar o envio de documentos do registro civil, que contêm dados pessoais sensíveis, a serviços externos.
+
+    \item \textbf{Validação de dados estruturados (Pydantic):} A biblioteca Pydantic é utilizada para declarar o esquema dos dados do cartório (nome do cartório, CNS, matrícula, oficial, escrevente, cargo, cidade, UF, endereço e data de emissão), compartilhado pelas etapas de leitura do documento, de leitura do carimbo e de validação cruzada. Além do esquema, cada valor passa por validações de formato próprias (como o número de dígitos do CNS e da matrícula, a existência da UF e a validade da data). Valores que não passam na validação não são propagados: o campo é marcado como ``Dado não encontrado'' ou ``ilegível'', tornando o pipeline mais robusto a falhas de leitura.
+
+    \item \textbf{Bibliotecas de apoio:}
+    \begin{itemize}
+        \item \textbf{PyMuPDF:} responsável pela conversão das páginas de documentos em PDF para imagem (resolução de 200 DPI), permitindo que arquivos em PDF e em imagem passem pelo mesmo fluxo de processamento.
+        \item \textbf{Biblioteca padrão do Python (\texttt{mimetypes}, \texttt{pathlib}, \texttt{enum}, \texttt{difflib}, \texttt{re} e \texttt{unicodedata}):} utilizadas, respectivamente, para detectar o formato do arquivo de entrada, manipular caminhos de arquivos de forma independente de sistema operacional, representar de modo controlado os tipos documentais suportados, medir a semelhança entre textos lidos e valores esperados, aplicar as regras de extração por expressões regulares e remover acentos na normalização dos textos comparados.
+        \item \textbf{Faker e Pillow:} utilizadas no gerador da base sintética, respectivamente, para gerar dados fictícios em português (nomes, endereços, CNS, datas e cidades) e para desenhar os carimbos.
+    \end{itemize}
+
+    \item \textbf{Formatos de dados e armazenamento:} Os documentos de entrada são aceitos em PDF, JPEG e PNG. Cada etapa grava as suas saídas em uma pasta própria: os carimbos isolados são gravados em arquivos de imagem PNG, com a confiança da detecção registrada no nome do arquivo (por exemplo, \texttt{carimbo\_0\_conf\_0.96.png}); as máscaras binarizadas e, opcionalmente, uma imagem de cada passo da limpeza, também em PNG; os dados extraídos do documento e dos carimbos, em JSON; e o resultado da validação cruzada, em um relatório de texto e em JSON, o que facilita a auditoria dos resultados.
+\end{itemize}
+% --------------------------------------------------------------
+\subsection{Critérios de Aceitação da PoC}
+
+\begin{enumerate}
+    \item{} \textbf{Acurácia de Segmentação Espacial (IoU):} O modelo de Visão Computacional (YOLO) deve alcançar um índice médio de Intersection over Union (IoU) superior a 75\% na delimitação das caixas delimitadoras (bounding boxes) dos carimbos no conjunto de dados de teste, garantindo o isolamento correto do selo sem perda de informações gráficas essenciais.
+    \item{} \textbf{Qualidade na Extração de Caracteres (CER):} O motor de Reconhecimento Óptico de Caracteres (OCR), associado às etapas de pré-processamento, deve apresentar uma Taxa de Erro de Caracteres (Character Error Rate - CER) inferior a 20\% nos campos textuais críticos do carimbo (como CNS, datas e nomes do oficial e do escrevente), mesmo sob condições moderadas de degradação e ruído visual.
+    \item{} \textbf{Desempenho e Tempo de Execução:} O fluxo de processamento ponta a ponta (pipeline) — desde a ingestão do documento digitalizado até a emissão do relatório de validação cruzada — deve ser executado em um tempo inferior a 30 segundos por página em ambiente de laboratório com hardware de consumo, assegurando viabilidade operacional para testes.
+    \item{} \textbf{Assertividade na Detecção de Anomalias (Recall):} O módulo de validação cruzada deve atingir uma taxa de Revocação (Recall) superior a 85\%, priorizando a alta sensibilidade na identificação de potenciais inconsistências ou fraudes para minimizar ao máximo a aprovação indevida de documentos adulterados (falsos negativos).
+\end{enumerate}
+
+% ==============================================================
+% SEÇÃO 7 — AVALIAÇÃO EXPERIMENTAL (*)
+% ==============================================================
+\section{Avaliação Experimental}
+\label{sec:avaliacao}
+
+% INSTRUÇÃO: Descreva os experimentos realizados, as condições de
+% execução e os resultados brutos obtidos. Organize os experimentos
+% de forma a responder os objetivos definidos na Seção 3.
+
+Para validar o desempenho e a eficácia operacional da Prova de Conceito (PoC), os testes foram estruturados em três cenários experimentais distintos, concebidos para avaliar de forma isolada e integrada cada um dos módulos que compõem o pipeline do sistema: o treinamento do detector de carimbos (Experimento 1), a leitura por OCR (Experimento 2) e a análise cruzada que produz o veredito (Experimento 3).
+
+Os Experimentos 2 e 3 foram executados sobre duas bases de certidões de nascimento sintéticas que possuem gabarito, gravado pelo gerador da base em metadados: a posição de cada carimbo, os dados e o layout de cada um e as alterações feitas de propósito.
+
+\begin{itemize}
+    \item \textbf{Base A:} 90 certidões geradas pelo gerador do projeto, do mesmo tipo das usadas no treinamento do detector (como o conjunto de treinamento não está disponível no repositório, não é possível garantir que nenhuma delas tenha sido usada no treinamento), com 143 carimbos (66 redondos e 77 retangulares, um ou dois por documento). Em 22 certidões, os carimbos têm dados alterados de propósito, em um total de 44 campos alterados.
+    \item \textbf{Base B:} 39 certidões construídas a partir de dez certidões sintéticas novas, não usadas no treinamento, cada uma em até quatro variantes: dados corretos com o carimbo em espaço livre, dados errados, carimbo aplicado sobre o texto impresso e ambos. Cada certidão tem um carimbo redondo e um retangular (78 carimbos), e 19 delas têm dados alterados (59 campos, classificados pelo gerador como alterações leves ou graves).
+\end{itemize}
+
+O pipeline foi executado documento a documento, sem alterações no seu código, pelo script \texttt{avaliacao/avaliar\_pipeline.py}, que isola as pastas de cada execução, carrega os modelos uma única vez, desativa a gravação das imagens intermediárias da limpeza e compara as saídas de cada etapa com o gabarito. Todas as execuções foram feitas apenas em CPU. Na base A, todos os 143 carimbos foram detectados e lidos (IoU médio de 0,96 com a caixa real); na base B, foram detectados e lidos 64 dos 78 carimbos (IoU médio de 0,94): todos os 36 aplicados em espaço livre e 28 dos 42 aplicados sobre o texto.
+
+% --------------------------------------------------------------
+\subsection{Experimento 1 — Treinamento e Validação do Módulo de Detecção Espacial com YOLO11n}
+% INSTRUÇÃO: Descreva o setup, os dados utilizados, o procedimento
+% e os resultados obtidos no primeiro experimento.
+
+Este experimento teve como objetivo treinar e avaliar o modelo de detecção de objetos responsável por localizar e isolar automaticamente os carimbos nas páginas dos documentos digitalizados.
+
+\begin{itemize}
+    \item \textbf{Setup Experimental:} O detector foi desenvolvido em duas iterações, ambas construídas com a biblioteca \textit{Ultralytics} a partir da arquitetura leve YOLO11n (\texttt{yolo11n.pt}). A iteração inicial foi treinada localmente com um banco de dados composto por mais de 2.000 documentos carimbados para treinamento, validação e teste; a execução empregou suporte a \textit{multiprocessing} (\texttt{multiprocessing.freeze\_support()}) e foi configurada com 200 épocas, tamanho de imagem de $640 \times 640$ pixels (\texttt{imgsz = 640}), tamanho de lote (\textit{batch}) igual a 16 e processamento em CPU (\texttt{device = 'cpu'}). O modelo final, utilizado no pipeline (\texttt{weights.pt}), foi treinado na plataforma Roboflow com uma única classe (\textit{Carimbo}), a partir de documentos sintéticos carimbados, por 223 épocas, com imagens de $640 \times 640$ pixels e lote igual a 15.
+    % [VERIFICAR] Informar o número de imagens de treino/validação/teste do dataset do Roboflow.
+    \item \textbf{O que foi medido/coletado:}
+    \begin{itemize}
+        \item A evolução da perda de treinamento e validação ao longo das épocas.
+        \item A acurácia de localização no conjunto de validação: \textit{Precision} e \textit{Recall} das caixas delimitadoras e o mAP, que resume a sobreposição (\textit{Intersection over Union}, IoU) entre as caixas previstas e as reais.
+        \item O IoU médio entre as caixas detectadas e as caixas reais dos carimbos nas bases de teste dos Experimentos 2 e 3.
+    \end{itemize}
+    \item \textbf{Análise dos Resultados:} As duas iterações convergiram de forma estável, com mAP@0,5 acima de 0,99 e \textit{Recall} igual a 1,0 no conjunto de validação. A meta de IoU médio superior a 0,75 foi confirmada nas bases de teste: o IoU médio entre as caixas detectadas pelo modelo final e as caixas reais foi de 0,96 na base A e de 0,94 na base B. A diferença entre elas está na métrica mais exigente, o mAP@0,5:0,95, que avalia a sobreposição sob limiares de IoU de 0,50 a 0,95: ele passou de 0,667 na iteração inicial (melhor registro: 0,727) para 0,992 no modelo final (melhor registro: 0,995, na época 122), indicando caixas muito mais justas ao redor do carimbo. Isso reduz a quantidade de texto e de fundo enviada às etapas seguintes e preserva as bordas do selo no recorte (\textit{crop}). Ressalta-se, porém, que as métricas do modelo final foram obtidas em um conjunto de validação composto pelo mesmo tipo de documento sintético usado no treinamento; em documentos reais, com maior variabilidade, espera-se um desempenho inferior. Esse efeito foi observado na base B, composta por certidões novas, não usadas no treinamento: todos os 36 carimbos aplicados em espaço livre foram detectados com confiança acima de 0,75, mas apenas 28 dos 42 aplicados sobre o texto impresso (12 de 22 retangulares e 16 de 20 redondos), o que indica que essa situação está pouco representada nos dados de treinamento (ver Seção~\ref{sec:discussao}).
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Resultados de desempenho do detector YOLO11n na iteração inicial e no modelo final utilizado no pipeline (conjunto de validação; a última linha refere-se às bases de teste dos Experimentos 2 e 3).}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Métrica de Avaliação} & \textbf{Iteração Inicial} & \textbf{Modelo Final} & \textbf{Meta Estipulada} \\
+         & {\small (época 200)} & {\small (época 223)} & \\
+        \midrule
+        Precisão (\textit{Precision}) & 0,946 & 0,998 & - \\
+        Revocação (\textit{Recall}) & 1,000 & 1,000 & - \\
+        mAP@0,5 & 0,993 & 0,995 & - \\
+        mAP@0,5:0,95 & 0,667 & 0,992 & - \\
+        \midrule
+        IoU médio nas bases A / B & - & 0,96 / 0,94 & $> 0{,}75$ \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:experimento1}
+\end{table}
+
+% INSTRUÇÃO: Insira tabelas ou figuras com os resultados quando pertinente.
+% Exemplo de tabela:
+%
+% \begin{table}[H]
+%     \centering
+%     \caption{[PREENCHER: título da tabela]}
+%     \begin{tabular}{lcc}
+%         \toprule
+%         \textbf{[Coluna 1]} & \textbf{[Coluna 2]} & \textbf{[Coluna 3]} \\
+%         \midrule
+%         [valor] & [valor] & [valor] \\
+%         \bottomrule
+%     \end{tabular}
+%     \label{tab:experimento1}
+% \end{table}
+
+% --------------------------------------------------------------
+\subsection{Experimento 2 — Avaliação do OCR: Tesseract no Documento e RapidOCR nos Carimbos}
+% INSTRUÇÃO: Repita a estrutura acima para cada experimento adicional.
+
+Este experimento avaliou a leitura das duas fontes de dados que alimentam a validação cruzada: o texto impresso do documento, lido pelo Tesseract (step 3), e o texto dos carimbos, lido pelo RapidOCR (step 4). Os dois motores foram avaliados quanto ao acerto da leitura e quanto à nota de confiança que cada um atribui ao que lê.
+
+\begin{itemize}
+    \item \textbf{Setup Experimental:} No documento, os dados do cartório extraídos pelo pipeline foram comparados aos valores impressos na certidão, confirmados no texto do PDF sintético: 602 campos na base A e 347 na base B (o nome do cartório não consta da camada de texto do PDF e ficou fora da avaliação). Nos carimbos, foram avaliados os carimbos detectados e lidos pelo pipeline (143 na base A e 64 na base B). O texto exato impresso em cada carimbo foi reconstruído com as próprias funções do gerador, a partir dos dados e do layout sorteado registrados nos metadados, o que fornece tanto as linhas impressas quanto os campos que cada carimbo de fato mostra. Para medir o efeito do tratamento geométrico do step 4, a mesma máscara binarizada também foi lida pelo RapidOCR inteira, sem desenrolar o carimbo redondo e sem endireitar o retangular (ablação). O CER foi calculado sobre textos normalizados (minúsculas, sem acentos, apenas letras e dígitos) e limitado a 1 por linha ou campo; no carimbo, o CER de cada linha impressa é o da linha lida mais parecida com ela (ou de duas linhas lidas consecutivas).
+    \item \textbf{O que foi medido/coletado:}
+    \begin{itemize}
+        \item Para o Tesseract: proporção de campos encontrados, acerto exato, CER e a nota de confiança de cada campo, tomada como a menor confiança entre as palavras que formam o valor lido.
+        \item Para o RapidOCR: CER por linha impressa, com e sem o tratamento geométrico, e por parte do carimbo redondo; situação de cada campo impresso (lido, ilegível ou não encontrado); acerto exato; proporção de leituras que o comparador do step 5 aceitaria como compatíveis com o valor real; e a nota de confiança de cada campo, calculada como no pipeline (a menor confiança das linhas de onde o valor foi extraído).
+        \item Para os dois motores: o acerto por faixa de nota de confiança, nas faixas definidas pelos limiares do pipeline (abaixo de 0,70, de 0,70 a 0,90 e a partir de 0,90).
+    \end{itemize}
+    \item \textbf{Análise dos Resultados:} Os resultados estão nas Tabelas~\ref{tab:exp2_tesseract} a \ref{tab:exp2_campos} e são discutidos a seguir.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Leitura dos dados do cartório no documento pelo Tesseract (step 3).}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Métrica} & \textbf{Base A} & \textbf{Base B} \\
+        \midrule
+        Campos avaliados & 602 & 347 \\
+        Campos encontrados & 96,7\% & 86,7\% \\
+        Acerto exato & 90,7\% & 74,4\% \\
+        CER médio & 3,9\% & 15,5\% \\
+        Leituras aceitas pelo comparador do step 5 & 100,0\% & 98,3\% \\
+        \midrule
+        Acerto com nota $\geq 0{,}90$ & 100,0\% (147) & 94,8\% (77) \\
+        Acerto com nota entre 0,70 e 0,90 & 97,6\% (208) & 89,7\% (87) \\
+        Acerto com nota $< 0{,}70$ & 82,5\% (223) & 70,2\% (131) \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:exp2_tesseract}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{CER por linha impressa nos carimbos (RapidOCR), com o tratamento geométrico do step 4 e sem ele (ablação).}
+    \begin{tabular}{lcccc}
+        \toprule
+        & \multicolumn{2}{c}{\textbf{Base A}} & \multicolumn{2}{c}{\textbf{Base B}} \\
+        \textbf{Carimbo / parte} & \textbf{Pipeline} & \textbf{Sem geometria} & \textbf{Pipeline} & \textbf{Sem geometria} \\
+        \midrule
+        Redondo (todas as linhas) & 17,8\% & 54,6\% & 35,8\% & 59,5\% \\
+        \quad arco superior & 8,3\% & 76,7\% & 33,8\% & 79,4\% \\
+        \quad arco inferior & 19,4\% & 56,7\% & 31,3\% & 60,3\% \\
+        \quad miolo & 28,3\% & 27,8\% & 40,0\% & 36,7\% \\
+        Retangular & 62,6\% & 32,4\% & 68,9\% & 40,4\% \\
+        Todos os carimbos & 51,3\% & 38,0\% & 58,4\% & 46,5\% \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:exp2_linhas}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Campos impressos nos carimbos lidos pelo RapidOCR (step 4).}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Métrica} & \textbf{Base A} & \textbf{Base B} \\
+        \midrule
+        Campos impressos nos carimbos lidos & 895 & 370 \\
+        Lidos & 34,3\% & 28,9\% \\
+        Ilegíveis & 5,0\% & 2,2\% \\
+        Não encontrados & 60,7\% & 68,9\% \\
+        Acerto exato entre os lidos & 72,3\% & 64,5\% \\
+        Lidos aceitos pelo comparador do step 5 & 84,4\% & 79,4\% \\
+        CER médio dos lidos & 13,5\% & 17,3\% \\
+        \midrule
+        Valor correto com nota $\geq 0{,}90$ & 74,8\% (250) & 71,4\% (84) \\
+        Valor correto com nota entre 0,70 e 0,90 & 59,3\% (59) & 39,1\% (23) \\
+        Valor correto com nota $< 0{,}70$ & 45,8\% (24) & 0,0\% (3) \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:exp2_campos}
+\end{table}
+
+\paragraph{OCR do documento.} O Tesseract mostrou-se confiável para o texto impresso: na base A, 90,7\% dos campos foram lidos exatamente, com CER médio de 3,9\%, e todas as leituras encontradas seriam aceitas pelo comparador do step 5. Na base B, com certidões novas, o acerto exato caiu para 74,4\% (CER de 15,5\%), mas 98,3\% das leituras continuaram compatíveis com o valor real. Os erros se concentram no endereço, cuja primeira palavra encosta na borda da caixa do formulário e é lida com erro (por exemplo, ``rventas'' por ``Avenida''; acerto exato de 54,5\% na base A, porém com CER de apenas 2,8\%), e na data de emissão e na matrícula, que, quando falham, em geral não são encontradas. O CNS foi o campo mais estável, lido corretamente em 100\% (base A) e 97,4\% (base B) dos documentos, e o tipo da certidão foi identificado corretamente, como certidão de nascimento, em todas as 129 certidões. A nota de confiança do Tesseract se mostrou um bom indicador de acerto: os campos com nota a partir de 0,90 estavam corretos em 100\% e 94,8\% dos casos, e os com nota abaixo de 0,70, em 82,5\% e 70,2\%. Embora o pipeline não use essa nota hoje, ela poderia ponderar o peso do documento como referência na validação cruzada.
+
+\paragraph{OCR dos carimbos.} O desenrolamento polar dos carimbos redondos é eficaz: o CER das linhas caiu de 54,6\% para 17,8\% na base A e de 59,5\% para 35,8\% na base B, com o maior ganho no arco superior (de 76,7\% para 8,3\% na base A); o miolo, cujo texto já é horizontal, não se altera. O endireitamento dos carimbos retangulares, ao contrário, piora a leitura: sem ele, o CER seria de 32,4\% e 40,4\%; com ele, sobe para 62,6\% e 68,9\%. A causa está na forma como a inclinação é estimada, pelo maior contorno de tinta, que deveria ser a moldura. Quando a moldura está gasta ou interrompida, o maior contorno é apenas um fragmento dela, a inclinação calculada sai errada (em um dos casos, $-52^\circ$), e a rotação, feita dentro da mesma área da imagem, leva parte do carimbo para fora dela. Esse é hoje o principal ponto de perda na leitura dos carimbos.
+
+\paragraph{Campos extraídos dos carimbos.} Apenas cerca de um terço dos campos impressos chega à validação como leitura válida (34,3\% e 28,9\%); a maior parte não é encontrada, consequência da leitura degradada dos carimbos retangulares e de regras de extração que dependem de rótulos e separadores lidos corretamente. O escrevente, por exemplo, que só aparece nos carimbos retangulares, nunca foi extraído: além de a sua linha ser afetada pelo endireitamento, a regra exige o rótulo seguido de dois-pontos (``Escrevente:'' ou ``Resp.:''), que o OCR frequentemente perde (``Escrevente Ralae Roingves Cardons'', ``Resp Clara N''); sem os dois-pontos, a linha é tomada pelo cargo. Entre os campos lidos, 72,3\% e 64,5\% estavam exatamente corretos, e 84,4\% e 79,4\% seriam aceitos pelo comparador, ou seja, a maior parte das diferenças é ruído de OCR tolerado pela validação. Os códigos, quando lidos, são confiáveis: CNS, UF e data foram aceitos em 93,5\% a 100\% dos casos na base A, com CER de no máximo 2,2\%. A exceção é o nome do oficial, lido em 59\% dos carimbos da base A, mas compatível com o valor real em apenas 42\% dessas leituras: a regra de extração frequentemente toma outra linha pelo nome, como o cargo lido com erros (``O Icial Susstituto'', ``Oficwl de Registro Cmu''), a cidade (``Rio de Janeiro'') ou uma linha cortada pelo endireitamento.
+
+\paragraph{Nota de confiança do RapidOCR.} Notas maiores indicam leituras mais corretas, mas mesmo os campos com nota a partir de 0,90 estavam corretos em apenas 74,8\% e 71,4\% dos casos. Isso ocorre porque boa parte dos erros não está no reconhecimento dos caracteres, que a nota mede, e sim na atribuição da linha ao campo, que a nota não captura. O limiar de legibilidade de 0,70 cumpre o seu papel de descartar leituras que, abaixo dele, estariam erradas na maior parte dos casos; as leituras entre 0,70 e 0,90, aceitas pelo pipeline, ainda erram com frequência (40,7\% e 60,9\% de erro), o que sugere calibrar esse limiar com mais dados.
+
+\paragraph{Metas.} A meta de CER inferior a 20\% foi atingida pelo OCR do documento (3,9\% e 15,5\%) e pelos carimbos redondos da base A (17,8\%), mas não pelos carimbos retangulares nem pela leitura dos carimbos como um todo (51,3\% e 58,4\% por linha). Nos campos dos carimbos que chegam a ser lidos, o CER médio fica dentro da meta (13,5\% e 17,3\%), mas cerca de dois terços dos campos impressos não são lidos.
+
+
+
+\subsection{Experimento 3 — Avaliação da Análise Cruzada (PLN) e do Veredito}
+% INSTRUÇÃO: Repita a estrutura acima para cada experimento adicional.
+
+Este experimento avaliou a saída final do pipeline: se a análise cruzada do step 5 aponta como inconsistentes os documentos cujos carimbos foram adulterados, sem acusar os documentos corretos.
+
+\begin{itemize}
+    \item \textbf{Setup Experimental:} Nas mesmas bases do Experimento 2, cada documento foi rotulado pelo gabarito como adulterado (22 de 90 na base A e 19 de 39 na base B) ou correto. Na avaliação por documento, a classe positiva é o documento adulterado, e o sistema o aponta quando o veredito é \textit{inconsistente}; um segundo ponto de operação considera como apontado qualquer veredito diferente de \textit{consistente}, isto é, todo documento que seria encaminhado à revisão humana. Os documentos em que nenhum carimbo foi detectado não recebem veredito (um correto e um adulterado, ambos na base B) e foram contados como não apontados no primeiro ponto de operação e como encaminhados à revisão no segundo. Na avaliação por campo, cada campo alterado (44 na base A e 59 na base B) foi classificado conforme o que aconteceu com ele: não impresso no carimbo (o layout sorteado não mostra aquele dado), carimbo não detectado, campo não lido ou ilegível, ou campo lido, e verificou-se se o step 5 emitiu alerta ou aviso naquele campo. Os alertas em campos que não foram alterados foram contabilizados como falsos alertas. O tempo de cada etapa também foi registrado, com os modelos carregados uma única vez por execução.
+    \item \textbf{O que foi medido/coletado:}
+    \begin{itemize}
+        \item A matriz de confusão do veredito, com Precisão, Revocação (\textit{Recall}) e F1, nos dois pontos de operação.
+        \item O destino de cada campo alterado e a proporção de alterações que geraram alerta.
+        \item Os falsos alertas, por campo, nos documentos corretos.
+        \item O tempo médio de cada etapa do pipeline por documento.
+    \end{itemize}
+    \item \textbf{Análise dos Resultados:} Os resultados estão nas Tabelas~\ref{tab:exp3_veredito} a \ref{tab:exp3_tempos} e são discutidos a seguir.
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Veredito do pipeline frente ao gabarito de adulteração.}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Métrica} & \textbf{Base A} & \textbf{Base B} \\
+        \midrule
+        Documentos adulterados / corretos & 22 / 68 & 19 / 20 \\
+        VP / FP / FN / VN (veredito \textit{inconsistente}) & 13 / 35 / 9 / 33 & 15 / 10 / 4 / 10 \\
+        Precisão & 27,1\% & 60,0\% \\
+        Revocação (\textit{Recall}) & 59,1\% & 78,9\% \\
+        F1 & 37,1\% & 68,2\% \\
+        \midrule
+        Revocação com qualquer ressalva & 81,8\% & 89,5\% \\
+        Precisão com qualquer ressalva & 27,3\% & 50,0\% \\
+        Documentos corretos com falso alerta & 35 (51,5\%) & 10 (50,0\%) \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:exp3_veredito}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Destino dos campos alterados de propósito nos carimbos.}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Situação do campo alterado} & \textbf{Base A} & \textbf{Base B} \\
+        \midrule
+        Campos alterados & 44 & 59 \\
+        Não impresso no carimbo & 8 & 0 \\
+        Carimbo não detectado & 0 & 7 \\
+        Não lido ou ilegível no carimbo & 25 & 34 \\
+        Lido no carimbo & 11 & 18 \\
+        \quad dos lidos, com alerta & 10 (90,9\%) & 18 (100,0\%) \\
+        \midrule
+        Alterações com alerta, no total & 10 (22,7\%) & 23 (39,0\%) \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:exp3_campos}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Tempo médio por documento em cada etapa, em segundos (apenas CPU).}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Etapa} & \textbf{Base A} & \textbf{Base B} \\
+        \midrule
+        Detecção e recorte (step 1) & 0,17 & 0,19 \\
+        Limpeza por separação de tintas (step 2) & 3,47 & 4,12 \\
+        OCR do documento (step 3) & 1,04 & 1,09 \\
+        OCR dos carimbos (step 4) & 1,55 & 2,00 \\
+        Validação cruzada (step 5) & 0,01 & 0,02 \\
+        \midrule
+        Total médio (máximo) & 6,25 (11,75) & 7,42 (15,26) \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:exp3_tempos}
+\end{table}
+
+\paragraph{A comparação funciona quando o dado é lido.} Quando o campo alterado foi lido no carimbo, a análise cruzada o apontou em 10 de 11 casos na base A (o restante gerou um aviso, por ser um código com diferença pequena lido com confiança abaixo de 0,90) e em todos os 18 casos da base B. As regras de comparação, portanto, cumprem o seu papel; as perdas acontecem antes delas.
+
+\paragraph{Revocação limitada pela leitura.} No nível do documento, a revocação foi de 59,1\% na base A e de 78,9\% na base B, abaixo da meta de 85\%. A maior parte das alterações não chegou a ser comparada: 25 das 44 alterações da base A e 34 das 59 da base B estavam em campos não lidos ou ilegíveis no carimbo, 8 da base A estavam em campos que o layout do carimbo não mostrava e 7 da base B estavam em carimbos não detectados, todos aplicados sobre o texto. Na base B, o total de alterações com alerta (23) inclui 5 campos cuja divergência foi apontada a partir de outra leitura do mesmo documento. A base B teve desempenho melhor porque as alterações se concentraram no CNS (19 das 59), campo que, quando lido, é lido com precisão, e porque cada documento tem dois carimbos. A gravidade da alteração pouco influenciou: na base B, geraram alerta 40\% das alterações graves e 37,5\% das leves, o que confirma que o fator limitante é a leitura, e não o tamanho da diferença. Além disso, parte dos documentos adulterados apontados como inconsistentes o foi pelo motivo errado: na base A, só 7 dos 13 tiveram alerta em um campo de fato alterado, e os outros 6 foram apontados apenas por falsos alertas; na base B, isso ocorreu em 2 dos 15. Considerando apenas os apontamentos pelo motivo certo, a revocação seria de 31,8\% na base A e de 68,4\% na base B.
+
+\paragraph{Falsos alertas.} A precisão foi baixa: 27,1\% na base A e 60,0\% na base B, com cerca de metade dos documentos corretos recebendo ao menos um alerta indevido (35 de 68 e 10 de 20). Os falsos alertas se concentram no nome do oficial (38 dos 49 falsos alertas da base A e 11 dos 16 da base B; 31 dos 35 documentos corretos acusados na base A têm alerta nesse campo). A causa é a apontada no Experimento 2: a regra de extração toma por nome do oficial outra linha do carimbo, como o cargo lido com erros, e, como o oficial é um campo crítico, a divergência gera alerta. É o caso do \texttt{teste (104)}, certidão correta apontada como inconsistente porque ``OFICIAL SUBSTITUTO'' foi lido como ``O Icial Susstituto'' e tratado como nome. Na base B, as variantes com o carimbo sobre o texto não aumentaram os falsos alertas (5 de 10, a mesma proporção das certidões corretas em espaço livre); o seu efeito foi reduzir a detecção.
+
+\paragraph{Ponto de operação para triagem.} Quando qualquer veredito diferente de \textit{consistente} é tratado como encaminhamento para revisão, a revocação sobe para 81,8\% na base A e 89,5\% na base B. O valor da base B, acima da meta de 85\%, inclui o documento adulterado sem veredito, encaminhado à revisão por não ter carimbo detectado; sem ele, seria de 84,2\%. O custo é a precisão de 27,3\% e 50,0\%: o sistema só funciona como triagem se for aceitável revisar grande parte dos documentos corretos.
+
+\paragraph{Tempo de execução.} O pipeline completo levou, em média, 6,3 segundos por documento na base A e 7,4 segundos na base B, com máximo de 15,3 segundos, abaixo do limite de 30 segundos. A limpeza por separação de tintas responde por mais da metade desse tempo, e a detecção pelo YOLO leva menos de 0,2 segundo. Esses tempos foram medidos com a gravação das imagens intermediárias da limpeza desativada; com ela ativada, como no script principal, a limpeza levou de 2,4 a 3,7 segundos a mais por documento em três certidões medidas à parte, o que mantém o total abaixo de 30 segundos. Em uma execução isolada, que inclui o carregamento das bibliotecas e dos modelos, o tempo total é de cerca de 17 segundos.
+
+% ==============================================================
+% SEÇÃO 8 — DISCUSSÃO (*)
+% ==============================================================
+\section{Discussão}
+\label{sec:discussao}
+
+% INSTRUÇÃO: Interprete os resultados à luz dos objetivos e das
+% métricas definidas. Discuta limitações, trade-offs e compare com
+% o estado da arte quando possível.
+
+Esta seção interpreta os resultados obtidos à luz dos objetivos e das métricas definidos na Seção~\ref{sec:objetivos}. A evidência vem do treinamento do detector, avaliado no seu conjunto de validação (Experimento 1), e da execução do pipeline completo sobre 129 certidões sintéticas com gabarito, distribuídas em duas bases (Experimentos 2 e 3). Os resultados mostram um quadro claro: a detecção de carimbos em espaço livre, o OCR do documento e a comparação funcionam bem, e os limites atuais do sistema estão na leitura dos carimbos — em particular no endireitamento dos carimbos retangulares e na atribuição das linhas lidas aos campos —, que é onde se originam tanto as adulterações não detectadas quanto os falsos alertas.
+
+% --------------------------------------------------------------
+\subsection{Alcance dos Objetivos}
+% INSTRUÇÃO: Os objetivos foram atingidos? Em que medida? Seja honesto
+% sobre o que funcionou e o que ficou aquém do esperado.
+\begin{itemize}
+    \item \textbf{Detecção e isolamento dos carimbos:} O sistema cumpriu com êxito o objetivo de detecção e isolamento espacial de carimbos. O modelo final YOLO11n atingiu, no conjunto de validação, mAP@0,5 de 0,995, mAP@0,5:0,95 de 0,992 e Recall de 1,0, e, nas bases de teste, IoU médio de 0,96 e 0,94 entre as caixas detectadas e as reais, acima da meta de 0,75, o que indica a viabilidade técnica de isolar selos institucionais com alta confiabilidade em documentos digitalizados. Todos os carimbos aplicados em espaço livre foram detectados; nas certidões novas da base B, porém, só 28 dos 42 carimbos aplicados sobre o texto impresso foram detectados. O objetivo foi atingido, portanto, para carimbos em espaço livre, e apenas parcialmente para carimbos sobre o texto — ressalvando-se que toda a avaliação foi feita com documentos sintéticos.
+    \item \textbf{Extração e leitura dos dados:} objetivo atingido para o documento e para os carimbos redondos, mas não para os retangulares. O OCR do documento leu exatamente 90,7\% e 74,4\% dos campos nas bases A e B (CER de 3,9\% e 15,5\%), e o desenrolamento polar reduziu o CER dos carimbos redondos de 54,6\% para 17,8\% na base A. O endireitamento dos carimbos retangulares, ao contrário, quase dobrou o CER (de 32,4\% para 62,6\% na base A), e apenas cerca de um terço dos campos impressos nos carimbos chegou à validação como leitura válida. A meta de CER inferior a 20\% foi atingida no documento e nos carimbos redondos da base A, mas não na leitura dos carimbos como um todo (51,3\% e 58,4\%).
+    \item \textbf{Validação cruzada:} objetivo atingido parcialmente. Quando o campo adulterado foi lido no carimbo, a comparação gerou alerta em 10 de 11 casos na base A e em 18 de 18 na base B. No nível do documento, porém, a revocação foi de 59,1\% e 78,9\%, abaixo da meta de 85\%, porque a maioria das alterações estava em campos não lidos (e, na base A, 6 dos 13 documentos adulterados apontados o foram apenas por falsos alertas, e não pela alteração); e a precisão foi de 27,1\% e 60,0\%, porque cerca de metade dos documentos corretos recebeu algum alerta indevido, quase sempre no nome do oficial, por erro de extração. Tratando qualquer ressalva como encaminhamento para revisão, a revocação sobe para 81,8\% e 89,5\%.
+    \item \textbf{Desempenho:} meta atingida. O pipeline levou, em média, 6,3 e 7,4 segundos por documento nas bases A e B, com máximo de 15,3 segundos, apenas em CPU; a limpeza do carimbo responde por mais da metade desse tempo. Gravar as imagens intermediárias da limpeza, como faz o script principal, acrescenta cerca de 3 segundos por documento. Em uma execução isolada, incluindo o carregamento das bibliotecas e dos modelos, o tempo total é de cerca de 17 segundos.
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Limitações Identificadas}
+
+\subsubsection{Limitações Técnicas}
+\paragraph{Qualidade e resolução dos recortes dos carimbos.}
+Os carimbos ocupam apenas uma pequena fração da página e, por isso, os recortes gerados pelo método \texttt{cropStamp()} têm dimensões reduzidas. Como o recorte é feito sobre a imagem original, e não sobre a versão redimensionada para $640 \times 640$ pixels usada na detecção, sua resolução é limitada pela do próprio documento (no caso de arquivos PDF, pela conversão a 200 DPI). A etapa de limpeza amplia o recorte em até quatro vezes, por interpolação de Lanczos, o que favorece a separação das tintas e a binarização, mas não recupera detalhes ausentes na digitalização. Assim, documentos de baixa resolução comprometem a leitura dos dados do carimbo, que podem deixar de ser reconhecidos pelo OCR ou ser marcados como ilegíveis.
+
+\paragraph{Detecção de carimbos sobre o texto.}
+Nas certidões novas da base B, todos os carimbos aplicados em espaço livre foram detectados, mas apenas 28 dos 42 aplicados sobre o texto impresso ultrapassaram o limiar de confiança de 0,75 (12 de 22 retangulares e 16 de 20 redondos). Um carimbo não detectado não é lido nem comparado: 7 das 59 alterações da base B estavam em carimbos não detectados, e só 2 delas foram apontadas, por meio de outra leitura do mesmo documento. A causa provável é a pouca representação dessa situação, sobretudo com carimbos retangulares, nos dados de treinamento do detector.
+
+\paragraph{Endireitamento de carimbos retangulares.}
+A inclinação do carimbo retangular é estimada a partir do maior contorno de tinta, que deveria corresponder à sua moldura. Quando a moldura está gasta ou interrompida, o maior contorno é apenas um fragmento dela, a inclinação calculada sai errada, e a rotação, feita dentro da mesma área da imagem, leva parte do carimbo para fora dela. No Experimento 2, esse passo quase dobrou o CER dos carimbos retangulares (de 32,4\% para 62,6\% na base A), sendo a principal causa de perda de dados na leitura dos carimbos.
+
+\paragraph{Extração de campos dependente de rótulos.}
+As regras que extraem os campos das linhas lidas nos carimbos dependem de rótulos e separadores lidos corretamente. Quando o OCR erra um rótulo, o dado não é encontrado (o escrevente nunca foi extraído nos testes) ou é atribuído ao campo errado: o cargo, a cidade ou uma linha cortada acabam tomados pelo nome do oficial. Isso faz com que cerca de dois terços dos campos impressos não cheguem à validação e é a origem da maior parte dos falsos alertas.
+
+\paragraph{Restrições do script principal.}
+O script principal processa apenas a primeira página dos arquivos PDF e grava as saídas de todas as execuções nas mesmas pastas de etapas, sem separá-las por documento. Como a limpeza e o OCR dos carimbos leem todos os recortes presentes nessas pastas, recortes de um documento processado antes podem ser lidos junto com os do documento atual. A avaliação em lote contornou esse problema isolando as pastas de cada execução, mas o uso do script principal com vários documentos em sequência exige limpar as pastas entre eles.
+
+\paragraph{Carimbos com escrita sobreposta.}
+Quando uma assinatura, uma anotação manuscrita ou outro texto é escrito por cima do carimbo com uma tinta semelhante à dele, nem a separação por cor nem a separação por densidade óptica conseguem distinguir os dois, e a leitura do carimbo fica comprometida.
+
+\paragraph{Avaliação restrita a documentos sintéticos.}
+Todos os testes foram realizados com certidões de nascimento sintéticas. O desempenho em digitalizações reais, com outros modelos de certidão, papéis, carimbos e equipamentos de digitalização, ainda não foi medido.
+
+\subsubsection{Limitações de Segurança}
+A validação cruzada verifica a coerência entre os dados do carimbo e os do documento, e não a autenticidade do carimbo em si. Disso decorrem as principais limitações de segurança da PoC:
+
+\begin{itemize}
+    \item \textbf{Clonagem e transposição de carimbos:} um carimbo legítimo copiado de outro documento da mesma serventia, com os mesmos dados, passa como consistente. O sistema não compara o carimbo com uma referência visual da serventia nem procura sinais de colagem digital na imagem.
+    \item \textbf{Adulteração coerente:} se o documento e os carimbos forem alterados da mesma forma (por exemplo, um CNS inventado presente em ambos), as fontes concordam entre si e o documento é aprovado. Os dados não são conferidos com fontes oficiais, como o cadastro de serventias do Conselho Nacional de Justiça (CNJ).
+    \item \textbf{Evasão pela ilegibilidade:} leituras ilegíveis e campos ausentes ficam fora da comparação, e um código com diferença pequena lido com confiança inferior a 0,90 gera apenas um aviso. Um fraudador que borre ou desgaste justamente o trecho alterado do carimbo pode, assim, rebaixar um alerta para aviso, ou o veredito do documento para inconclusivo.
+    \item \textbf{Carimbos não detectados:} um carimbo com confiança inferior a 0,75 no detector é ignorado, e o sistema não emite alerta de carimbo ausente. Um carimbo adulterado que o detector não localize, portanto, não é verificado.
+    \item \textbf{Ataques adversariais:} a robustez do detector e dos motores de OCR a perturbações adversariais, discutida na Seção~\ref{sec:threat-model}, não foi testada.
+    \item \textbf{Artefatos em disco:} na PoC, as imagens e os textos extraídos em cada etapa ficam gravados em disco, sem criptografia nem controle de acesso, o que seria inadequado para documentos reais com dados pessoais.
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Comparação com o Estado da Arte}
+% INSTRUÇÃO: Como seus resultados se posicionam frente a trabalhos
+% ou soluções correlatas? Que fatores explicam semelhanças/diferenças?
+Não foi encontrado um conjunto de dados público para a conferência entre carimbos e o texto de certidões, o que impede uma comparação numérica direta com trabalhos correlatos. A comparação a seguir é, portanto, qualitativa e feita etapa por etapa.
+
+Na detecção, o uso de um detector de estágio único da família YOLO segue a abordagem dominante na literatura recente e confirmou a vantagem sobre as abordagens clássicas descritas na Seção~\ref{sec:fundamentacao}: o modelo tolerou a marca d'água e o fundo de segurança e detectou todos os carimbos aplicados em espaço livre, com IoU médio de 0,94 a 0,96, situações que fragilizam métodos como Viola-Jones e HOG + SVM. Como é comum em detectores treinados com dados sintéticos, porém, a generalização ficou limitada à distribuição de treinamento, como mostrou a queda na detecção dos carimbos aplicados sobre o texto impresso nas certidões novas.
+
+Na limpeza, a solução adotada difere das abordagens baseadas em redes de segmentação, que exigem imagens anotadas pixel a pixel. A separação de tintas por densidade óptica, adaptada da deconvolução de cor usada em microscopia, não exige treinamento e foi projetada para separar o carimbo das demais tintas mesmo onde elas se cruzam; a qualidade dessa separação, isoladamente, não foi medida nos experimentos, que avaliaram o seu efeito por meio da leitura. O custo é a dependência de diferenças de cor ou de densidade, que deixam de existir quando há escrita sobreposta com tinta semelhante, caso em que uma rede de segmentação tenderia a se sair melhor.
+
+Na leitura, os motores de OCR modernos (Tesseract com redes LSTM e PP-OCR) foram empregados como componentes prontos. Para o texto em arco dos carimbos redondos, em vez de modelos de detecção de texto de formato arbitrário, adotou-se uma solução geométrica, o desenrolamento polar do anel, que é simples e não exige treinamento, mas depende da localização correta dos anéis.
+
+Na validação, a alternativa mais próxima do estado da arte seriam os modelos multimodais de visão e linguagem, capazes de ler e interpretar o documento inteiro a partir de instruções em linguagem natural. Esses modelos foram usados em uma versão anterior da PoC e permanecem no gerador da base sintética. A solução final optou por regras explícitas, mais leves, determinísticas, auditáveis e executáveis localmente em CPU, ao custo de menor flexibilidade diante de variações de layout e de erros de leitura nos rótulos. Nesse sentido, a contribuição da PoC está menos no desempenho de cada componente isolado e mais na integração aberta e local de detecção, separação de tintas, leitura e cruzamento de dados, lacuna apontada como Gap 2 na Seção~\ref{sec:fundamentacao}.
+
+% --------------------------------------------------------------
+\subsection{Trade-offs Segurança vs. Usabilidade}
+% INSTRUÇÃO: Discuta decisões de projeto que envolveram compromisso
+% entre segurança, privacidade e facilidade de uso.
+Diversas decisões de projeto envolveram um compromisso entre o rigor da verificação e o volume de trabalho manual que o sistema gera:
+
+\begin{itemize}
+    \item \textbf{Tolerância a erros de OCR:} aceitar diferenças pequenas como \textit{semelhantes} evita que cada letra trocada pela tinta falhada vire um alerta (como ``Hoitor'' por ``Heitor''), mas também deixa passar uma adulteração sutil de texto, como a troca de uma única letra em um nome. Por isso, a tolerância é definida campo a campo, e os códigos (CNS, matrícula, UF e data) são comparados caractere a caractere, com tolerância menor que a dos textos: uma diferença pequena em um código só deixa de ser alerta quando a leitura tem confiança inferior a 0,90.
+    \item \textbf{Limiares de legibilidade (0,70) e de leitura firme (0,90):} não adivinhar leituras ruins reduz os falsos alertas, mas retira esses dados da comparação, o que abre a possibilidade de evasão descrita nas limitações de segurança. Da mesma forma, rebaixar para aviso uma diferença pequena lida com confiança baixa protege contra falsos positivos, ao custo de exigir revisão humana.
+    \item \textbf{Limiar do detector (0,75):} um limiar alto evita que regiões que não são carimbos sejam lidas e comparadas, mas faz com que carimbos legítimos detectados com baixa confiança sejam ignorados, como ocorreu com parte dos carimbos aplicados sobre o texto nas certidões novas. Para mitigar esse efeito, as caixas com confiança a partir de 0,30 são ao menos apagadas antes da leitura do documento.
+    \item \textbf{Campos críticos e descritivos:} divergências no nome do cartório, no cargo e no endereço, campos que variam naturalmente entre carimbos e são mais difíceis de ler, geram apenas aviso. Isso reduz o ruído no veredito, mas implica que uma alteração nesses campos, sozinha, não torna o documento inconsistente.
+    \item \textbf{Execução local:} processar tudo na máquina do usuário protege os dados pessoais e dispensa serviços externos, mas exige a instalação local das dependências (como o Tesseract com o idioma português) e limita o uso de modelos maiores, que dependeriam de GPU.
+    \item \textbf{Rastreabilidade versus exposição de dados:} gravar a saída de cada etapa facilita a auditoria e a depuração, mas mantém em disco imagens e textos com dados pessoais; em produção, essa gravação deve ser desativada ou protegida.
+    \item \textbf{Suporte à decisão em vez de decisão automática:} o sistema não rejeita documentos, apenas emite um veredito com alertas e avisos explicados. Isso reduz o risco de rejeições injustas e de viés de automação, mas mantém um auditor humano no fluxo, o que limita o ganho de produtividade.
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Implicações Práticas}
+
+\subsubsection{Para Usuários e Stakeholders}
+Para instituições que recebem certidões como comprovação, como bancos, órgãos públicos, universidades e departamentos jurídicos, a ferramenta pode funcionar como uma triagem: os documentos consistentes seguem o fluxo normal, e os inconsistentes, inconclusivos ou com ressalvas são priorizados para revisão. Como o relatório indica qual campo divergiu, entre quais fontes e com que confiança de leitura, o auditor consegue conferir o apontamento rapidamente, sem reler o documento inteiro. Para os cartórios, o mesmo mecanismo poderia apoiar o controle de qualidade na emissão, apontando carimbos com dados divergentes antes da entrega. Nos testes, contudo, cerca de metade dos documentos corretos recebeu algum alerta, o que, no estado atual, sobrecarregaria a revisão em vez de aliviá-la. Em qualquer caso, os resultados desta PoC ainda não autorizam o uso em produção: antes disso, é necessário calibrar os limiares e medir o desempenho com documentos reais, e o veredito deve ser tratado como indício, nunca como prova de fraude ou de autenticidade.
+
+\subsubsection{Para Políticas Públicas}
+A PoC evidencia que a conferência de carimbos é uma etapa frágil da autenticação de documentos em papel ou digitalizados, e que a sua automação depende de informações que o próprio carimbo nem sempre oferece de forma legível. Disso decorrem algumas implicações:
+
+\begin{itemize}
+    \item \textbf{Verificação em fontes oficiais:} serviços públicos de consulta, como o cadastro de serventias mantido pelo CNJ e a validação de certidões e selos digitais por código ou QR code, permitiriam que sistemas como este conferissem os dados não apenas entre si, mas contra uma fonte confiável, cobrindo a limitação de adulteração coerente.
+    \item \textbf{Padronização e elementos legíveis por máquina:} a padronização do layout dos carimbos e a inclusão de códigos legíveis por máquina reduziriam a dependência da leitura por OCR de tinta desgastada.
+    \item \textbf{Bases de dados para pesquisa:} a ausência de bases públicas, anonimizadas ou sintéticas, de documentos carimbados dificulta a avaliação comparativa de soluções. O gerador sintético desenvolvido nesta PoC exemplifica como produzir dados de teste sem expor dados pessoais.
+    \item \textbf{Decisões automatizadas e LGPD:} o art. 20 da LGPD assegura ao titular o direito de solicitar a revisão de decisões tomadas unicamente com base em tratamento automatizado de dados pessoais. A arquitetura de suporte à decisão adotada, com revisão humana e relatório explicável, está alinhada a esse princípio, que deveria orientar a adoção de ferramentas semelhantes pelo poder público.
+\end{itemize}
+
+% ==============================================================
+% SEÇÃO 9 — CONCLUSÕES E PRÓXIMOS PASSOS (*)
+% ==============================================================
+\section{Conclusões e Próximos Passos}
+\label{sec:conclusoes}
+
+% INSTRUÇÃO: Sintetize as evidências, contribuições e aponte
+% claramente o que deve ser feito a seguir.
+
+Esta Prova de Conceito investigou se é tecnicamente viável automatizar a conferência entre os carimbos e o texto impresso de certidões do registro civil, combinando visão computacional, OCR e regras de análise cruzada. O resultado é um pipeline completo, executado localmente em CPU, que parte de um PDF ou de uma imagem e chega a um veredito explicado em menos de 30 segundos por documento. A avaliação sobre 129 certidões sintéticas com gabarito mostrou que a detecção de carimbos em espaço livre, o OCR do documento e a lógica de comparação funcionam: quando o campo adulterado é lido no carimbo, a análise cruzada o aponta em 91\% a 100\% dos casos. Mostrou também que a leitura dos carimbos é o gargalo: apenas cerca de um terço dos campos impressos chega à validação, o endireitamento dos carimbos retangulares degrada a leitura em vez de melhorá-la, e erros de extração geram falsos alertas em cerca de metade dos documentos corretos. Somam-se a isso a queda na detecção de carimbos aplicados sobre o texto e a ausência de proteção contra carimbos clonados, além de a avaliação ter sido feita apenas com documentos sintéticos. A viabilidade técnica fica, assim, demonstrada como prova de conceito, mas não como solução pronta para produção.
+
+% --------------------------------------------------------------
+\subsection{Síntese das Evidências}
+
+\begin{itemize}
+    \item{} \textbf{Desempenho da Detecção Espacial:} O modelo de Visão Computacional baseado em YOLO11n convergiu com excelente desempenho, alcançando, no modelo final, um índice \textit{mAP@0,5} de 0,995, \textit{mAP@0,5:0,95} de 0,992 e \textit{Recall} de 1,0 no conjunto de validação. Nas bases de teste, detectou todos os carimbos aplicados em espaço livre (IoU médio de 0,96 na base A), mas apenas 28 dos 42 carimbos aplicados sobre o texto impresso nas certidões novas, o que aponta a necessidade de incluir essa situação no treinamento.
+    \item{} \textbf{Eficiência Computacional:} Todo o pipeline de inferência é executado localmente em CPU, sem dependência de GPU ou de infraestrutura em nuvem de alto custo. Nas bases de teste, o tempo médio foi de 6,3 e 7,4 segundos por documento, com máximo de 15,3 segundos, sem gravar as imagens intermediárias da limpeza (que acrescentam cerca de 3 segundos), e de cerca de 17 segundos em uma execução isolada, incluindo o carregamento dos modelos: bem abaixo do limite de 30 segundos. Além do desempenho, a execução local é também uma medida de segurança: o documento não sai da máquina.
+    \item{} \textbf{Leitura dos Dados (OCR):} O Tesseract leu corretamente 90,7\% e 74,4\% dos campos do documento nas bases A e B, e a sua nota de confiança indicou bem o acerto (100\% e 94,8\% de acerto a partir de 0,90). Nos carimbos, o desenrolamento polar reduziu o CER dos carimbos redondos de 54,6\% para 17,8\% na base A, mas o endireitamento dos retangulares quase dobrou o seu CER (de 32,4\% para 62,6\%). Apenas cerca de um terço dos campos impressos nos carimbos foi lido; entre os lidos, cerca de 80\% são compatíveis com o valor real, e os códigos (CNS, UF e data) são os mais confiáveis.
+    \item{} \textbf{Análise Cruzada (PLN):} Quando o campo adulterado foi lido no carimbo, a comparação gerou alerta em 28 de 29 casos nas duas bases. No nível do documento, a revocação foi de 59,1\% e 78,9\% (31,8\% e 68,4\% considerando apenas os documentos apontados por um alerta no campo de fato alterado), e a precisão, de 27,1\% e 60,0\%: a maioria das alterações estava em campos não lidos, e cerca de metade dos documentos corretos recebeu falso alerta, quase sempre no nome do oficial, por erro de extração. Tratando qualquer ressalva como encaminhamento para revisão, a revocação chega a 81,8\% e 89,5\%.
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Contribuições}
+
+\begin{enumerate}
+    \item{} \textbf{Pipeline aberto e local de ponta a ponta} para a conferência de carimbos de certidões, do PDF ao veredito, organizado em seis passos independentes que gravam as suas saídas, o que facilita a depuração, a auditoria e a substituição de componentes.
+    \item{} \textbf{Técnicas sem treinamento para preparar o carimbo para a leitura:} a separação da tinta do carimbo por densidade óptica (lei de Beer-Lambert), complementada, na versão final do carimbo, pela remoção da impressão do documento pela saturação da tinta, e o desenrolamento polar dos carimbos redondos, que converte o texto em arco em faixas retas e reduziu o CER dessas linhas de 54,6\% para 17,8\% na base A.
+    \item{} \textbf{Validação cruzada por consenso tolerante ao OCR:} regras de comparação por tipo de campo, distinção entre alertas e avisos, cruzamento entre vários carimbos de um mesmo documento e marcação dos dados ilegíveis em vez de adivinhá-los, o que produz um veredito explicável.
+    \item{} \textbf{Gerador de base sintética:} certidões com carimbos realistas, desgastados e integrados à digitalização, com as adulterações registradas como gabarito, o que permite testar o sistema sem dados pessoais reais.
+\end{enumerate}
+
+% --------------------------------------------------------------
+\subsection{Trabalhos Futuros}
+
+\subsubsection{Curto Prazo (3–6 meses)}
+\begin{itemize}
+    \item{} \textbf{Correção da leitura dos carimbos:} corrigir o endireitamento dos carimbos retangulares — estimando a inclinação pelo conjunto das linhas de texto, e não apenas pelo maior contorno, e rotacionando sem cortar a imagem —, já que hoje esse passo quase dobra o CER; e tornar a extração mais tolerante a rótulos e separadores lidos com erro (como ``CficIaI Titular'' ou ``O Icial''), impedindo que o cargo, a cidade ou uma linha cortada sejam tomados pelo nome do oficial, principal origem dos falsos alertas.
+    \item{} \textbf{Retreinamento do detector:} treinar o YOLO com carimbos aplicados sobre o texto impresso e com certidões de modelos variados, equilibrando carimbos redondos e retangulares, e avaliá-lo em um conjunto separado, como a base B.
+    \item{} \textbf{Ampliação e uso da avaliação em lote:} estender a avaliação desenvolvida (\texttt{avaliacao/avaliar\_pipeline.py}) a mais documentos e usá-la para calibrar os limiares de 0,75 (detector), 0,70 (legibilidade) e 0,90 (leitura firme), além de isolar as saídas de cada documento também no script principal, cujas pastas de etapas hoje são compartilhadas entre execuções.
+\end{itemize}
+
+\subsubsection{Médio Prazo (6–12 meses)}
+\begin{itemize}
+    \item{} \textbf{Carimbos com escrita sobreposta:} refatorar a limpeza (step 2) com um modelo de segmentação aprendido; a função de limpeza já aceita o mapa de probabilidade produzido por um modelo desse tipo (parâmetro \texttt{prob\_modelo}).
+    \item{} \textbf{Leitura de carimbos degradados:} aplicar super-resolução antes do OCR, fazer o ajuste fino do reconhecedor com carimbos sintéticos, cujo texto é conhecido pelo gerador, e combinar várias leituras por votação.
+    \item{} \textbf{Documentos reais:} testar o sistema com digitalizações reais anonimizadas e estender os testes às certidões de óbito e de casamento.
+\end{itemize}
+
+\subsubsection{Longo Prazo (1–2 anos)}
+\begin{itemize}
+    \item{} \textbf{Verificação de autenticidade:} conferir os dados contra fontes oficiais, como o cadastro de serventias do CNJ e os selos digitais de fiscalização, e incluir mecanismos de detecção de clonagem e de colagem digital de carimbos.
+    \item{} \textbf{Evolução para produção:} desenvolver uma interface para o auditor, processar os documentos apenas em memória, adicionar controle de acesso e registro de operações, empacotar a solução em contêiner, integrá-la a sistemas de gestão documental e estendê-la a outros tipos de documento.
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Recomendações}
+% INSTRUÇÃO: Que recomendações práticas você faz para quem quiser
+% aplicar ou expandir este trabalho?
+Para quem pretende aplicar ou expandir este trabalho, recomenda-se:
+
+\begin{itemize}
+    \item usar o sistema como triagem e suporte à decisão, nunca como critério automático de rejeição ou de aprovação;
+    \item calibrar os limiares e medir o desempenho com documentos representativos do uso real antes de qualquer implantação, já que as métricas obtidas com dados sintéticos tendem a ser otimistas;
+    \item manter os dados de treinamento do detector equilibrados entre os formatos de carimbo, variados quanto aos modelos de documento e com carimbos aplicados também sobre o texto impresso;
+    \item usar o script de avaliação em lote (\texttt{avaliacao/avaliar\_pipeline.py}) a cada mudança no pipeline, para medir o efeito de cada etapa contra o gabarito em vez de avaliá-lo por exemplos isolados;
+    \item tratar os vereditos inconclusivos e os campos ilegíveis como casos de revisão manual obrigatória, e não como aprovação;
+    \item desativar a gravação das saídas intermediárias em produção, ou protegê-las com criptografia e controle de acesso;
+    \item para estender o sistema a outros documentos, incluir os novos rótulos nas regras de extração (\texttt{ROTULOS}) e definir, para cada novo campo, o tipo de comparação, a tolerância e se ele é crítico (\texttt{REGRAS\_CRUZAMENTO});
+    \item combinar a conferência de consistência com verificações de autenticidade independentes, como a consulta a fontes oficiais, já que dados coerentes não provam que o carimbo é legítimo.
+\end{itemize}
+
+% ==============================================================
+% SEÇÃO 10 — CHECKLIST DE CONFORMIDADE (*)
+% ==============================================================
+\section{Checklist de Conformidade (LGPD / Ética / Segurança)}
+\label{sec:checklist}
+
+% INSTRUÇÃO: Para cada item, preencha o status de Atendimento e
+% a Lacuna identificada. Seja crítico — o objetivo não é demonstrar
+% conformidade total, mas mapear pontos fortes e riscos reais.
+
+Esta seção avalia a PoC frente aos princípios da LGPD, às boas práticas de segurança da informação e aos critérios de uso responsável de IA. Para cada item, indica-se o que a solução já atende e a lacuna que permanece. A avaliação considera o sistema no estado em que se encontra: desenvolvido e testado apenas com documentos sintéticos, sem dados de pessoas reais. Por isso, os pontos fortes estão sobretudo nas decisões de projeto (execução local, dados sintéticos, decisões explicáveis e revisão humana), e a maior parte das lacunas se tornaria crítica somente no uso com documentos reais.
+
+% --------------------------------------------------------------
+\subsection{Lei Geral de Proteção de Dados (LGPD)}
+
+\begin{itemize}
+    \item \textbf{Minimização de dados (Art. 6º, III)} \\
+    Atendimento: o pipeline estrutura e utiliza apenas os dez campos do cartório necessários à conferência (nome do cartório, CNS, matrícula, oficial, escrevente, cargo, cidade, UF, endereço e data de emissão); os dados pessoais do registrado, como nome, filiação e CPF, não são extraídos nem usados na validação. Todo o desenvolvimento e todos os testes foram feitos com dados fictícios. \\
+    Lacuna: para chegar a esses campos, o OCR lê a página inteira, e o texto completo é gravado em disco (arquivo \texttt{\_ocr.txt} do step 3), assim como a cópia do documento (step 0) e a imagem anotada pelo detector (step 1). Em uso real, esses arquivos guardariam todos os dados pessoais da certidão, muito além do necessário.
+
+    \item \textbf{Finalidade específica (Art. 6º, I)} \\
+    Atendimento: o tratamento tem uma finalidade única e explícita, a conferência da coerência entre os carimbos e os dados do cartório impressos no documento. Os documentos processados não são usados para nenhum outro fim, nem para treinar os modelos, que foram treinados com dados sintéticos. \\
+    Lacuna: a PoC não define a base legal do tratamento (Art. 7º) nem uma política de retenção e de descarte, e não mantém o registro das operações de tratamento exigido pelo Art. 37, requisitos para o uso com documentos reais.
+
+    \item \textbf{Transparência (Art. 6º, VI)} \\
+    Atendimento: cada veredito é acompanhado de um relatório que mostra, para cada campo, as leituras de cada fonte, a semelhança calculada, a confiança do OCR e a situação resultante, e as saídas de todas as etapas podem ser inspecionadas. As regras de decisão são explícitas no código, e não um modelo opaco. \\
+    Lacuna: o relatório é técnico e voltado ao auditor, não ao titular dos dados. Não há explicação acessível ao cidadão nem um canal para solicitar a revisão de uma decisão (Art. 20), e os limiares e as regras estão documentados apenas no código e neste relatório.
+
+    \item \textbf{Segurança (Art. 46)} \\
+    Atendimento: todo o processamento é local, sem o envio de documentos a serviços externos ou a APIs em nuvem; mesmo o modelo de visão e linguagem do gerador da base sintética é executado localmente. Como a PoC só processou dados fictícios, não houve exposição de dados pessoais. \\
+    Lacuna: os arquivos intermediários ficam em disco sem criptografia, sem controle de acesso e sem exclusão automática, e não há registro de acesso nem de processamento. Em uso real, essas saídas seriam o principal ponto de vazamento.
+
+    \item \textbf{Não discriminação (Art. 6º, IX)} \\
+    Atendimento: as decisões dependem apenas dos dados do cartório e da comparação entre as fontes, sem uso de atributos pessoais do registrado (nome, sexo, origem ou filiação). O sistema não rejeita documentos automaticamente: todo apontamento passa por revisão humana. \\
+    Lacuna: o desempenho varia com características do documento que não dependem do titular, como o formato do carimbo, a sua posição sobre o texto e o modelo da certidão. Documentos de cartórios cujos carimbos estejam pouco representados no treinamento tenderiam a receber mais falsos alertas, o que poderia atrasar o atendimento de quem os apresenta. Esse efeito não foi medido por cartório, modelo de documento ou região.
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Segurança da Informação}
+
+\begin{itemize}
+    \item \textbf{Acesso e Controle} \\
+    Atendimento: o sistema é executado localmente, por linha de comando, sem expor serviços em rede, o que restringe o acesso a quem opera a máquina. \\
+    Lacuna: não há autenticação, autorização nem registro de quem processou qual documento e quando. Qualquer usuário com acesso à máquina pode ler as saídas gravadas em \texttt{steps/}. Um uso em produção exigiria controle de acesso por perfil e trilha de auditoria.
+
+    \item \textbf{Integridade e Reprodutibilidade} \\
+    Atendimento: o pipeline é determinístico (modelo de detecção, motores de OCR e regras fixos), grava as saídas de cada etapa e conta com um script de avaliação em lote que compara essas saídas com o gabarito e registra os resultados em \texttt{avaliacao/resultados}. O código é versionado em um repositório público. \\
+    Lacuna: as dependências não têm versões fixadas no arquivo \textit{requirements}; o conjunto de dados de treinamento do modelo final está na plataforma Roboflow, fora do repositório e sem tamanho documentado; e a base de teste B e a versão do gerador usada para criá-la também não estão no repositório. Não há verificação de integridade (\textit{hash}) dos pesos do modelo nem dos documentos de entrada, e o script principal compartilha as pastas de etapas entre execuções.
+
+    \item \textbf{Proteções Técnicas} \\
+    Atendimento: o formato do arquivo de entrada é verificado antes do processamento; os valores extraídos passam por validações de formato (CNS, matrícula, UF e data); leituras de baixa confiança são marcadas como ilegíveis em vez de adivinhadas; e o consenso entre várias fontes reduz o peso de uma leitura isolada errada. \\
+    Lacuna: não há defesa contra ataques adversariais, carimbos clonados ou adulteração coerente entre documento e carimbo, nem alerta para carimbo ausente ou não detectado. Um fraudador pode ainda explorar a exclusão das leituras ilegíveis, desgastando o trecho alterado do carimbo. Os dados não são conferidos com fontes oficiais.
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Ética e IA Responsável}
+
+\begin{itemize}
+    \item \textbf{Transparência Experimental} \\
+    Atendimento: os resultados de todas as etapas foram medidos contra um gabarito e relatados por completo, inclusive os negativos: o endireitamento que piora a leitura dos carimbos retangulares, a revocação abaixo da meta e os falsos alertas em cerca de metade dos documentos corretos. O script de avaliação e os resultados por documento estão disponíveis para verificação. \\
+    Lacuna: a avaliação usou apenas 129 certidões de nascimento sintéticas; as métricas do detector vêm de um conjunto de validação da mesma distribuição do treinamento; e não houve teste com documentos reais, com certidões de óbito e casamento ou com usuários.
+
+    \item \textbf{Responsabilidade} \\
+    Atendimento: o sistema atua como suporte à decisão (\textit{human-in-the-loop}), sem autoridade para rejeitar documentos; o veredito vem acompanhado dos motivos e da confiança de cada leitura, e a decisão final cabe ao auditor. O relatório deixa claro que o veredito é um indício, e não uma prova de fraude ou de autenticidade. \\
+    Lacuna: não estão definidos o responsável pelas decisões tomadas com apoio do sistema nem o fluxo de revisão e de contestação. Com falsos alertas em cerca de metade dos documentos corretos, há também o risco de os auditores passarem a ignorar os alertas (fadiga de alertas), o que anularia o controle humano; esse efeito não foi avaliado.
+
+    \item \textbf{Impacto Social} \\
+    Atendimento: a solução pode reduzir o trabalho manual e repetitivo de conferência e aumentar a detecção de carimbos adulterados. Por ser executada em CPU, com bibliotecas abertas, é acessível a instituições pequenas, sem custo de infraestrutura em nuvem, e o uso de dados sintéticos evitou expor pessoas durante o desenvolvimento. \\
+    Lacuna: no estado atual, os falsos alertas poderiam atrasar o atendimento de cidadãos com documentos legítimos e gerar desconfiança indevida sobre eles. Inversamente, aprovar um documento com carimbo clonado poderia criar uma falsa sensação de segurança na instituição. Os efeitos sobre o trabalho dos conferentes humanos também não foram avaliados.
+\end{itemize}
+
+% --------------------------------------------------------------
+\subsection{Ações Necessárias para Maturidade em Produção}
+
+\begin{itemize}
+    \item{} \textbf{Corrigir e calibrar a leitura dos carimbos:} corrigir o endireitamento dos carimbos retangulares e as regras de extração, retreinar o detector com carimbos sobre o texto e reavaliar o pipeline com o script de avaliação em lote, inclusive com documentos reais anonimizados, até atingir a meta de revocação com uma taxa de falsos alertas aceitável para a operação.
+    \item{} \textbf{Proteger os dados processados:} processar os documentos apenas em memória, desativar a gravação das saídas intermediárias (ou criptografá-las e excluí-las automaticamente), deixar de gravar o texto completo do OCR, implantar controle de acesso e registro das operações (Art. 37) e definir a base legal e a política de retenção do tratamento.
+    \item{} \textbf{Verificar a autenticidade, e não apenas a coerência:} conferir os dados com fontes oficiais, como o cadastro de serventias do CNJ e os selos digitais de fiscalização, alertar quando um carimbo esperado não for detectado, incluir a detecção de clonagem e de colagem digital de carimbos e testar a robustez a ataques adversariais.
+    \item{} \textbf{Estabelecer governança e reprodutibilidade:} fixar as versões das dependências, versionar o conjunto de treinamento, as bases de teste e os pesos do modelo (com verificação por \textit{hash}), definir responsáveis e o fluxo de revisão e contestação (Art. 20) e monitorar continuamente a taxa de alertas e de falsos alertas em produção.
+\end{itemize}
+
+% ==============================================================
+% AGRADECIMENTOS (opcional)
+% ==============================================================
+\section*{Agradecimentos}
+% INSTRUÇÃO: Campo opcional. Agradeça orientadores, colegas ou
+% instituições que contribuíram para o trabalho.
+Os autores agradecem ao professor e aos tutores da disciplina INE5448 pelo acompanhamento ao longo do semestre, pelas orientações e pelas sugestões que contribuíram para o desenvolvimento deste projeto.
+
+% ==============================================================
+% BIBLIOGRAFIA (*)
+% INSTRUÇÃO: Adicione suas referências no arquivo .bib e cite-as
+% ao longo do texto com \cite{chave}.
+% ==============================================================
+\nocite{*}
+\printbibliography
+
+% ==============================================================
+% APÊNDICES (opcionais)
+% ==============================================================
+\appendix
+
+% --------------------------------------------------------------
+\section{Detalhes de Implementação}
+\label{app:implementacao}
+% INSTRUÇÃO: Descreva a arquitetura do código, principais módulos,
+% estrutura de diretórios e como reproduzir os experimentos.
+
+A implementação, escrita em Python, está organizada em três partes independentes: o pipeline de análise (\texttt{main.py} e \texttt{smartstamp.py}), o gerador da base sintética (pasta \texttt{Carimbos/}) e a avaliação em lote (pasta \texttt{avaliacao/}).
+
+\paragraph{Pipeline de análise.} Todo o pipeline está na classe \texttt{SmartStamp}, no arquivo \texttt{smartstamp.py} (cerca de 1.700 linhas). O construtor recebe o caminho do documento e executa o step 0; cada step seguinte é um método público, chamado em sequência pelo \texttt{main.py}, que recebe o nome do documento pela linha de comando e o procura na pasta \texttt{saida\_fluxo/docs}. Cada método lê o que o anterior gravou em \texttt{steps/} e grava a sua própria saída (Tabela~\ref{tab:app_etapas}), de modo que qualquer etapa pode ser executada, inspecionada ou substituída isoladamente; os resultados também ficam guardados em atributos do objeto (\texttt{results}, \texttt{tipo\_documento}, \texttt{conteudo\_documento}, \texttt{dados\_carimbos} e \texttt{validacao}). As funções de texto, como a validação dos campos (\texttt{validar\_cartorio}), a interpretação de datas (\texttt{interpretar\_data}) e a normalização dos textos (\texttt{\_normaliza}), são compartilhadas pelos steps 3 a 5, o que garante que o documento e os carimbos sejam lidos e comparados com os mesmos critérios. O esquema dos dados do cartório é a classe Pydantic \texttt{DadosCartorio}, e os tipos documentais são a enumeração \texttt{TipoDocumento}. O modelo YOLO é carregado a cada detecção, e o motor RapidOCR é criado uma única vez e reaproveitado entre os carimbos. Todos os parâmetros ficam em constantes no início do arquivo, agrupadas por step (Tabela~\ref{tab:app_parametros}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Etapas do pipeline: métodos da classe \texttt{SmartStamp}, entradas e saídas gravadas em \texttt{steps/}.}
+    \begin{tabular}{p{0.7cm}p{3.6cm}p{3.3cm}p{6.4cm}}
+        \toprule
+        \textbf{Step} & \textbf{Método} & \textbf{Entrada} & \textbf{Saída} \\
+        \midrule
+        0 & \texttt{format}, \texttt{pdf\_para\_jpg} & arquivo PDF, JPEG ou PNG & \texttt{step 0/}: cópia da imagem ou JPEG da primeira página do PDF \\
+        1 & \texttt{findStamp}, \texttt{cropStamp} & imagem do step 0 & \texttt{step 1/}: imagem anotada pelo YOLO; \texttt{step 1/carimbos/}: recortes \texttt{carimbo\_<i>\_conf\_<c>.png} \\
+        2 & \texttt{limpa\_carimbos} & recortes do step 1 & \texttt{step 2/}: máscaras binarizadas \texttt{*\_bin.png}; \texttt{step 2/etapas/}: 14 imagens por carimbo, uma por passo da limpeza (opcional) \\
+        3 & \texttt{pln} & imagem do step 0 e caixas do step 1 & \texttt{step 3/}: \texttt{<doc>\_conteudo.json} (tipo do documento e dados do cartório) e \texttt{<doc>\_ocr.txt} (texto lido) \\
+        4 & \texttt{ocr\_carimbo} & máscaras do step 2 & \texttt{step 4/}: \texttt{<doc>\_carimbos.json} (formato, linhas lidas com confiança e dados de cada carimbo) \\
+        5 & \texttt{validacao\_cruzada} & JSON dos steps 3 e 4 & \texttt{step 5/}: \texttt{<doc>\_validacao.txt} (relatório) e \texttt{<doc>\_validacao.json} \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:app_etapas}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{Principais parâmetros configuráveis do pipeline (constantes de \texttt{smartstamp.py}).}
+    \begin{tabular}{p{5.2cm}p{2.3cm}p{6.6cm}}
+        \toprule
+        \textbf{Constante} & \textbf{Valor} & \textbf{Função} \\
+        \midrule
+        \texttt{MODELO\_YOLO} & \texttt{weights.pt} & pesos do detector de carimbos \\
+        \texttt{CONFIANCA\_MINIMA\_YOLO} & 0,75 & confiança acima da qual uma caixa é recortada como carimbo \\
+        \texttt{TRACO\_LIMPEZA} & 0,4 & espessura do traço na binarização (0 = fino; 1 = cheio) \\
+        \texttt{ConfigLimpeza.escala} / \texttt{lado\_max} & 4,0 / 2.400 px & ampliação máxima do recorte e limite do maior lado \\
+        \texttt{ConfigLimpeza.k\_tintas} & 3 & número de tintas procuradas pelo \textit{k-means} \\
+        \texttt{ConfigLimpeza.od\_impresso} & 2,0 & densidade óptica que caracteriza a tinta impressa \\
+        \texttt{SALVAR\_ETAPAS\_LIMPEZA} & verdadeiro & grava uma imagem de cada passo da limpeza \\
+        \texttt{IDIOMA\_OCR} / \texttt{ESCALA\_OCR} & \texttt{por} / 1,5 & idioma do Tesseract e ampliação da página antes do OCR \\
+        \texttt{CONFIANCA\_OCULTAR} & 0,30 & confiança a partir da qual a caixa é apagada antes do OCR do documento \\
+        \texttt{SIMILARIDADE\_ROTULO} & 0,85 & semelhança mínima para reconhecer um rótulo impresso \\
+        \texttt{SIMILARIDADE\_CONHECIDO} & 0,80 & semelhança mínima para corrigir uma leitura para um título ou cargo conhecido \\
+        \texttt{FRACAO\_ANEL} & 0,55 & fração da volta com tinta que caracteriza um anel de carimbo redondo \\
+        \texttt{ARCO\_UTIL} & 0,70 & fração da volta mantida em cada faixa desenrolada \\
+        \texttt{LADO\_MAX\_OCR\_CARIMBO} & 2.000 px & maior lado das imagens enviadas ao RapidOCR \\
+        \texttt{LIMIAR\_LEGIVEL} & 0,70 & confiança mínima para um campo do carimbo ser aceito (abaixo, ilegível) \\
+        \texttt{CONFIANCA\_ALTA} & 0,90 & confiança de leitura firme de um código (abaixo, diferença pequena é ``duvidosa'') \\
+        \texttt{SIMILARIDADE\_PALAVRA} & 0,70 & semelhança mínima entre palavras na comparação de textos \\
+        \texttt{REGRAS\_CRUZAMENTO} & por campo & tipo de comparação, tolerância e criticidade de cada campo \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:app_parametros}
+\end{table}
+
+\paragraph{Gerador da base sintética.} A pasta \texttt{Carimbos/} reúne cinco scripts, independentes do pipeline. O \texttt{gerar\_carimbo.py} define os dados do cartório, sorteia o layout e desenha os carimbos redondos e retangulares, além de produzir as adulterações propositais; o \texttt{carimbo\_imperfeito.py} aplica o desgaste realista (falhas de tinta, bordas gastas, pressão desigual e sangramento); e o \texttt{integracao\_documento.py} procura um local para o carimbo na página e o compõe com a textura e o grão da digitalização. O \texttt{fluxo\_carimbos.py} encadeia essas etapas para uma certidão em PDF: converte a página em imagem, envia-a ao modelo Qwen2.5-VL, executado localmente pelo Ollama, para extrair os dados do cartório, completa com a biblioteca Faker o que não foi extraído, gera e aplica os carimbos e grava o documento carimbado, cada carimbo em PNG com fundo transparente e um JSON com todos os metadados (dados, layout, posição e alterações). O \texttt{rodar\_lote.py} executa esse fluxo sobre uma pasta de certidões, sorteando a combinação de carimbos de cada documento e a probabilidade de adulteração.
+
+\paragraph{Avaliação em lote.} O script \texttt{avaliacao/avaliar\_pipeline.py} executa o pipeline sem alterá-lo sobre uma base gerada pelo \texttt{fluxo\_carimbos.py}, isolando as pastas de etapas de cada documento, e compara as saídas com o gabarito dos metadados: a posição de cada carimbo, o texto que ele contém (reconstruído com as funções do gerador) e as alterações feitas de propósito. O subcomando \texttt{rodar} grava um registro por documento em \texttt{avaliacao/resultados/<base>.jsonl}, e o subcomando \texttt{resumir} agrega esses registros nas métricas dos Experimentos 2 e 3, gravadas em \texttt{avaliacao/resultados/resumo.json}.
+
+\subsection{Estrutura de Diretórios}
+% INSTRUÇÃO: Mostre a organização dos arquivos do projeto.
+
+{\small
+\begin{verbatim}
+.
+|-- avaliacao/                  # avaliação em lote (Exp. 2 e 3)
+|   |-- avaliar_pipeline.py     # roda o pipeline x gabarito
+|   `-- resultados/             # registros por documento e resumo
+|-- Carimbos/                   # gerador da base sintética
+|   |-- carimbo_imperfeito.py   # desgaste realista do carimbo
+|   |-- fluxo_carimbos.py       # PDF -> carimbos coerentes
+|   |-- gerar_carimbo.py        # desenho dos carimbos
+|   |-- integracao_documento.py # posição e composição no scan
+|   `-- rodar_lote.py           # geração em lote
+|-- documentos_sinteticos/      # certidões sintéticas (PDF)
+|-- saida_fluxo/
+|   |-- docs/                   # documentos carimbados
+|   `-- Stamps/                 # carimbos gerados e metadados
+|-- runs/
+|   `-- detect/train/           # treino da iteração inicial
+|-- steps/                      # saídas do pipeline
+|   |-- step 0/                 # entrada padronizada
+|   |-- step 1/                 # detecção e recortes
+|   |-- step 2/                 # máscaras binarizadas
+|   |-- step 3/                 # dados do documento
+|   |-- step 4/                 # dados dos carimbos
+|   `-- step 5/                 # relatório da validação
+|-- best.pt                     # pesos da iteração inicial
+|-- weights.pt                  # pesos usados no pipeline
+|-- main.py                     # executa o pipeline
+|-- smartstamp.py               # classe SmartStamp
+|-- requirements
+`-- README.md
+\end{verbatim}
+}
+
+\subsection{Comandos para Reprodução}
+% INSTRUÇÃO: Liste os passos necessários para reproduzir os
+% experimentos a partir do zero.
+
+\subsubsection*{1) Instalação de Dependências}
+\begin{verbatim}
+python -m venv venv
+venv\Scripts\activate          # Windows
+source venv/bin/activate       # Linux/macOS
+pip install -r requirements
+
+Instalação do Tesseract com o idioma português:
+  Windows: instalador UB-Mannheim (marcar "Portuguese")
+  Linux:   sudo apt install tesseract-ocr tesseract-ocr-por
+\end{verbatim}
+
+\subsubsection*{2) Execução do Experimento Principal}
+\begin{verbatim}
+# documento lido de saida_fluxo/docs;
+# saídas de cada etapa em steps/step 0 ... steps/step 5
+python main.py "teste (104)_carimbado.png"
+\end{verbatim}
+
+\subsubsection*{3) Geração da Base Sintética (opcional)}
+\begin{verbatim}
+pip install faker pillow opencv-python pypdfium2
+ollama pull qwen2.5vl:7b
+cd Carimbos
+# comando em uma única linha:
+python rodar_lote.py --pasta ../documentos_sinteticos --todos
+  --saida ../saida_fluxo --prob-erro 0.3
+\end{verbatim}
+
+\subsubsection*{4) Avaliação em Lote (Experimentos 2 e 3)}
+\begin{verbatim}
+# na raiz do projeto; cada comando em uma única linha
+python avaliacao/avaliar_pipeline.py rodar --saida saida_fluxo
+  --nome A --trabalho <pasta temporária>
+python avaliacao/avaliar_pipeline.py resumir --nome A
+\end{verbatim}
+
+% --------------------------------------------------------------
+\section{Exemplos Adicionais de Resultados}
+\label{app:exemplos}
+% INSTRUÇÃO: Inclua figuras, tabelas ou saídas adicionais que
+% complementem a análise da Seção 7 sem sobrecarregar o corpo
+% principal do texto.
+
+[PREENCHER: descrição dos exemplos apresentados neste apêndice]
+
+% Exemplo de como inserir figura:
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.85\linewidth]{nome_da_figura.png}
+%     \caption{[PREENCHER: legenda da figura.]}
+%     \label{fig:exemplo}
+% \end{figure}
+
+% --------------------------------------------------------------
+\section{Código-fonte}
+\label{app:codigo}
+% INSTRUÇÃO: Forneça o link para o repositório público do projeto.
+
+\url{https://github.com/C4prae/Carimbo-Inteligente}
+
+\end{document}

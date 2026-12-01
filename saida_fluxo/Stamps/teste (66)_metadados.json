@@ -1,0 +1,141 @@
+{
+  "pdf": "documentos_sinteticos\\teste (66).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 25745520,
+  "tipos_carimbos": [
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "022219",
+    "matricula": "022219.01.55.2005.1.00045.282.0151909-52",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Heloísa Freitas Barbosa",
+    "escrevente": "Luana Barbosa Correia",
+    "cargo": "OFICIAL SUBSTITUTO",
+    "cidade": "Florianópolis",
+    "uf": "SC",
+    "endereco": "Rua Felipe Schmidt, nº 596, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "14/07/2017"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"022219\",\n  \"matricula\": \"022219.01.55.2005.1.00045.282.0151909-52\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Heloísa Freitas Barbosa\",\n  \"escrevente\": \"Luana Barbosa Correia\",\n  \"cargo\": \"OFICIAL SUBSTITUTO\",\n  \"cidade\": \"Florianópolis\",\n  \"uf\": \"SC\",\n  \"endereco\": \"Rua Felipe Schmidt, nº 596, Centro, CEP 88010-001, Florianópolis - SC\",\n  \"data_emissao\": \"14/07/2017\"\n}",
+  "campos_extraidos": {
+    "cns": "022219",
+    "uf": "SC",
+    "cidade": "Florianópolis",
+    "oficial": "Heloísa Freitas Barbosa",
+    "escrevente": "Luana Barbosa Correia",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL SUBSTITUTO",
+    "endereco": "Rua Felipe Schmidt, nº 596, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "14/07/2017"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "022219",
+    "cidade": "Florianópolis",
+    "uf": "SC",
+    "oficial": "Heloísa Freitas Barbosa",
+    "cargo": "OFICIAL SUBSTITUTO",
+    "escrevente": "Luana Barbosa Correia",
+    "endereco": "Rua Felipe Schmidt, nº 596, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "14/07/2017",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 25746520,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.52,
+      "rotacao": -6.66,
+      "dados": {
+        "cns": "022219",
+        "cidade": "Florianópolis",
+        "uf": "SC",
+        "oficial": "Heloísa Freitas Barbosa",
+        "cargo": "OFICIAL SUBSTITUTO",
+        "escrevente": "Luana Barbosa Correia",
+        "endereco": "Rua Felipe Schmidt, nº 596, Centro, CEP 88010-001, Florianópolis - SC",
+        "data_emissao": "14/07/2017",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "hifen",
+        "rotulo_cns": "CNS",
+        "forma_local": "barra",
+        "separador_linha": " | ",
+        "escala_fonte": 0.926,
+        "ordem": [
+          "titulo",
+          "filete",
+          "responsavel",
+          "filete",
+          "serventia",
+          "filete",
+          "endereco"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (66)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 798,
+        "y": 1734,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 488,
+        "altura_px": 268,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (66)_carimbado.png"
+}

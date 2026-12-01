@@ -1,0 +1,213 @@
+{
+  "pdf": "documentos_sinteticos\\teste (59).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 605538112,
+  "tipos_carimbos": [
+    "retangular",
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "518112",
+    "matricula": "518112.01.55.2021.1.00359.253.0114312-03",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Bernardo Rocha Ramos",
+    "escrevente": "Aline Batista Cardoso",
+    "cargo": "ESCREVENTE AUTORIZADO",
+    "cidade": "Brasília",
+    "uf": "DF",
+    "endereco": "SBS Quadra 2, n° 1324, Asa Sul, CEP 70040-902, Brasília - DF",
+    "data_emissao": "09/07/2022"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"518112\",\n  \"matricula\": \"518112.01.55.2021.1.00359.253.0114312-03\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Bernardo Rocha Ramos\",\n  \"escrevente\": \"Aline Batista Cardoso\",\n  \"cargo\": \"ESCREVENTE AUTORIZADO\",\n  \"cidade\": \"Brasília\",\n  \"uf\": \"DF\",\n  \"endereco\": \"SBS Quadra 2, n° 1324, Asa Sul, CEP 70040-902, Brasília - DF\",\n  \"data_emissao\": \"09/07/2022\"\n}",
+  "campos_extraidos": {
+    "cns": "518112",
+    "uf": "DF",
+    "cidade": "Brasília",
+    "oficial": "Bernardo Rocha Ramos",
+    "escrevente": "Aline Batista Cardoso",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "ESCREVENTE AUTORIZADO",
+    "endereco": "SBS Quadra 2, n° 1324, Asa Sul, CEP 70040-902, Brasília - DF",
+    "data_emissao": "09/07/2022"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "518112",
+    "cidade": "Brasília",
+    "uf": "DF",
+    "oficial": "Bernardo Rocha Ramos",
+    "cargo": "ESCREVENTE AUTORIZADO",
+    "escrevente": "Aline Batista Cardoso",
+    "endereco": "SBS Quadra 2, n° 1324, Asa Sul, CEP 70040-902, Brasília - DF",
+    "data_emissao": "09/07/2022",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 605539112,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.57,
+      "rotacao": -0.01,
+      "dados": {
+        "cns": "518112",
+        "cidade": "Brasília",
+        "uf": "DF",
+        "oficial": "Bernardo Rocha Ramos",
+        "cargo": "ESCREVENTE AUTORIZADO",
+        "escrevente": "Aline Batista Cardoso",
+        "endereco": "SBS Quadra 2, n° 1324, Asa Sul, CEP 70040-902, Brasília - DF",
+        "data_emissao": "09/07/2022",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "pontos",
+        "rotulo_cns": "Serventia",
+        "forma_local": "ponto",
+        "separador_linha": " | ",
+        "escala_fonte": 1.037,
+        "ordem": [
+          "titulo",
+          "responsavel",
+          "serventia",
+          "endereco"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_reta",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Resp.: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": true,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular_1",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (59)_carimbo_retangular_1.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 252,
+        "y": 1722,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 435,
+        "altura_px": 180,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    },
+    {
+      "semente": 605540112,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.27,
+      "rotacao": -0.86,
+      "dados": {
+        "cns": "518112",
+        "cidade": "Brasília",
+        "uf": "DF",
+        "oficial": "Bernardo Rocha Ramos",
+        "cargo": "ESCREVENTE AUTORIZADO",
+        "escrevente": "Aline Batista Cardoso",
+        "endereco": "SBS Quadra 2, n° 1324, Asa Sul, CEP 70040-902, Brasília - DF",
+        "data_emissao": "09/07/2022",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS",
+        "forma_local": "barra",
+        "separador_linha": " | ",
+        "escala_fonte": 1.021,
+        "ordem": [
+          "titulo",
+          "filete",
+          "endereco",
+          "responsavel",
+          "filete",
+          "data",
+          "serventia"
+        ],
+        "alinhamento": "centro",
+        "borda": "simples_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular_2",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 1,
+      "arquivo": "Stamps/teste (59)_carimbo_retangular_2.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 798,
+        "y": 1758,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 451,
+        "altura_px": 232,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (59)_carimbado.png"
+}

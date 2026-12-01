@@ -1,0 +1,138 @@
+{
+  "pdf": "documentos_sinteticos\\teste (21).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1977689622,
+  "tipos_carimbos": [
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "175558",
+    "matricula": "175558.01.55.2005.1.00205.289.0001956-02",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Antônio Ferreira Araújo",
+    "escrevente": "Rafael Costa Vieira",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "endereco": "Praça da Sé, nº 79, Sé, CEP 01001-000, São Paulo - SP",
+    "data_emissao": "21/06/2011"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"175558\",\n  \"matricula\": \"175558.01.55.2005.1.00205.289.0001956-02\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Antônio Ferreira Araújo\",\n  \"escrevente\": \"Rafael Costa Vieira\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"São Paulo\",\n  \"uf\": \"SP\",\n  \"endereco\": \"Praça da Sé, nº 79, Sé, CEP 01001-000, São Paulo - SP\",\n  \"data_emissao\": \"21/06/2011\"\n}",
+  "campos_extraidos": {
+    "cns": "175558",
+    "uf": "SP",
+    "cidade": "São Paulo",
+    "oficial": "Antônio Ferreira Araújo",
+    "escrevente": "Rafael Costa Vieira",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Praça da Sé, nº 79, Sé, CEP 01001-000, São Paulo - SP",
+    "data_emissao": "21/06/2011"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "175558",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "oficial": "Antônio Ferreira Araújo",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Rafael Costa Vieira",
+    "endereco": "Praça da Sé, nº 79, Sé, CEP 01001-000, São Paulo - SP",
+    "data_emissao": "21/06/2011",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1977690622,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.15,
+      "rotacao": -5.4,
+      "dados": {
+        "cns": "175558",
+        "cidade": "São Paulo",
+        "uf": "SP",
+        "oficial": "Antônio Ferreira Araújo",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Rafael Costa Vieira",
+        "endereco": "Praça da Sé, nº 79, Sé, CEP 01001-000, São Paulo - SP",
+        "data_emissao": "21/06/2011",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS",
+        "forma_local": "hifen",
+        "separador_linha": " | ",
+        "escala_fonte": 1.053,
+        "ordem": [
+          "responsavel",
+          "serventia",
+          "filete",
+          "titulo"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "Oficial Titular: ",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "Emitido em ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": true,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (21)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 372,
+        "y": 1836,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 489,
+        "altura_px": 234,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (21)_carimbado.png"
+}

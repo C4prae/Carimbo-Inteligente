@@ -1,0 +1,139 @@
+{
+  "pdf": "documentos_sinteticos\\teste (90).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 339305627,
+  "tipos_carimbos": [
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "108648",
+    "matricula": "108648.01.55.1993.1.00306.228.0085179-16",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Sandra Moreira Batista",
+    "escrevente": "Júlia Rodrigues Machado",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Goiânia",
+    "uf": "GO",
+    "endereco": "Avenida Goiás, nº 1965, Setor Central, CEP 74003-010, Goiânia - GO",
+    "data_emissao": "30/04/2019"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"108648\",\n  \"matricula\": \"108648.01.55.1993.1.00306.228.0085179-16\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Sandra Moreira Batista\",\n  \"escrevente\": \"Júlia Rodrigues Machado\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Goiânia\",\n  \"uf\": \"GO\",\n  \"endereco\": \"Avenida Goiás, nº 1965, Setor Central, CEP 74003-010, Goiânia - GO\",\n  \"data_emissao\": \"30/04/2019\"\n}",
+  "campos_extraidos": {
+    "cns": "108648",
+    "uf": "GO",
+    "cidade": "Goiânia",
+    "oficial": "Sandra Moreira Batista",
+    "escrevente": "Júlia Rodrigues Machado",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Avenida Goiás, nº 1965, Setor Central, CEP 74003-010, Goiânia - GO",
+    "data_emissao": "30/04/2019"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "108648",
+    "cidade": "Goiânia",
+    "uf": "GO",
+    "oficial": "Sandra Moreira Batista",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Júlia Rodrigues Machado",
+    "endereco": "Avenida Goiás, nº 1965, Setor Central, CEP 74003-010, Goiânia - GO",
+    "data_emissao": "30/04/2019",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 339306627,
+      "tipo": "retangular",
+      "cor": "preto",
+      "ruido": 0.51,
+      "rotacao": -2.77,
+      "dados": {
+        "cns": "108648",
+        "cidade": "Goiânia",
+        "uf": "GO",
+        "oficial": "Sandra Moreira Batista",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Júlia Rodrigues Machado",
+        "endereco": "Avenida Goiás, nº 1965, Setor Central, CEP 74003-010, Goiânia - GO",
+        "data_emissao": "30/04/2019",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "upper",
+        "formato_data": "hifen",
+        "rotulo_cns": "CNS nº",
+        "forma_local": "parenteses",
+        "separador_linha": " | ",
+        "escala_fonte": 0.929,
+        "ordem": [
+          "titulo",
+          "filete",
+          "endereco",
+          "responsavel",
+          "serventia"
+        ],
+        "alinhamento": "centro",
+        "borda": "simples_reta",
+        "rotulo_oficial": "Oficial Titular: ",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Resp.: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (90)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 888,
+        "y": 1860,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 587,
+        "altura_px": 265,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (90)_carimbado.png"
+}

@@ -1,0 +1,140 @@
+{
+  "pdf": "documentos_sinteticos\\teste (49).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1587128415,
+  "tipos_carimbos": [
+    "redondo"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "127260",
+    "matricula": "127260.01.55.1991.1.00166.039.0148995-82",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Beatriz Castro",
+    "escrevente": "Bruna Batista Cardoso",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Manaus",
+    "uf": "AM",
+    "endereco": "Avenida Eduardo Ribeiro, nº 100, Centro, CEP 69005-040, Manaus - AM",
+    "data_emissao": "22/03/2015"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"127260\",\n  \"matricula\": \"127260.01.55.1991.1.00166.039.0148995-82\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Beatriz Castro\",\n  \"escrevente\": \"Bruna Batista Cardoso\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Manaus\",\n  \"uf\": \"AM\",\n  \"endereco\": \"Avenida Eduardo Ribeiro, nº 100, Centro, CEP 69005-040, Manaus - AM\",\n  \"data_emissao\": \"22/03/2015\"\n}",
+  "campos_extraidos": {
+    "cns": "127260",
+    "uf": "AM",
+    "cidade": "Manaus",
+    "oficial": "Beatriz Castro",
+    "escrevente": "Bruna Batista Cardoso",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Avenida Eduardo Ribeiro, nº 100, Centro, CEP 69005-040, Manaus - AM",
+    "data_emissao": "22/03/2015"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "127260",
+    "cidade": "Manaus",
+    "uf": "AM",
+    "oficial": "Beatriz Castro",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Bruna Batista Cardoso",
+    "endereco": "Avenida Eduardo Ribeiro, nº 100, Centro, CEP 69005-040, Manaus - AM",
+    "data_emissao": "22/03/2015",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1587129415,
+      "tipo": "redondo",
+      "cor": "azul",
+      "ruido": 0.19,
+      "rotacao": 5.03,
+      "dados": {
+        "cns": "127260",
+        "cidade": "Manaus",
+        "uf": "AM",
+        "oficial": "Beatriz Castro",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Bruna Batista Cardoso",
+        "endereco": "Avenida Eduardo Ribeiro, nº 100, Centro, CEP 69005-040, Manaus - AM",
+        "data_emissao": "22/03/2015",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS nº",
+        "forma_local": "parenteses",
+        "separador_linha": " | ",
+        "escala_fonte": 1.054,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "filete",
+          "responsavel",
+          "endereco",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "sem_interno",
+        "separador_arco": "pontos",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "redondo",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (49)_carimbo_redondo.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 1188,
+        "y": 1836,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 276,
+        "altura_px": 276,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (49)_carimbado.png"
+}

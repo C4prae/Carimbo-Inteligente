@@ -1,0 +1,213 @@
+{
+  "pdf": "documentos_sinteticos\\teste (82).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1522396263,
+  "tipos_carimbos": [
+    "retangular",
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "022219",
+    "matricula": "022219.01.55.2011.1.00228.137.0044093-02",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Gabriela Oliveira Nunes",
+    "escrevente": "Laura Rocha Batista",
+    "cargo": "ESCREVENTE SUBSTITUTO",
+    "cidade": "Florianópolis",
+    "uf": "SC",
+    "endereco": "Rua Felipe Schmidt, nº 101, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "08/01/2012"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"022219\",\n  \"matricula\": \"022219.01.55.2011.1.00228.137.0044093-02\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Gabriela Oliveira Nunes\",\n  \"escrevente\": \"Laura Rocha Batista\",\n  \"cargo\": \"ESCREVENTE SUBSTITUTO\",\n  \"cidade\": \"Florianópolis\",\n  \"uf\": \"SC\",\n  \"endereco\": \"Rua Felipe Schmidt, nº 101, Centro, CEP 88010-001, Florianópolis - SC\",\n  \"data_emissao\": \"08/01/2012\"\n}",
+  "campos_extraidos": {
+    "cns": "022219",
+    "uf": "SC",
+    "cidade": "Florianópolis",
+    "oficial": "Gabriela Oliveira Nunes",
+    "escrevente": "Laura Rocha Batista",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "ESCREVENTE SUBSTITUTO",
+    "endereco": "Rua Felipe Schmidt, nº 101, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "08/01/2012"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "022219",
+    "cidade": "Florianópolis",
+    "uf": "SC",
+    "oficial": "Gabriela Oliveira Nunes",
+    "cargo": "ESCREVENTE SUBSTITUTO",
+    "escrevente": "Laura Rocha Batista",
+    "endereco": "Rua Felipe Schmidt, nº 101, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "08/01/2012",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1522397263,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.35,
+      "rotacao": 3.91,
+      "dados": {
+        "cns": "022219",
+        "cidade": "Florianópolis",
+        "uf": "SC",
+        "oficial": "Gabriela Oliveira Nunes",
+        "cargo": "ESCREVENTE SUBSTITUTO",
+        "escrevente": "Laura Rocha Batista",
+        "endereco": "Rua Felipe Schmidt, nº 101, Centro, CEP 88010-001, Florianópolis - SC",
+        "data_emissao": "08/01/2012",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS",
+        "forma_local": "barra",
+        "separador_linha": " - ",
+        "escala_fonte": 0.976,
+        "ordem": [
+          "titulo",
+          "filete",
+          "responsavel",
+          "filete",
+          "serventia",
+          "filete",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": false,
+        "rotulo_escrevente": "Escrevente Autorizado(a): ",
+        "prefixo_data": "Data: ",
+        "serventia_em_duas_linhas": true,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular_1",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (82)_carimbo_retangular_1.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 714,
+        "y": 1746,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 503,
+        "altura_px": 265,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    },
+    {
+      "semente": 1522398263,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.23,
+      "rotacao": -1.66,
+      "dados": {
+        "cns": "022219",
+        "cidade": "Florianópolis",
+        "uf": "SC",
+        "oficial": "Gabriela Oliveira Nunes",
+        "cargo": "ESCREVENTE SUBSTITUTO",
+        "escrevente": "Laura Rocha Batista",
+        "endereco": "Rua Felipe Schmidt, nº 101, Centro, CEP 88010-001, Florianópolis - SC",
+        "data_emissao": "08/01/2012",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "pontos",
+        "rotulo_cns": "CNS",
+        "forma_local": "hifen",
+        "separador_linha": " | ",
+        "escala_fonte": 1.039,
+        "ordem": [
+          "titulo",
+          "endereco",
+          "responsavel",
+          "serventia"
+        ],
+        "alinhamento": "centro",
+        "borda": "simples_arredondada",
+        "rotulo_oficial": "Oficial Titular: ",
+        "mostrar_cargo": false,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente Autorizado(a): ",
+        "prefixo_data": "",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": true,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular_2",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 1,
+      "arquivo": "Stamps/teste (82)_carimbo_retangular_2.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 162,
+        "y": 1836,
+        "nivel": 3,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 545,
+        "altura_px": 232,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (82)_carimbado.png"
+}

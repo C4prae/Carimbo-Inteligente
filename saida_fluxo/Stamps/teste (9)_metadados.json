@@ -1,0 +1,154 @@
+{
+  "pdf": "documentos_sinteticos\\teste (9).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 133906397,
+  "tipos_carimbos": [
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": true,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "150823",
+    "matricula": "150823.01.55.2017.1.00264.036.0240022-05",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Arthur Cardoso Martins",
+    "escrevente": "Gustavo Carvalho Dias",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Brasília",
+    "uf": "DF",
+    "endereco": "SBS Quadra 2, n° 285, Asa Sul, CEP 70040-902, Brasília - DF",
+    "data_emissao": "07/06/2019"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"150823\",\n  \"matricula\": \"150823.01.55.2017.1.00264.036.0240022-05\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Arthur Cardoso Martins\",\n  \"escrevente\": \"Gustavo Carvalho Dias\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Brasília\",\n  \"uf\": \"DF\",\n  \"endereco\": \"SBS Quadra 2, n° 285, Asa Sul, CEP 70040-902, Brasília - DF\",\n  \"data_emissao\": \"07/06/2019\"\n}",
+  "campos_extraidos": {
+    "cns": "150823",
+    "uf": "DF",
+    "cidade": "Brasília",
+    "oficial": "Arthur Cardoso Martins",
+    "escrevente": "Gustavo Carvalho Dias",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "SBS Quadra 2, n° 285, Asa Sul, CEP 70040-902, Brasília - DF",
+    "data_emissao": "07/06/2019"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "150823",
+    "cidade": "Brasília",
+    "uf": "DF",
+    "oficial": "Arthur Cardoso Martins",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Gustavo Carvalho Dias",
+    "endereco": "SBS Quadra 2, n° 285, Asa Sul, CEP 70040-902, Brasília - DF",
+    "data_emissao": "07/06/2019",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 133907397,
+      "tipo": "retangular",
+      "cor": "preto",
+      "ruido": 0.45,
+      "rotacao": 4.98,
+      "dados": {
+        "cns": "158023",
+        "cidade": "Brasília",
+        "uf": "DF",
+        "oficial": "Arthur Cardoso Martins",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Gustavo Carvalho Dias",
+        "endereco": "SBS Quadra 2, n° 285, Asa Sul, CEP 70040-902, Brasília - DF",
+        "data_emissao": "07/05/2019",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "hifen",
+        "rotulo_cns": "Cód. CNS",
+        "forma_local": "parenteses",
+        "separador_linha": " | ",
+        "escala_fonte": 1.018,
+        "ordem": [
+          "titulo",
+          "filete",
+          "responsavel",
+          "filete",
+          "data",
+          "filete",
+          "serventia"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_reta",
+        "rotulo_oficial": "Oficial: ",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": false,
+        "rotulo_escrevente": "Resp.: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "cns",
+          "original": "150823",
+          "alterado": "158023",
+          "tipo": "digitos_trocados"
+        },
+        {
+          "campo": "data_emissao",
+          "original": "07/06/2019",
+          "alterado": "07/05/2019",
+          "tipo": "data_diferente"
+        }
+      ],
+      "indice": 0,
+      "arquivo": "Stamps/teste (9)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 216,
+        "y": 1722,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 589,
+        "altura_px": 303,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (9)_carimbado.png"
+}

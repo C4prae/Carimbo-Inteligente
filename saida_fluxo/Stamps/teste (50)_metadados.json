@@ -1,0 +1,140 @@
+{
+  "pdf": "documentos_sinteticos\\teste (50).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1984145946,
+  "tipos_carimbos": [
+    "redondo"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "640439",
+    "matricula": "640439.01.55.2011.1.00266.139.0224160-69",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Antônio Barbosa Araújo",
+    "escrevente": "Guilherme Pinto Souza",
+    "cargo": "ESCREVENTE SUBSTITUTO",
+    "cidade": "Florianópolis",
+    "uf": "SC",
+    "endereco": "Rua Felipe Schmidt, nº 2994, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "30/03/2011"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"640439\",\n  \"matricula\": \"640439.01.55.2011.1.00266.139.0224160-69\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Antônio Barbosa Araújo\",\n  \"escrevente\": \"Guilherme Pinto Souza\",\n  \"cargo\": \"ESCREVENTE SUBSTITUTO\",\n  \"cidade\": \"Florianópolis\",\n  \"uf\": \"SC\",\n  \"endereco\": \"Rua Felipe Schmidt, nº 2994, Centro, CEP 88010-001, Florianópolis - SC\",\n  \"data_emissao\": \"30/03/2011\"\n}",
+  "campos_extraidos": {
+    "cns": "640439",
+    "uf": "SC",
+    "cidade": "Florianópolis",
+    "oficial": "Antônio Barbosa Araújo",
+    "escrevente": "Guilherme Pinto Souza",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "ESCREVENTE SUBSTITUTO",
+    "endereco": "Rua Felipe Schmidt, nº 2994, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "30/03/2011"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "640439",
+    "cidade": "Florianópolis",
+    "uf": "SC",
+    "oficial": "Antônio Barbosa Araújo",
+    "cargo": "ESCREVENTE SUBSTITUTO",
+    "escrevente": "Guilherme Pinto Souza",
+    "endereco": "Rua Felipe Schmidt, nº 2994, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "30/03/2011",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1984146946,
+      "tipo": "redondo",
+      "cor": "azul",
+      "ruido": 0.38,
+      "rotacao": 1.17,
+      "dados": {
+        "cns": "640439",
+        "cidade": "Florianópolis",
+        "uf": "SC",
+        "oficial": "Antônio Barbosa Araújo",
+        "cargo": "ESCREVENTE SUBSTITUTO",
+        "escrevente": "Guilherme Pinto Souza",
+        "endereco": "Rua Felipe Schmidt, nº 2994, Centro, CEP 88010-001, Florianópolis - SC",
+        "data_emissao": "30/03/2011",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "upper",
+        "formato_data": "pontos",
+        "rotulo_cns": "CNS",
+        "forma_local": "barra",
+        "separador_linha": " · ",
+        "escala_fonte": 0.956,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "filete",
+          "responsavel",
+          "endereco",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "data",
+        "aneis": "simples",
+        "separador_arco": "traco",
+        "estrela_centro": true,
+        "dou_fe": false
+      },
+      "nome": "redondo",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (50)_carimbo_redondo.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 420,
+        "y": 1770,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 250,
+        "altura_px": 250,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (50)_carimbado.png"
+}

@@ -50,7 +50,7 @@ import random
 import textwrap
 import unicodedata
 from dataclasses import asdict, dataclass, fields
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
 
@@ -386,6 +386,137 @@ def completar_dados(extraidos: dict | None, semente: int | None = None):
     if uf_deduzida:
         origem["uf"] = "deduzido_da_cidade"
     return dados, origem
+
+
+# --------------------------------------------------------------------------- #
+# Erros propositais (carimbo com dados que NÃO batem com o documento)
+# --------------------------------------------------------------------------- #
+CAMPOS_ERRO = ("cns", "cidade", "uf", "oficial", "escrevente", "endereco", "data_emissao")
+
+
+def _erro_digitos(s, rng):
+    """Troca 1-2 dígitos ou inverte dois dígitos vizinhos (erro típico de digitação)."""
+    d = list(s)
+    pos = [i for i, c in enumerate(d) if c.isdigit()]
+    if not pos:
+        return s
+    if len(pos) >= 2 and rng.random() < 0.4:
+        i = rng.randrange(len(pos) - 1)
+        a, b = pos[i], pos[i + 1]
+        if d[a] != d[b]:
+            d[a], d[b] = d[b], d[a]
+            return "".join(d)
+    for i in rng.sample(pos, min(len(pos), rng.choice([1, 1, 2]))):
+        d[i] = rng.choice([c for c in "0123456789" if c != d[i]])
+    return "".join(d)
+
+
+def _erro_nome(nome, fake, rng):
+    """Troca um sobrenome (erro sutil) ou o nome inteiro (outra pessoa)."""
+    novo = _nome_completo(fake)
+    partes = nome.split()
+    if len(partes) >= 2 and rng.random() < 0.6:
+        i = rng.randrange(1, len(partes))
+        candidatos = [p for p in novo.split()[1:] if p.lower() not in ("da", "de", "do", "dos", "das", "e")
+                      and p != partes[i]] or [novo.split()[-1]]
+        partes[i] = rng.choice(candidatos)
+        return " ".join(partes)
+    return novo
+
+
+def _erro_data(dados, rng):
+    d = _como_data(dados.data_emissao)
+    if d is None:
+        return None
+    d = d.date() if isinstance(d, datetime) else d
+    for _ in range(10):
+        modo = rng.choice(["dias", "mes", "ano", "inverte"])
+        try:
+            if modo == "dias":
+                nova = d + timedelta(days=rng.choice([-1, 1]) * rng.randint(1, 20))
+            elif modo == "mes":
+                nova = d.replace(month=rng.choice([m for m in range(1, 13) if m != d.month]))
+            elif modo == "ano":
+                nova = d.replace(year=d.year + rng.choice([-2, -1, 1, 2]))
+            else:                                               # dia <-> mês (ex.: 05/11 -> 11/05)
+                nova = d.replace(day=d.month, month=d.day)
+        except ValueError:
+            continue
+        if nova != d:
+            return nova
+    return None
+
+
+def adulterar_dados(dados: DadosCartorio, semente: int | None = None, campos=None,
+                    n_campos=(1, 2)) -> tuple[DadosCartorio, list]:
+    """
+    Devolve uma CÓPIA de `dados` com 1 ou mais campos propositalmente errados,
+    para gerar carimbos que não batem com o documento.
+
+    campos   : campos que podem ser alterados (padrão: CAMPOS_ERRO).
+    n_campos : quantos campos alterar — número ou faixa (min, max) sorteada.
+    Retorna (dados_alterados, alteracoes), onde alteracoes é uma lista de
+    {"campo", "original", "alterado", "tipo"} (ground truth do erro).
+    """
+    try:
+        from faker import Faker
+    except ImportError as e:  # pragma: no cover
+        raise ImportError("Para dados aleatórios instale o Faker:  pip install faker") from e
+    rng = random.Random(semente)
+    fake = Faker("pt_BR")
+    fake.seed_instance(rng.randrange(2 ** 31))
+
+    d = DadosCartorio.from_dict(asdict(dados))
+    possiveis = [c for c in (campos or CAMPOS_ERRO) if c in CAMPOS_ERRO]
+    possiveis = [c for c in possiveis if c not in ("escrevente", "endereco") or getattr(d, c)]
+    if not possiveis:
+        return d, []
+    lo, hi = (n_campos, n_campos) if isinstance(n_campos, int) else n_campos
+    escolhidos = rng.sample(possiveis, max(1, min(len(possiveis), rng.randint(lo, hi))))
+    if "cidade" in escolhidos and "uf" in escolhidos:          # um erro de localidade por vez
+        escolhidos.remove(rng.choice(["cidade", "uf"]))
+
+    alteracoes = []
+
+    def registra(campo, original, alterado, tipo):
+        if str(original) != str(alterado):
+            alteracoes.append({"campo": campo, "original": str(original), "alterado": str(alterado),
+                               "tipo": tipo})
+
+    for campo in escolhidos:
+        if campo == "cns":
+            novo = _erro_digitos(d.cns, rng)
+            registra("cns", d.cns, novo, "digitos_trocados")
+            d.cns = novo
+        elif campo == "cidade":                                  # outra cidade da MESMA UF (par coerente)
+            opcoes = [c for c in _CIDADES_POR_UF.get(d.uf.upper(), []) if _sem_acento(c) != _sem_acento(d.cidade)]
+            if not opcoes:
+                opcoes = [c for cs in _CIDADES_POR_UF.values() for c in cs if _sem_acento(c) != _sem_acento(d.cidade)]
+            nova = rng.choice(opcoes)
+            registra("cidade", d.cidade, nova, "outra_cidade")
+            if d.endereco:
+                d.endereco = d.endereco.replace(d.cidade, nova)
+            d.cidade = nova
+        elif campo == "uf":                                      # par cidade/UF incoerente
+            nova = rng.choice([u for u in _CIDADES_POR_UF if u != d.uf.upper()])
+            registra("uf", d.uf, nova, "uf_incoerente_com_cidade")
+            if d.endereco:
+                d.endereco = d.endereco.replace(f"- {d.uf}", f"- {nova}").replace(f"/{d.uf}", f"/{nova}")
+            d.uf = nova
+        elif campo in ("oficial", "escrevente"):
+            novo = _erro_nome(getattr(d, campo), fake, rng)
+            registra(campo, getattr(d, campo), novo, "nome_diferente")
+            setattr(d, campo, novo)
+        elif campo == "endereco":
+            novo = _erro_digitos(d.endereco, rng)
+            registra("endereco", d.endereco, novo, "numero_alterado")
+            d.endereco = novo
+        elif campo == "data_emissao":
+            nova = _erro_data(d, rng)
+            if nova:
+                registra("data_emissao", d.data_formatada, nova.strftime("%d/%m/%Y"), "data_diferente")
+                d.data_emissao = nova
+    return d, alteracoes
 
 
 # --------------------------------------------------------------------------- #

@@ -1,0 +1,140 @@
+{
+  "pdf": "documentos_sinteticos\\teste (58).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 220874381,
+  "tipos_carimbos": [
+    "redondo"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": false,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "022219",
+    "matricula": "022219.01.55.1991.1.00384.132.0166567-55",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Marcelo Nascimento Costa",
+    "escrevente": "Rafael Lopes Nascimento",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Florianópolis",
+    "uf": "SC",
+    "endereco": "Rua Felipe Schmidt, nº 18, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "20/09/2017"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"022219\",\n  \"matricula\": \"022219.01.55.1991.1.00384.132.0166567-55\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Marcelo Nascimento Costa\",\n  \"escrevente\": \"Rafael Lopes Nascimento\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Florianópolis\",\n  \"uf\": \"SC\",\n  \"endereco\": \"Rua Felipe Schmidt, nº 18, Centro, CEP 88010-001, Florianópolis - SC\",\n  \"data_emissao\": \"20/09/2017\"\n}",
+  "campos_extraidos": {
+    "cns": "022219",
+    "uf": "SC",
+    "cidade": "Florianópolis",
+    "oficial": "Marcelo Nascimento Costa",
+    "escrevente": "Rafael Lopes Nascimento",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Rua Felipe Schmidt, nº 18, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "20/09/2017"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "022219",
+    "cidade": "Florianópolis",
+    "uf": "SC",
+    "oficial": "Marcelo Nascimento Costa",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Rafael Lopes Nascimento",
+    "endereco": "Rua Felipe Schmidt, nº 18, Centro, CEP 88010-001, Florianópolis - SC",
+    "data_emissao": "20/09/2017",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 220875381,
+      "tipo": "redondo",
+      "cor": "azul",
+      "ruido": 0.12,
+      "rotacao": 0.99,
+      "dados": {
+        "cns": "022219",
+        "cidade": "Florianópolis",
+        "uf": "SC",
+        "oficial": "Marcelo Nascimento Costa",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Rafael Lopes Nascimento",
+        "endereco": "Rua Felipe Schmidt, nº 18, Centro, CEP 88010-001, Florianópolis - SC",
+        "data_emissao": "20/09/2017",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS",
+        "forma_local": "parenteses",
+        "separador_linha": " | ",
+        "escala_fonte": 1.067,
+        "ordem": [
+          "titulo",
+          "serventia",
+          "filete",
+          "responsavel",
+          "endereco",
+          "data"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Escrevente: ",
+        "prefixo_data": "{cidade}, ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "data",
+        "aneis": "sem_interno",
+        "separador_arco": "nenhum",
+        "estrela_centro": false,
+        "dou_fe": true
+      },
+      "nome": "redondo",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 0,
+      "arquivo": "Stamps/teste (58)_carimbo_redondo.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 1056,
+        "y": 1854,
+        "nivel": 1,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 254,
+        "altura_px": 254,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (58)_carimbado.png"
+}

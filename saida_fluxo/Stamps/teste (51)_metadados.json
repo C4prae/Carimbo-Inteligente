@@ -1,0 +1,154 @@
+{
+  "pdf": "documentos_sinteticos\\teste (51).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 1150518066,
+  "tipos_carimbos": [
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": true,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "145541",
+    "matricula": "145541.01.55.1989.1.00138.195.0038524-02",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Davi Rodrigues Barbosa",
+    "escrevente": "Isabela Ramos Lopes",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "cidade": "Recife",
+    "uf": "PE",
+    "endereco": "Rua do Imperador, nº 181, Santo Antônio, CEP 50030-000, Recife - PE",
+    "data_emissao": "20/06/2025"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"145541\",\n  \"matricula\": \"145541.01.55.1989.1.00138.195.0038524-02\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Davi Rodrigues Barbosa\",\n  \"escrevente\": \"Isabela Ramos Lopes\",\n  \"cargo\": \"OFICIAL DE REGISTRO CIVIL\",\n  \"cidade\": \"Recife\",\n  \"uf\": \"PE\",\n  \"endereco\": \"Rua do Imperador, nº 181, Santo Antônio, CEP 50030-000, Recife - PE\",\n  \"data_emissao\": \"20/06/2025\"\n}",
+  "campos_extraidos": {
+    "cns": "145541",
+    "uf": "PE",
+    "cidade": "Recife",
+    "oficial": "Davi Rodrigues Barbosa",
+    "escrevente": "Isabela Ramos Lopes",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "endereco": "Rua do Imperador, nº 181, Santo Antônio, CEP 50030-000, Recife - PE",
+    "data_emissao": "20/06/2025"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "145541",
+    "cidade": "Recife",
+    "uf": "PE",
+    "oficial": "Davi Rodrigues Barbosa",
+    "cargo": "OFICIAL DE REGISTRO CIVIL",
+    "escrevente": "Isabela Ramos Lopes",
+    "endereco": "Rua do Imperador, nº 181, Santo Antônio, CEP 50030-000, Recife - PE",
+    "data_emissao": "20/06/2025",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 1150519066,
+      "tipo": "retangular",
+      "cor": "azul",
+      "ruido": 0.51,
+      "rotacao": -1.31,
+      "dados": {
+        "cns": "145541",
+        "cidade": "Caruaru",
+        "uf": "PE",
+        "oficial": "Ian Silva Gonçalves",
+        "cargo": "OFICIAL DE REGISTRO CIVIL",
+        "escrevente": "Isabela Ramos Lopes",
+        "endereco": "Rua do Imperador, nº 181, Santo Antônio, CEP 50030-000, Caruaru - PE",
+        "data_emissao": "20/06/2025",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "upper",
+        "formato_data": "numerico",
+        "rotulo_cns": "CNS nº",
+        "forma_local": "hifen",
+        "separador_linha": " · ",
+        "escala_fonte": 0.942,
+        "ordem": [
+          "titulo",
+          "filete",
+          "serventia",
+          "filete",
+          "data",
+          "filete",
+          "responsavel"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "Oficial Titular: ",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": true,
+        "rotulo_escrevente": "Resp.: ",
+        "prefixo_data": "Emitido em ",
+        "serventia_em_duas_linhas": true,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "cidade",
+          "original": "Recife",
+          "alterado": "Caruaru",
+          "tipo": "outra_cidade"
+        },
+        {
+          "campo": "oficial",
+          "original": "Davi Rodrigues Barbosa",
+          "alterado": "Ian Silva Gonçalves",
+          "tipo": "nome_diferente"
+        }
+      ],
+      "indice": 0,
+      "arquivo": "Stamps/teste (51)_carimbo_retangular.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 432,
+        "y": 1728,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 605,
+        "altura_px": 316,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (51)_carimbado.png"
+}

@@ -1,0 +1,226 @@
+{
+  "pdf": "documentos_sinteticos\\teste (27).pdf",
+  "pagina": 0,
+  "modelo": "qwen2.5vl:7b",
+  "semente": 2131918808,
+  "tipos_carimbos": [
+    "retangular",
+    "retangular"
+  ],
+  "prob_erro": 0.3,
+  "erro_proposital": true,
+  "faixa_ruido": [
+    0.1,
+    0.6
+  ],
+  "prob_sobreposicao": 0.3,
+  "resposta_bruta_modelo": {
+    "cns": "014369",
+    "matricula": "014369.01.55.2012.1.00067.115.0003277-18",
+    "titulo_cartorio": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "oficial": "Laura Ferreira Santos",
+    "escrevente": "Paulo Oliveira Souza",
+    "cargo": "OFICIAL SUBSTITUTO",
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ",
+    "endereco": "Rua da Assembleia, n° 151, Centro, CEP 20040-002, Rio de Janeiro - RJ",
+    "data_emissao": "03/05/2014"
+  },
+  "texto_bruto_modelo": "{\n  \"cns\": \"014369\",\n  \"matricula\": \"014369.01.55.2012.1.00067.115.0003277-18\",\n  \"titulo_cartorio\": \"REGISTRO CIVIL DAS PESSOAS NATURAIS\",\n  \"oficial\": \"Laura Ferreira Santos\",\n  \"escrevente\": \"Paulo Oliveira Souza\",\n  \"cargo\": \"OFICIAL SUBSTITUTO\",\n  \"cidade\": \"Rio de Janeiro\",\n  \"uf\": \"RJ\",\n  \"endereco\": \"Rua da Assembleia, n° 151, Centro, CEP 20040-002, Rio de Janeiro - RJ\",\n  \"data_emissao\": \"03/05/2014\"\n}",
+  "campos_extraidos": {
+    "cns": "014369",
+    "uf": "RJ",
+    "cidade": "Rio de Janeiro",
+    "oficial": "Laura Ferreira Santos",
+    "escrevente": "Paulo Oliveira Souza",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS",
+    "cargo": "OFICIAL SUBSTITUTO",
+    "endereco": "Rua da Assembleia, n° 151, Centro, CEP 20040-002, Rio de Janeiro - RJ",
+    "data_emissao": "03/05/2014"
+  },
+  "campos_descartados": {},
+  "notas": [],
+  "dados_finais": {
+    "cns": "014369",
+    "cidade": "Rio de Janeiro",
+    "uf": "RJ",
+    "oficial": "Laura Ferreira Santos",
+    "cargo": "OFICIAL SUBSTITUTO",
+    "escrevente": "Paulo Oliveira Souza",
+    "endereco": "Rua da Assembleia, n° 151, Centro, CEP 20040-002, Rio de Janeiro - RJ",
+    "data_emissao": "03/05/2014",
+    "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+  },
+  "origem_dos_campos": {
+    "cns": "extraido",
+    "cidade": "extraido",
+    "uf": "extraido",
+    "oficial": "extraido",
+    "cargo": "extraido",
+    "escrevente": "extraido",
+    "endereco": "extraido",
+    "data_emissao": "extraido",
+    "titulo": "extraido"
+  },
+  "carimbos": [
+    {
+      "semente": 2131919808,
+      "tipo": "retangular",
+      "cor": "preto",
+      "ruido": 0.11,
+      "rotacao": 3.18,
+      "dados": {
+        "cns": "014639",
+        "cidade": "Rio de Janeiro",
+        "uf": "PR",
+        "oficial": "Laura Ferreira Santos",
+        "cargo": "OFICIAL SUBSTITUTO",
+        "escrevente": "Paulo Oliveira Souza",
+        "endereco": "Rua da Assembleia, n° 151, Centro, CEP 20040-002, Rio de Janeiro - PR",
+        "data_emissao": "03/05/2014",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "extenso",
+        "rotulo_cns": "CNS",
+        "forma_local": "hifen",
+        "separador_linha": " · ",
+        "escala_fonte": 1.04,
+        "ordem": [
+          "titulo",
+          "data",
+          "serventia",
+          "responsavel"
+        ],
+        "alinhamento": "centro",
+        "borda": "dupla_reta",
+        "rotulo_oficial": "Oficial: ",
+        "mostrar_cargo": true,
+        "mostrar_escrevente": false,
+        "rotulo_escrevente": "Escrevente Autorizado(a): ",
+        "prefixo_data": "Emitido em ",
+        "serventia_em_duas_linhas": true,
+        "data_na_serventia": false,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular_1",
+      "dados_corretos": false,
+      "alteracoes": [
+        {
+          "campo": "uf",
+          "original": "RJ",
+          "alterado": "PR",
+          "tipo": "uf_incoerente_com_cidade"
+        },
+        {
+          "campo": "cns",
+          "original": "014369",
+          "alterado": "014639",
+          "tipo": "digitos_trocados"
+        }
+      ],
+      "indice": 0,
+      "arquivo": "Stamps/teste (27)_carimbo_retangular_1.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 132,
+        "y": 1848,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 504,
+        "altura_px": 233,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    },
+    {
+      "semente": 2131920808,
+      "tipo": "retangular",
+      "cor": "preto",
+      "ruido": 0.12,
+      "rotacao": 4.62,
+      "dados": {
+        "cns": "014369",
+        "cidade": "Rio de Janeiro",
+        "uf": "RJ",
+        "oficial": "Laura Ferreira Santos",
+        "cargo": "OFICIAL SUBSTITUTO",
+        "escrevente": "Paulo Oliveira Souza",
+        "endereco": "Rua da Assembleia, n° 151, Centro, CEP 20040-002, Rio de Janeiro - RJ",
+        "data_emissao": "03/05/2014",
+        "titulo": "REGISTRO CIVIL DAS PESSOAS NATURAIS"
+      },
+      "layout": {
+        "caixa_nomes": "title",
+        "formato_data": "numerico",
+        "rotulo_cns": "Serventia",
+        "forma_local": "ponto",
+        "separador_linha": " · ",
+        "escala_fonte": 0.947,
+        "ordem": [
+          "titulo",
+          "filete",
+          "serventia",
+          "filete",
+          "responsavel",
+          "filete",
+          "endereco"
+        ],
+        "alinhamento": "esquerda",
+        "borda": "dupla_arredondada",
+        "rotulo_oficial": "Oficial Titular: ",
+        "mostrar_cargo": false,
+        "mostrar_escrevente": false,
+        "rotulo_escrevente": "Resp.: ",
+        "prefixo_data": "Emitido em ",
+        "serventia_em_duas_linhas": false,
+        "data_na_serventia": true,
+        "arco_superior": "titulo",
+        "arco_inferior": "local",
+        "centro": "cns",
+        "aneis": "completo",
+        "separador_arco": "estrelas",
+        "estrela_centro": true,
+        "dou_fe": true
+      },
+      "nome": "retangular_2",
+      "dados_corretos": true,
+      "alteracoes": [],
+      "indice": 1,
+      "arquivo": "Stamps/teste (27)_carimbo_retangular_2.png",
+      "aplicado": true,
+      "posicao": {
+        "x": 984,
+        "y": 1710,
+        "nivel": 0,
+        "cobertura_texto": 0.0,
+        "max_palavra_coberta": 0.0,
+        "largura_px": 471,
+        "altura_px": 214,
+        "escala": 1.0
+      },
+      "aparencia": {
+        "saturacao": 0.62,
+        "clareza": 0.18,
+        "opacidade": 0.8,
+        "papel": 0.55,
+        "grao": 0.012
+      }
+    }
+  ],
+  "documento_carimbado": "docs/teste (27)_carimbado.png"
+}
