@@ -1,0 +1,17 @@
+# Dependências do pipeline (main.py / smartstamp.py) e da avaliação em lote
+# (avaliacao/avaliar_pipeline.py). Instale com:  pip install -r requirements.txt
+#
+# Além destes pacotes, é necessário o programa Tesseract OCR 5 com o idioma
+# português (veja o README). O gerador da base sintética tem dependências
+# próprias, em requirements-gerador.txt.
+
+ultralytics>=8.4        # YOLO11: detecção dos carimbos (pesos em weights.pt); instala PyTorch, OpenCV e NumPy
+rapidocr>=3.0           # OCR dos carimbos (modelos PP-OCR em ONNX)
+onnxruntime             # motor de execução dos modelos do RapidOCR
+pytesseract>=0.3.10     # interface Python do Tesseract (OCR do documento)
+pymupdf>=1.24           # conversão de PDF em imagem (módulo "pymupdf")
+scikit-image            # limiar de Otsu
+pydantic>=2             # esquema dos dados do cartório
+numpy
+opencv-python
+pillow

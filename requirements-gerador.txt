@@ -1,0 +1,12 @@
+# Dependências do gerador da base sintética (pasta Carimbos/).
+# Instale com:  pip install -r requirements-gerador.txt
+# Versões do ambiente usado para gerar as bases de teste (Python 3.14).
+#
+# O gerador também precisa do Ollama (https://ollama.com) em execução local,
+# com o modelo de visão baixado:  ollama pull qwen2.5vl:7b
+
+Faker==40.54.0          # dados fictícios em português (nomes, endereços, CNS, datas)
+numpy==2.5.5
+opencv-python==5.0.0.93 # desgaste realista do carimbo e composição na digitalização
+pillow==13.0.0          # desenho dos carimbos
+pypdfium2==5.15.2       # leitura das certidões em PDF

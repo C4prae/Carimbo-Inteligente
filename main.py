@@ -5,7 +5,7 @@ from smartstamp import SmartStamp
 
 TEST_DOCS_DIR = Path(__file__).parent / "saida_fluxo" / "docs"
 
-# Nome do documento (imagem ou PDF) dentro da pasta test_docs
+# Nome do documento (imagem ou PDF) dentro da pasta saida_fluxo/docs
 DOCUMENTO = "teste (104)_carimbado.png"
 
 

@@ -1,0 +1,10 @@
+# Ambientes virtuais
+venv/
+.venv/
+
+# Cache do Python
+__pycache__/
+*.pyc
+
+# Saídas geradas a cada execução do pipeline (main.py)
+steps/

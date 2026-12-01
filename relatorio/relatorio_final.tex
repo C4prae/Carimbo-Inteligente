@@ -364,7 +364,7 @@ Não fazem parte do escopo atual:
     \item \textbf{Desempenho:} O tempo de processamento do pipeline ponta a ponta (desde a leitura do arquivo até a emissão do alerta de validação) para um documento de página única deve ser aceitável para um cenário de testes laboratoriais (por exemplo, execução em menos de 30 segundos em hardware de consumo).
     \item \textbf{Robustez e Tolerância a Ruídos:} Os algoritmos de Visão Computacional e de extração de texto devem ser capazes de operar sob condições adversas típicas de digitalização, tolerando variações de iluminação, inclinação da página (\textit{skew}) e níveis moderados de falha de tinta no carimbo.
     \item \textbf{Extensibilidade:} A arquitetura do código da PoC deve ser modular, separando as etapas de Visão Computacional, OCR e validação cruzada em métodos independentes, que se comunicam por arquivos intermediários gravados em uma pasta por etapa, facilitando a substituição ou atualização de um algoritmo (ex.: trocar o motor de OCR) sem quebrar o restante do sistema.
-    \item \textbf{Reprodutibilidade:} O projeto deve utilizar majoritariamente bibliotecas e frameworks de código aberto (ex.: Python, OpenCV, Ultralytics, Tesseract e RapidOCR) e seu ambiente de desenvolvimento deve ser devidamente documentado (ex.: via arquivo de dependências \textit{requirements}) para permitir que outros pesquisadores repliquem os resultados.
+    \item \textbf{Reprodutibilidade:} O projeto deve utilizar majoritariamente bibliotecas e frameworks de código aberto (ex.: Python, OpenCV, Ultralytics, Tesseract e RapidOCR) e seu ambiente de desenvolvimento deve ser devidamente documentado (ex.: via arquivo de dependências \textit{requirements.txt} e do \textit{README}) para permitir que outros pesquisadores repliquem os resultados.
 \end{itemize}
 
 % ==============================================================
@@ -967,7 +967,7 @@ Esta seção avalia a PoC frente aos princípios da LGPD, às boas práticas de 
 
     \item \textbf{Integridade e Reprodutibilidade} \\
     Atendimento: o pipeline é determinístico (modelo de detecção, motores de OCR e regras fixos), grava as saídas de cada etapa e conta com um script de avaliação em lote que compara essas saídas com o gabarito e registra os resultados em \texttt{avaliacao/resultados}. O código é versionado em um repositório público. \\
-    Lacuna: as dependências não têm versões fixadas no arquivo \textit{requirements}; o conjunto de dados de treinamento do modelo final está na plataforma Roboflow, fora do repositório e sem tamanho documentado; e a base de teste B e a versão do gerador usada para criá-la também não estão no repositório. Não há verificação de integridade (\textit{hash}) dos pesos do modelo nem dos documentos de entrada, e o script principal compartilha as pastas de etapas entre execuções.
+    Lacuna: o arquivo \textit{requirements.txt} do pipeline define apenas versões mínimas das dependências (somente as do gerador estão fixadas); o conjunto de dados de treinamento do modelo final está na plataforma Roboflow, fora do repositório e sem tamanho documentado; e a base de teste B e a versão do gerador usada para criá-la também não estão no repositório. Não há verificação de integridade (\textit{hash}) dos pesos do modelo nem dos documentos de entrada, e o script principal compartilha as pastas de etapas entre execuções.
 
     \item \textbf{Proteções Técnicas} \\
     Atendimento: o formato do arquivo de entrada é verificado antes do processamento; os valores extraídos passam por validações de formato (CNS, matrícula, UF e data); leituras de baixa confiança são marcadas como ilegíveis em vez de adivinhadas; e o consenso entre várias fontes reduz o peso de uma leitura isolada errada. \\
@@ -1105,21 +1105,25 @@ A implementação, escrita em Python, está organizada em três partes independe
 |-- saida_fluxo/
 |   |-- docs/                   # documentos carimbados
 |   `-- Stamps/                 # carimbos gerados e metadados
+|-- relatorio/                  # código LaTeX deste relatório
 |-- runs/
 |   `-- detect/train/           # treino da iteração inicial
-|-- steps/                      # saídas do pipeline
-|   |-- step 0/                 # entrada padronizada
+|-- steps/                      # saídas do pipeline (geradas
+|   |-- step 0/                 #   na execução, fora do git)
 |   |-- step 1/                 # detecção e recortes
 |   |-- step 2/                 # máscaras binarizadas
 |   |-- step 3/                 # dados do documento
 |   |-- step 4/                 # dados dos carimbos
 |   `-- step 5/                 # relatório da validação
+|-- test_docs/                  # exemplos de versão anterior
 |-- best.pt                     # pesos da iteração inicial
 |-- weights.pt                  # pesos usados no pipeline
 |-- main.py                     # executa o pipeline
 |-- smartstamp.py               # classe SmartStamp
-|-- requirements
-`-- README.md
+|-- requirements.txt            # dependências do pipeline
+|-- requirements-gerador.txt    # dependências do gerador
+|-- .gitignore
+`-- README.md                   # instalação e execução
 \end{verbatim}
 }
 
@@ -1129,10 +1133,12 @@ A implementação, escrita em Python, está organizada em três partes independe
 
 \subsubsection*{1) Instalação de Dependências}
 \begin{verbatim}
+git clone https://github.com/C4prae/Carimbo-Inteligente.git
+cd Carimbo-Inteligente
 python -m venv venv
-venv\Scripts\activate          # Windows
+venv\Scripts\Activate.ps1      # Windows (PowerShell)
 source venv/bin/activate       # Linux/macOS
-pip install -r requirements
+pip install -r requirements.txt
 
 Instalação do Tesseract com o idioma português:
   Windows: instalador UB-Mannheim (marcar "Portuguese")
@@ -1141,19 +1147,20 @@ Instalação do Tesseract com o idioma português:
 
 \subsubsection*{2) Execução do Experimento Principal}
 \begin{verbatim}
-# documento lido de saida_fluxo/docs;
+# na raiz do projeto; documento lido de saida_fluxo/docs;
 # saídas de cada etapa em steps/step 0 ... steps/step 5
+# (apagar a pasta steps antes de analisar outro documento)
 python main.py "teste (104)_carimbado.png"
 \end{verbatim}
 
 \subsubsection*{3) Geração da Base Sintética (opcional)}
 \begin{verbatim}
-pip install faker pillow opencv-python pypdfium2
+pip install -r requirements-gerador.txt
 ollama pull qwen2.5vl:7b
 cd Carimbos
 # comando em uma única linha:
 python rodar_lote.py --pasta ../documentos_sinteticos --todos
-  --saida ../saida_fluxo --prob-erro 0.3
+  --saida ../saida_nova --prob-erro 0.3
 \end{verbatim}
 
 \subsubsection*{4) Avaliação em Lote (Experimentos 2 e 3)}
