@@ -1,17 +1,21 @@
 # Dependências do pipeline (main.py / smartstamp.py) e da avaliação em lote
 # (avaliacao/avaliar_pipeline.py). Instale com:  pip install -r requirements.txt
 #
+# Versões testadas com Python 3.14 no Windows 11, em CPU: uma instalação do zero
+# com estas versões reproduziu de forma idêntica os resultados do relatório.
 # Além destes pacotes, é necessário o programa Tesseract OCR 5 com o idioma
 # português (veja o README). O gerador da base sintética tem dependências
 # próprias, em requirements-gerador.txt.
 
-ultralytics>=8.4        # YOLO11: detecção dos carimbos (pesos em weights.pt); instala PyTorch, OpenCV e NumPy
-rapidocr>=3.0           # OCR dos carimbos (modelos PP-OCR em ONNX)
-onnxruntime             # motor de execução dos modelos do RapidOCR
-pytesseract>=0.3.10     # interface Python do Tesseract (OCR do documento)
-pymupdf>=1.24           # conversão de PDF em imagem (módulo "pymupdf")
-scikit-image            # limiar de Otsu
-pydantic>=2             # esquema dos dados do cartório
-numpy
-opencv-python
-pillow
+ultralytics==8.4.224    # YOLO11: detecção dos carimbos (pesos em weights.pt)
+torch==2.15.0           # usado pelo Ultralytics (execução em CPU)
+torchvision==0.29.2
+rapidocr==3.10.0        # OCR dos carimbos (modelos PP-OCR em ONNX; baixa o modelo latino no primeiro uso)
+onnxruntime==1.32.0     # motor de execução dos modelos do RapidOCR
+pytesseract==0.3.13     # interface Python do Tesseract (OCR do documento)
+pymupdf==2.2            # conversão de PDF em imagem (módulo "pymupdf")
+scikit-image==0.26.0    # limiar de Otsu
+pydantic==2.14.4        # esquema dos dados do cartório
+numpy==2.5.5
+opencv-python==5.1.0.95
+pillow==13.0.0

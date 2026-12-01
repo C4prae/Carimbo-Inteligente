@@ -47,14 +47,14 @@ Os campos comparados são: nome do cartório, CNS, matrícula, oficial, escreven
 
 ## Requisitos
 
-- **Python 3.10 ou superior**, 64 bits.
+- **Python 3.14**, 64 bits: é a versão em que a instalação do zero foi testada (Windows 11, CPU), reproduzindo de forma idêntica os resultados do relatório. As versões fixadas em `requirements.txt` podem não ter pacotes para versões antigas do Python.
 - **Tesseract OCR 5 com o idioma português**, instalado à parte:
   - Windows: instalador da UB-Mannheim (<https://github.com/UB-Mannheim/tesseract/wiki>), marcando **Portuguese** em *Additional language data*. O pipeline procura o executável no `PATH` e em `C:\Program Files\Tesseract-OCR`; se ele estiver em outro lugar, informe o caminho na constante `TESSERACT_CMD` de `smartstamp.py`.
   - Linux (Debian/Ubuntu): `sudo apt install tesseract-ocr tesseract-ocr-por`
 - **Não é necessária GPU**: todo o pipeline roda em CPU.
-- **Conexão com a internet na primeira execução**: além da instalação dos pacotes, o RapidOCR e o Ultralytics podem baixar arquivos auxiliares (modelos de OCR e fontes) no primeiro uso.
+- **Conexão com a internet na primeira execução**: além da instalação dos pacotes, o RapidOCR baixa o seu modelo de reconhecimento latino (cerca de 8 MB) e o Ultralytics baixa uma fonte, caso ainda não a tenha.
 
-O repositório tem cerca de 900 MB, por causa das certidões de exemplo.
+O repositório tem cerca de 900 MB, por causa das certidões de exemplo, e o ambiente virtual com as dependências ocupa cerca de 1,5 GB.
 
 ## Instalação
 
@@ -63,20 +63,24 @@ Windows (PowerShell):
 ```powershell
 git clone https://github.com/C4prae/Carimbo-Inteligente.git
 cd Carimbo-Inteligente
-python -m venv venv
+py -3.14 -m venv venv
 venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
+
+Se o PowerShell bloquear a ativação do ambiente, execute antes `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 
 Linux ou macOS:
 
 ```bash
 git clone https://github.com/C4prae/Carimbo-Inteligente.git
 cd Carimbo-Inteligente
-python3 -m venv venv
+python3.14 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
+
+No Linux, o PyTorch publicado no PyPI inclui as bibliotecas de GPU e é bem maior. Como o pipeline roda em CPU, é possível instalar antes a versão só para CPU, pelo índice do próprio PyTorch: `pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu`.
 
 ## Execução
 

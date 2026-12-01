@@ -966,8 +966,8 @@ Esta seção avalia a PoC frente aos princípios da LGPD, às boas práticas de 
     Lacuna: não há autenticação, autorização nem registro de quem processou qual documento e quando. Qualquer usuário com acesso à máquina pode ler as saídas gravadas em \texttt{steps/}. Um uso em produção exigiria controle de acesso por perfil e trilha de auditoria.
 
     \item \textbf{Integridade e Reprodutibilidade} \\
-    Atendimento: o pipeline é determinístico (modelo de detecção, motores de OCR e regras fixos), grava as saídas de cada etapa e conta com um script de avaliação em lote que compara essas saídas com o gabarito e registra os resultados em \texttt{avaliacao/resultados}. O código é versionado em um repositório público. \\
-    Lacuna: o arquivo \textit{requirements.txt} do pipeline define apenas versões mínimas das dependências (somente as do gerador estão fixadas); o conjunto de dados de treinamento do modelo final está na plataforma Roboflow, fora do repositório e sem tamanho documentado; e a base de teste B e a versão do gerador usada para criá-la também não estão no repositório. Não há verificação de integridade (\textit{hash}) dos pesos do modelo nem dos documentos de entrada, e o script principal compartilha as pastas de etapas entre execuções.
+    Atendimento: o pipeline é determinístico (modelo de detecção, motores de OCR e regras fixos), grava as saídas de cada etapa e conta com um script de avaliação em lote que compara essas saídas com o gabarito e registra os resultados em \texttt{avaliacao/resultados}. O código, os pesos do modelo e as certidões de exemplo estão em um repositório público, com as versões das dependências fixadas (\textit{requirements.txt} e \textit{requirements-gerador.txt}); uma instalação do zero com essas versões reproduziu de forma idêntica os resultados de seis documentos da base A. \\
+    Lacuna: o conjunto de dados de treinamento do modelo final está na plataforma Roboflow, fora do repositório e sem tamanho documentado; a base de teste B e a versão do gerador usada para criá-la não estão no repositório; e a instalação foi validada apenas com Python 3.14 no Windows. Não há verificação de integridade (\textit{hash}) dos pesos do modelo nem dos documentos de entrada, e o script principal compartilha as pastas de etapas entre execuções.
 
     \item \textbf{Proteções Técnicas} \\
     Atendimento: o formato do arquivo de entrada é verificado antes do processamento; os valores extraídos passam por validações de formato (CNS, matrícula, UF e data); leituras de baixa confiança são marcadas como ilegíveis em vez de adivinhadas; e o consenso entre várias fontes reduz o peso de uma leitura isolada errada. \\
@@ -998,7 +998,7 @@ Esta seção avalia a PoC frente aos princípios da LGPD, às boas práticas de 
     \item{} \textbf{Corrigir e calibrar a leitura dos carimbos:} corrigir o endireitamento dos carimbos retangulares e as regras de extração, retreinar o detector com carimbos sobre o texto e reavaliar o pipeline com o script de avaliação em lote, inclusive com documentos reais anonimizados, até atingir a meta de revocação com uma taxa de falsos alertas aceitável para a operação.
     \item{} \textbf{Proteger os dados processados:} processar os documentos apenas em memória, desativar a gravação das saídas intermediárias (ou criptografá-las e excluí-las automaticamente), deixar de gravar o texto completo do OCR, implantar controle de acesso e registro das operações (Art. 37) e definir a base legal e a política de retenção do tratamento.
     \item{} \textbf{Verificar a autenticidade, e não apenas a coerência:} conferir os dados com fontes oficiais, como o cadastro de serventias do CNJ e os selos digitais de fiscalização, alertar quando um carimbo esperado não for detectado, incluir a detecção de clonagem e de colagem digital de carimbos e testar a robustez a ataques adversariais.
-    \item{} \textbf{Estabelecer governança e reprodutibilidade:} fixar as versões das dependências, versionar o conjunto de treinamento, as bases de teste e os pesos do modelo (com verificação por \textit{hash}), definir responsáveis e o fluxo de revisão e contestação (Art. 20) e monitorar continuamente a taxa de alertas e de falsos alertas em produção.
+    \item{} \textbf{Estabelecer governança e reprodutibilidade:} validar a instalação em outros sistemas e versões do Python, versionar o conjunto de treinamento, as bases de teste e os pesos do modelo (com verificação por \textit{hash}), definir responsáveis e o fluxo de revisão e contestação (Art. 20) e monitorar continuamente a taxa de alertas e de falsos alertas em produção.
 \end{itemize}
 
 % ==============================================================
@@ -1135,7 +1135,7 @@ A implementação, escrita em Python, está organizada em três partes independe
 \begin{verbatim}
 git clone https://github.com/C4prae/Carimbo-Inteligente.git
 cd Carimbo-Inteligente
-python -m venv venv
+py -3.14 -m venv venv          # Python 3.14 (versão testada)
 venv\Scripts\Activate.ps1      # Windows (PowerShell)
 source venv/bin/activate       # Linux/macOS
 pip install -r requirements.txt
@@ -1170,23 +1170,6 @@ python avaliacao/avaliar_pipeline.py rodar --saida saida_fluxo
   --nome A --trabalho <pasta temporária>
 python avaliacao/avaliar_pipeline.py resumir --nome A
 \end{verbatim}
-
-% --------------------------------------------------------------
-\section{Exemplos Adicionais de Resultados}
-\label{app:exemplos}
-% INSTRUÇÃO: Inclua figuras, tabelas ou saídas adicionais que
-% complementem a análise da Seção 7 sem sobrecarregar o corpo
-% principal do texto.
-
-[PREENCHER: descrição dos exemplos apresentados neste apêndice]
-
-% Exemplo de como inserir figura:
-% \begin{figure}[H]
-%     \centering
-%     \includegraphics[width=0.85\linewidth]{nome_da_figura.png}
-%     \caption{[PREENCHER: legenda da figura.]}
-%     \label{fig:exemplo}
-% \end{figure}
 
 % --------------------------------------------------------------
 \section{Código-fonte}
